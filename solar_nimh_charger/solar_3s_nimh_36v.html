@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>36 V 三节镍氢太阳能充电　小体积方案</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #111; }
+  .page { width: 1580px; height: 1080px; page-break-after: always; position: relative; box-sizing: border-box; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .calc { padding: 26px 40px 16px; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 10px 0 4px; }
+  p { font-size: 16px; line-height: 1.36; margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { border: 1.5px solid #222; padding: 4px 8px; font-size: 15px; text-align: left; }
+  th { background: #e8eef3; }
+  svg { width: 1580px; height: 1080px; display: block; }
+  text { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; fill: #111; }
+  .title { font-size: 28px; font-weight: 700; }
+  .sub { font-size: 16px; }
+  .lab { font-size: 16px; }
+  .val { font-size: 16px; font-weight: 700; }
+  .net { font-size: 16px; font-weight: 700; fill: #0a3d6b; }
+  .pin { font-size: 15px; }
+  .note { font-size: 15px; }
+  .w { stroke: #111; stroke-width: 2.2; fill: none; }
+  .box { stroke: #111; stroke-width: 2.4; fill: #f3f6f8; }
+</style>
+</head>
+<body>
+
+<section class="page calc">
+  <h1>36 V 三节镍氢太阳能充电　小体积方案</h1>
+  <p>目标是板子面积小、器件少、充电电流不超过 250 mA。太阳能最高按连续 36 V。负载和电池并联，放电电流不受 250 mA 限制。夜间电池漏电是充电芯片的 0.35 µA。</p>
+  <h2>为什么是这两颗</h2>
+  <p>36 V 降到约 4 V、电流 250 mA，线性充电要耗掉约 (36 − 4) × 0.25 ≈ 8 W，2 mm 芯片散不掉，板子也会变大。所以前面用一颗 SOT-23-6 的 LMR51610YDBVR（立创 C22427220）降到 5.0 V。它工作到 65 V、绝对最大 70 V，SMAJ36A 钳位约 58 V 仍在范围内。只选 40 V 芯片配不上 36 V 的 TVS。</p>
+  <p>后面用 BQ25172DSGR（立创 C5189434），封装 2 mm × 2 mm，专给 1～6 节镍氢做恒流和定时。夜间电池漏电 0.35 µA。充电电流用电阻设定，按手册系数的上限仍不超过 250 mA。</p>
+  <h2>取值</h2>
+  <table>
+    <tr><th>项目</th><th>取值</th><th>结果</th></tr>
+    <tr><td>降压输出</td><td>R3 = 52.3 kΩ，R4 = 10.0 kΩ，基准 0.8 V</td><td>0.8 × (1 + 52.3 / 10) = 4.98 V，约 5.0 V。这路只给充电芯片供电</td></tr>
+    <tr><td>频率和导通时间</td><td>1.1 MHz 固定</td><td>36 V 降到 5 V 时导通约 126 ns，大于最小 80 ns。不能再提高到 2 MHz</td></tr>
+    <tr><td>电感</td><td>4.7 µH，饱和电流 ≥ 2 A，直流电阻 ≤ 100 mΩ</td><td>按 0.25 A、纹波约 40% 算出约 3.9 µH，取 4.7 µH。36 V 时断续，峰值约 0.65 A，有效值约 0.33 A。饱和电流按限流上限 1.95 A 取 ≥ 2 A。100 mΩ 时铜损约 11 mW</td></tr>
+    <tr><td>开启</td><td>R1 = 549 kΩ，R2 = 100 kΩ</td><td>约 8.0 V 开，约 6.5 V 关</td></tr>
+    <tr><td>充电电流</td><td>R5 = 1.33 kΩ，系数 270～330</td><td>典型 226 mA，最大约 248 mA</td></tr>
+    <tr><td>节数和补电</td><td>R8 = 18 kΩ</td><td>3 节镍氢，电压掉到约 4.0 V 以下会短时间补电</td></tr>
+    <tr><td>定时</td><td>R7 = 3.6 kΩ</td><td>按 3500 mAh 计算。3500 × 1.5 / 226 ≈ 23 h，芯片最长 22 h，实际充电累计 22 h 后停止。22 × 226 ≈ 4970 mAh，约为容量的 1.42 倍</td></tr>
+    <tr><td>过压</td><td>芯片内部，按节数</td><td>约 1.70 V/节，三节约 5.1 V 时停止充电</td></tr>
+    <tr><td>温度</td><td>R6 = 10 kΩ 从 TS 到地</td><td>关闭温度检测，少一个 NTC。要检测就把 R6 换成 10 kΩ NTC</td></tr>
+  </table>
+  <h2>损耗</h2>
+  <p>充电芯片上的功耗约 (5.0 − 电池电压) × 0.23 A。电池 3.6 V 时约 0.32 W，放到 2 mm 焊盘上，底下要铺地铜。电流大、电池电压低时芯片会自动减小电流。</p>
+</section>
+
+<section class="page">
+<svg viewBox="0 0 1580 1080" xmlns="http://www.w3.org/2000/svg">
+  <text x="28" y="36" class="title">小体积方案　第 1 页 / 2　降压到 5.0 V</text>
+  <text x="28" y="62" class="sub">LMR51610，1.1 MHz，4.7 µH。连续输入 36 V。+5V 接到第 2 页。</text>
+
+  <text x="28" y="100" class="net">SOLAR+</text>
+  <circle cx="58" cy="140" r="7" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="36" y="166" class="lab">J1-1</text>
+  <line x1="65" y1="140" x2="108" y2="140" class="w"/>
+  <rect x="108" y="122" width="70" height="36" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="124" y="114" class="val">F1</text>
+  <text x="112" y="176" class="lab">500 mA</text>
+  <line x1="178" y1="140" x2="260" y2="140" class="w"/>
+
+  <circle cx="220" cy="140" r="4" fill="#111"/>
+  <line x1="220" y1="140" x2="220" y2="186" class="w"/>
+  <line x1="204" y1="186" x2="236" y2="186" class="w"/>
+  <polygon points="204,186 236,186 220,212" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="204" y1="212" x2="236" y2="212" class="w"/>
+  <line x1="220" y1="212" x2="220" y2="246" class="w"/>
+  <line x1="204" y1="246" x2="236" y2="246" class="w"/>
+  <line x1="210" y1="254" x2="230" y2="254" class="w"/>
+  <line x1="214" y1="262" x2="226" y2="262" class="w"/>
+  <text x="244" y="204" class="val">D2 SMAJ36A</text>
+  <text x="244" y="226" class="lab">单向，阴极朝上</text>
+
+  <polygon points="260,122 260,158 296,140" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="296" y1="120" x2="296" y2="160" class="w"/>
+  <line x1="296" y1="140" x2="760" y2="140" class="w"/>
+  <text x="258" y="112" class="val">D1 SS110</text>
+  <text x="310" y="168" class="lab">100 V，防反接</text>
+  <text x="430" y="128" class="net">VIN</text>
+
+  <circle cx="520" cy="140" r="4" fill="#111"/>
+  <line x1="520" y1="140" x2="520" y2="188" class="w"/>
+  <line x1="502" y1="188" x2="538" y2="188" class="w"/>
+  <line x1="502" y1="200" x2="538" y2="200" class="w"/>
+  <line x1="520" y1="200" x2="520" y2="236" class="w"/>
+  <line x1="502" y1="236" x2="538" y2="236" class="w"/>
+  <line x1="508" y1="244" x2="532" y2="244" class="w"/>
+  <line x1="512" y1="252" x2="528" y2="252" class="w"/>
+  <text x="548" y="204" class="val">C1 4.7 µF / 100 V</text>
+
+  <circle cx="700" cy="140" r="4" fill="#111"/>
+  <line x1="700" y1="140" x2="700" y2="188" class="w"/>
+  <line x1="682" y1="188" x2="718" y2="188" class="w"/>
+  <line x1="682" y1="200" x2="718" y2="200" class="w"/>
+  <line x1="700" y1="200" x2="700" y2="236" class="w"/>
+  <line x1="682" y1="236" x2="718" y2="236" class="w"/>
+  <line x1="688" y1="244" x2="712" y2="244" class="w"/>
+  <line x1="692" y1="252" x2="708" y2="252" class="w"/>
+  <text x="620" y="280" class="lab">C2 100 nF / 100 V</text>
+
+  <circle cx="400" cy="140" r="4" fill="#111"/>
+  <line x1="400" y1="140" x2="400" y2="240" class="w"/>
+  <rect x="382" y="240" width="36" height="64" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="400" y1="304" x2="400" y2="350" class="w"/>
+  <text x="300" y="230" class="val">R1 549 kΩ</text>
+  <circle cx="400" cy="350" r="4" fill="#111"/>
+  <line x1="400" y1="350" x2="520" y2="350" class="w"/>
+  <line x1="520" y1="350" x2="520" y2="390" class="w"/>
+  <rect x="502" y="390" width="36" height="64" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="520" y1="454" x2="520" y2="490" class="w"/>
+  <line x1="502" y1="490" x2="538" y2="490" class="w"/>
+  <line x1="508" y1="498" x2="532" y2="498" class="w"/>
+  <line x1="512" y1="506" x2="528" y2="506" class="w"/>
+  <text x="560" y="426" class="val">R2 100 kΩ</text>
+  <text x="248" y="390" class="lab">约 8.0 V 开启</text>
+  <text x="248" y="412" class="lab">约 6.5 V 关闭</text>
+  <line x1="520" y1="350" x2="760" y2="350" class="w"/>
+
+  <rect x="760" y="190" width="270" height="390" class="box"/>
+  <text x="786" y="224" class="val">U1 LMR51610YDBVR</text>
+  <text x="800" y="248" class="lab">立创 C22427220</text>
+  <text x="792" y="272" class="lab">SOT-23-6，1.1 MHz</text>
+  <text x="772" y="320" class="pin">5 VIN</text>
+  <line x1="760" y1="314" x2="700" y2="314" class="w"/>
+  <line x1="700" y1="314" x2="700" y2="140" class="w"/>
+  <text x="772" y="362" class="pin">4 EN</text>
+  <text x="772" y="490" class="pin">2 GND</text>
+  <line x1="760" y1="484" x2="720" y2="484" class="w"/>
+  <line x1="720" y1="484" x2="720" y2="820" class="w"/>
+  <text x="930" y="320" class="pin">1 CB</text>
+  <line x1="1030" y1="314" x2="1100" y2="314" class="w"/>
+  <line x1="1100" y1="314" x2="1100" y2="350" class="w"/>
+  <line x1="1082" y1="350" x2="1118" y2="350" class="w"/>
+  <line x1="1082" y1="362" x2="1118" y2="362" class="w"/>
+  <line x1="1100" y1="362" x2="1100" y2="400" class="w"/>
+  <text x="1126" y="346" class="val">C4 100 nF</text>
+  <text x="922" y="400" class="pin">6 SW</text>
+  <line x1="1030" y1="394" x2="1160" y2="394" class="w"/>
+  <text x="1070" y="384" class="net">SW</text>
+  <path d="M1160 394 h14 q10 -16 20 0 q10 -16 20 0 q10 -16 20 0 q10 -16 20 0 h14" class="w"/>
+  <line x1="1288" y1="394" x2="1500" y2="394" class="w"/>
+  <text x="1164" y="372" class="val">L1 4.7 µH</text>
+  <text x="1164" y="430" class="lab">Isat ≥ 2 A</text>
+  <text x="1320" y="380" class="net">+5V</text>
+  <text x="1400" y="380" class="lab">去第 2 页</text>
+
+  <circle cx="1380" cy="394" r="4" fill="#111"/>
+  <line x1="1380" y1="394" x2="1380" y2="450" class="w"/>
+  <line x1="1362" y1="450" x2="1398" y2="450" class="w"/>
+  <line x1="1362" y1="462" x2="1398" y2="462" class="w"/>
+  <line x1="1380" y1="462" x2="1380" y2="500" class="w"/>
+  <line x1="1362" y1="500" x2="1398" y2="500" class="w"/>
+  <line x1="1368" y1="508" x2="1392" y2="508" class="w"/>
+  <line x1="1372" y1="516" x2="1388" y2="516" class="w"/>
+  <text x="1406" y="478" class="val">C5 22 µF</text>
+  <text x="1406" y="500" class="lab">/ 16 V</text>
+
+  <text x="930" y="520" class="pin">3 FB</text>
+  <line x1="1030" y1="514" x2="1240" y2="514" class="w"/>
+  <circle cx="1240" cy="514" r="4" fill="#111"/>
+  <text x="1120" y="504" class="net">FB</text>
+  <line x1="1240" y1="394" x2="1240" y2="460" class="w"/>
+  <circle cx="1240" cy="394" r="4" fill="#111"/>
+  <rect x="1148" y="442" width="92" height="36" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="1148" y1="460" x2="1100" y2="460" class="w"/>
+  <line x1="1100" y1="460" x2="1100" y2="514" class="w"/>
+  <circle cx="1100" cy="514" r="4" fill="#111"/>
+  <text x="1036" y="456" class="val">R3 52.3 kΩ</text>
+  <line x1="1240" y1="514" x2="1240" y2="560" class="w"/>
+  <rect x="1222" y="560" width="36" height="64" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="1240" y1="624" x2="1240" y2="660" class="w"/>
+  <line x1="1222" y1="660" x2="1258" y2="660" class="w"/>
+  <line x1="1228" y1="668" x2="1252" y2="668" class="w"/>
+  <line x1="1232" y1="676" x2="1248" y2="676" class="w"/>
+  <text x="1266" y="592" class="val">R4 10.0 kΩ</text>
+  <text x="1266" y="614" class="lab">输出约 5.0 V</text>
+
+  <text x="28" y="600" class="net">SOLAR-</text>
+  <circle cx="58" cy="630" r="7" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="36" y="656" class="lab">J1-2</text>
+  <line x1="65" y1="630" x2="120" y2="630" class="w"/>
+  <line x1="120" y1="630" x2="120" y2="820" class="w"/>
+  <line x1="120" y1="820" x2="1500" y2="820" class="w"/>
+  <text x="140" y="812" class="net">GND</text>
+
+  <rect x="28" y="900" width="1524" height="156" fill="#fafafa" stroke="#bbb"/>
+  <text x="44" y="928" class="val">第 1 页说明</text>
+  <text x="44" y="954" class="note">1. 连续输入不超过 36 V，开路电压不超过约 38 V。SMAJ36A 钳位约 58 V，低于芯片绝对最大 70 V。输入电容用 100 V。</text>
+  <text x="44" y="980" class="note">2. C4 接在 CB 和 SW 之间。EN 不能悬空。R1、R2、R3、R4 用 1%。</text>
+  <text x="44" y="1006" class="note">3. 输出 = 0.8 × (1 + 52.3 / 10) ≈ 4.98 V。这路 5 V 只给充电芯片，不直接接电池。电感 4.7 µH，饱和电流 ≥ 2 A，直流电阻 ≤ 100 mΩ。</text>
+  <text x="44" y="1032" class="note">4. +5V、GND 与第 2 页同名网络相连。有圆点的交叉是连接，没有圆点的交叉不相连。</text>
+</svg>
+</section>
+
+<section class="page">
+<svg viewBox="0 0 1580 1080" xmlns="http://www.w3.org/2000/svg">
+  <text x="28" y="36" class="title">小体积方案　第 2 页 / 2　三节镍氢充电</text>
+  <text x="28" y="62" class="sub">BQ25172，2 mm × 2 mm。恒流约 226 mA，不超过约 248 mA。按 3500 mAh，22 h 后停止。负载接在电池上。</text>
+
+  <text x="28" y="100" class="net">+5V　来自第 1 页</text>
+  <line x1="28" y1="124" x2="1500" y2="124" class="w"/>
+
+  <rect x="520" y="220" width="300" height="460" class="box"/>
+  <text x="575" y="256" class="val">U2 BQ25172DSGR</text>
+  <text x="575" y="280" class="lab">立创 C5189434　2×2 mm</text>
+  <text x="600" y="640" class="lab">底部焊盘接 GND，铺铜散热</text>
+
+  <text x="532" y="330" class="pin">1 IN</text>
+  <line x1="200" y1="124" x2="200" y2="324" class="w"/>
+  <line x1="200" y1="324" x2="520" y2="324" class="w"/>
+  <circle cx="280" cy="324" r="4" fill="#111"/>
+  <line x1="280" y1="324" x2="280" y2="370" class="w"/>
+  <line x1="262" y1="370" x2="298" y2="370" class="w"/>
+  <line x1="262" y1="382" x2="298" y2="382" class="w"/>
+  <line x1="280" y1="382" x2="280" y2="420" class="w"/>
+  <line x1="262" y1="420" x2="298" y2="420" class="w"/>
+  <line x1="268" y1="428" x2="292" y2="428" class="w"/>
+  <line x1="272" y1="436" x2="288" y2="436" class="w"/>
+  <text x="306" y="392" class="val">C6 1 µF / 16 V</text>
+
+  <text x="532" y="390" class="pin">2 ISET</text>
+  <line x1="520" y1="384" x2="400" y2="384" class="w"/>
+  <line x1="400" y1="384" x2="400" y2="430" class="w"/>
+  <rect x="382" y="430" width="36" height="64" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="400" y1="494" x2="400" y2="530" class="w"/>
+  <line x1="382" y1="530" x2="418" y2="530" class="w"/>
+  <line x1="388" y1="538" x2="412" y2="538" class="w"/>
+  <line x1="392" y1="546" x2="408" y2="546" class="w"/>
+  <text x="200" y="420" class="val">R5 1.33 kΩ</text>
+  <text x="200" y="442" class="lab">约 226 mA</text>
+
+  <text x="532" y="460" class="pin">3 TS</text>
+  <line x1="520" y1="454" x2="150" y2="454" class="w"/>
+  <line x1="150" y1="454" x2="150" y2="500" class="w"/>
+  <rect x="132" y="500" width="36" height="64" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="150" y1="564" x2="150" y2="600" class="w"/>
+  <line x1="132" y1="600" x2="168" y2="600" class="w"/>
+  <line x1="138" y1="608" x2="162" y2="608" class="w"/>
+  <line x1="142" y1="616" x2="158" y2="616" class="w"/>
+  <text x="176" y="530" class="val">R6 10 kΩ</text>
+  <text x="176" y="552" class="lab">关闭温度检测</text>
+
+  <text x="532" y="560" class="pin">4 GND</text>
+  <line x1="520" y1="554" x2="470" y2="554" class="w"/>
+  <line x1="470" y1="554" x2="470" y2="820" class="w"/>
+
+  <text x="730" y="330" class="pin">5 STAT</text>
+  <line x1="820" y1="324" x2="860" y2="324" class="w"/>
+  <line x1="860" y1="316" x2="860" y2="332" class="w"/>
+  <text x="870" y="330" class="lab">悬空，不接指示灯</text>
+
+  <text x="730" y="400" class="pin">6 TMR</text>
+  <line x1="820" y1="394" x2="900" y2="394" class="w"/>
+  <line x1="900" y1="394" x2="900" y2="440" class="w"/>
+  <rect x="882" y="440" width="36" height="64" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="900" y1="504" x2="900" y2="540" class="w"/>
+  <line x1="882" y1="540" x2="918" y2="540" class="w"/>
+  <line x1="888" y1="548" x2="912" y2="548" class="w"/>
+  <line x1="892" y1="556" x2="908" y2="556" class="w"/>
+  <text x="930" y="470" class="val">R7 3.6 kΩ</text>
+  <text x="930" y="492" class="lab">定时 22 h</text>
+
+  <text x="720" y="480" class="pin">7 VSET</text>
+  <line x1="820" y1="474" x2="1120" y2="474" class="w"/>
+  <line x1="1120" y1="474" x2="1120" y2="500" class="w"/>
+  <rect x="1102" y="500" width="36" height="64" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="1120" y1="564" x2="1120" y2="600" class="w"/>
+  <line x1="1102" y1="600" x2="1138" y2="600" class="w"/>
+  <line x1="1108" y1="608" x2="1132" y2="608" class="w"/>
+  <line x1="1112" y1="616" x2="1128" y2="616" class="w"/>
+  <text x="1148" y="530" class="val">R8 18 kΩ</text>
+  <text x="1148" y="552" class="lab">3 节，允许补电</text>
+
+  <text x="730" y="570" class="pin">8 OUT</text>
+  <line x1="820" y1="564" x2="860" y2="564" class="w"/>
+  <line x1="860" y1="564" x2="860" y2="660" class="w"/>
+  <line x1="860" y1="660" x2="1460" y2="660" class="w"/>
+  <text x="880" y="650" class="net">BAT+</text>
+  <circle cx="1080" cy="660" r="4" fill="#111"/>
+  <line x1="1080" y1="660" x2="1080" y2="700" class="w"/>
+  <line x1="1062" y1="700" x2="1098" y2="700" class="w"/>
+  <line x1="1062" y1="712" x2="1098" y2="712" class="w"/>
+  <line x1="1080" y1="712" x2="1080" y2="748" class="w"/>
+  <line x1="1062" y1="748" x2="1098" y2="748" class="w"/>
+  <line x1="1068" y1="756" x2="1092" y2="756" class="w"/>
+  <line x1="1072" y1="764" x2="1088" y2="764" class="w"/>
+  <text x="948" y="720" class="val">C7 1 µF / 16 V</text>
+
+  <line x1="1280" y1="660" x2="1280" y2="690" class="w"/>
+  <circle cx="1280" cy="660" r="4" fill="#111"/>
+  <line x1="1252" y1="690" x2="1308" y2="690" class="w"/>
+  <line x1="1264" y1="706" x2="1296" y2="706" class="w"/>
+  <line x1="1252" y1="722" x2="1308" y2="722" class="w"/>
+  <line x1="1264" y1="738" x2="1296" y2="738" class="w"/>
+  <line x1="1252" y1="754" x2="1308" y2="754" class="w"/>
+  <line x1="1264" y1="770" x2="1296" y2="770" class="w"/>
+  <line x1="1280" y1="770" x2="1280" y2="800" class="w"/>
+  <line x1="1262" y1="800" x2="1298" y2="800" class="w"/>
+  <line x1="1268" y1="808" x2="1292" y2="808" class="w"/>
+  <line x1="1272" y1="816" x2="1288" y2="816" class="w"/>
+  <text x="1316" y="710" class="val">BT1 三节镍氢</text>
+
+  <rect x="1460" y="642" width="64" height="36" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="1468" y="634" class="val">F2 1 A</text>
+  <line x1="1524" y1="660" x2="1548" y2="660" class="w"/>
+  <circle cx="1556" cy="660" r="7" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="1400" y="790" class="net">J3-1 负载+</text>
+  <text x="1400" y="812" class="lab">与电池并联</text>
+
+  <line x1="120" y1="820" x2="1500" y2="820" class="w"/>
+  <text x="140" y="812" class="net">GND</text>
+  <circle cx="1490" cy="860" r="7" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="1360" y="866" class="lab">J3-2 负载-</text>
+  <line x1="1490" y1="867" x2="1490" y2="820" class="w"/>
+
+  <rect x="28" y="900" width="1524" height="156" fill="#fafafa" stroke="#bbb"/>
+  <text x="44" y="928" class="val">第 2 页说明</text>
+  <text x="44" y="954" class="note">1. 电流 = 300 / 1330 ≈ 226 mA。系数范围 270～330，最大约 248 mA。R5、R7、R8 用 1%。</text>
+  <text x="44" y="980" class="note">2. R8 = 18 kΩ 表示 3 节并且允许补电。电池低于约 4.0 V 时，用定时的 20% 再充一段，约 4.4 h。R7 = 3.6 kΩ 是 22 h，按 3500 mAh。</text>
+  <text x="44" y="1006" class="note">3. 无太阳能时芯片睡眠，电池漏电 0.35 µA。STAT 是状态输出，不用指示灯时悬空，不要接地。</text>
+  <text x="44" y="1032" class="note">4. 要做温度保护时，拆掉 R6，改接 10 kΩ NTC 到地，并贴在电池上。有圆点的交叉是连接。</text>
+</svg>
+</section>
+</body>
+</html>
