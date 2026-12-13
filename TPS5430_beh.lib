@@ -1,0 +1,111 @@
+* TPS5430 behavioral model
+* Typical values from TI SLVS632 (TPS5430), TJ = 25 C, VIN = 12 V where noted.
+*   RDS(on)              100 mohm
+*   fSW                  500 kHz
+*   VREF                 1.221 V
+*   feed-forward gain    25  (ramp peak = VIN/25)
+*   Dmax                 89%
+*   soft-start           8 ms
+*   UVLO is enforced by the external operating point (model assumes VIN > 5.3 V)
+*   ENA internal pull-up 1.5 Mohm to 3.3 V; open pin = enabled
+*   type-III compensation:
+*     fp0 = 2165 Hz (integrator), fz = 2170 Hz and 2590 Hz
+*     fp  = 24 kHz, 54 kHz, 440 kHz
+* Catch diode and the power filter are outside this subcircuit.
+* Cycle-by-cycle current limit (5 A typical) is applied with a series sense resistor.
+
+.subckt TPS5430 VIN ENA BOOT PH VSENSE GND
+
+.param Fsw=500k
+.param Tsw={1/Fsw}
+.param FFg=25
+.param Vref0=1.221
+.param Tss=8m
+.param Dmax=0.89
+.param Ilim=5
+.param Rdson=0.1
+.param fp0=2165
+.param fz1=2170
+.param fz2=2590
+.param fp1=24k
+.param fp2=54k
+.param fp3=440k
+.param Rser=10k
+.param Cint=1n
+.param gm={2*pi*fp0*Cint}
+.param Clead1={1/(2*pi*Rser*fz1)}
+.param Rpar1={1/(2*pi*Clead1*fp1)}
+.param Rg1={1/(1/Rpar1-1/Rser)}
+.param K1={(Rser+Rg1)/Rg1}
+.param Clead2={1/(2*pi*Rser*fz2)}
+.param Rpar2={1/(2*pi*Clead2*fp2)}
+.param Rg2={1/(1/Rpar2-1/Rser)}
+.param K2={(Rser+Rg2)/Rg2}
+.param Rp={1/(2*pi*100p*fp3)}
+.param Cp=100p
+.param Cramp=1n
+.param Gcharge={Cramp/(FFg*Dmax*Tsw)}
+
+* Enable pull-up. Leave ENA open to run.
+Vbias VBIAS GND 3.3
+Rpull ENA VBIAS 1.5Meg
+
+* Bootstrap voltage, about 5 V above PH (datasheet RDS(on) condition is 4.5 V).
+Bboot BOOT PH V=5
+
+* 8 ms soft-start. Output is held off while ENA < 0.5 V.
+Vrefraw REFRAW GND PULSE(0 {Vref0} 0 {Tss} 1u 100m 200m)
+Bss SS GND V=V(REFRAW)/(1+exp(-40*(V(ENA)-0.7)))
+Rss SS GND 10Meg
+
+* Type-III error amplifier. Input is VREF - VSENSE.
+Berr ERR GND V=V(SS)-V(VSENSE)
+Rerr ERR GND 10Meg
+
+Rser1 ERR MID1 {Rser}
+Clead1 ERR MID1 {Clead1}
+Rg1 MID1 GND {Rg1}
+E1 OUT1 GND MID1 GND {K1}
+
+Rser2 OUT1 MID2 {Rser}
+Clead2 OUT1 MID2 {Clead2}
+Rg2 MID2 GND {Rg2}
+E2 OUT2 GND MID2 GND {K2}
+
+Rp OUT2 PRE {Rp}
+Cp PRE GND {Cp}
+
+* Integrator with diode clamp (anti-windup), 0 V to 1.5 V.
+Gint GND VE PRE GND {gm}
+Cint VE GND {Cint}
+Rleak VE GND 200Meg
+Dhi VE VCLAMP DCLAMP
+Dlo GND VE DCLAMP
+Vclamp VCLAMP GND 1.5
+.model DCLAMP D(Ron=2 Roff=100Meg Vfwd=0.02 Vrev=20)
+
+* Sawtooth, peak = VIN/25 at 89% of the period, then blanked high so D <= 89%.
+Gch GND RAMP VIN GND {Gcharge}
+Cramp RAMP GND {Cramp}
+Rramp RAMP GND 100Meg
+Vhi RHI GND 2
+Sblank RAMP RHI BLANK GND SWBL
+Sreset RAMP GND RST GND SWRST
+Vblank BLANK GND PULSE(0 1 {Dmax*Tsw} 5n 5n {(1-Dmax)*Tsw-40n} {Tsw})
+Vreset RST GND PULSE(0 1 0 5n 5n 25n {Tsw})
+.model SWBL SW(Ron=1 Roff=100Meg Vt=0.5 Vh=-0.05)
+.model SWRST SW(Ron=0.5 Roff=100Meg Vt=0.5 Vh=-0.05)
+
+* High-side MOSFET. Control voltage is VE - RAMP.
+Vsns SWN PH 10m
+S1 VIN SWN VE RAMP HSSW
+.model HSSW SW(Ron=90m Roff=2Meg Vt=0 Vh=-15m)
+
+* Cycle-by-cycle current limit. The 10 mohm sense is part of the 100 mohm switch.
+* A short RC breaks the algebraic loop. Excess current sinks the error-amp output.
+Hcs CS GND Vsns 1
+Rcs CS CSF 100
+Ccs CSF GND 200p
+Bclim VE GND I=limit((V(CSF)-{Ilim})*20m,0,20m) tripdt=10n tripdv=0.05
+
+.ends TPS5430

@@ -1,0 +1,30 @@
+LTspice 26.0.1 for Windows
+Circuit: F:\ltpice\TPS5430_24V_5V.net
+Start Time: Tue Sep 29 00:08:56 2026
+Options:plotwinsize=0
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = trap
+Compress1stOrder = true
+Compress2ndOrder = true
+Per .tran options, skipping operating point for transient analysis.
+Total elapsed time: 9.824 seconds.
+
+Files loaded:
+F:\ltpice\TPS5430_24V_5V.net
+C:\Users\75486\AppData\Local\LTspice\lib\cmp\standard.dio
+F:\ltpice\TPS5430_beh.lib
+
+vout_ss: AVG(V(vout) )=4.99233538357 FROM 0.0095 TO 0.0105
+vout_pp: PP(V(vout) )=0.0219888687134 FROM 0.01 TO 0.0102
+il_pp: PP(I(L1) )=0.552897959948 FROM 0.01 TO 0.0102
+pin: AVG(-I(V1)*V(vin) )=4.0172712928 FROM 0.0095 TO 0.0105
+pout: AVG(V(vout)*I(Rload) )=3.7385179577 FROM 0.0095 TO 0.0105
+eff: 100*Pout/Pin=93.0611274472
+vout_dip: MIN(V(vout) )=4.90665912628 FROM 0.011 TO 0.012
+vout_load: AVG(V(vout) )=4.99226224679 FROM 0.0125 TO 0.0135
+pin2: AVG(-I(V1)*V(vin) )=12.4480730601 FROM 0.0125 TO 0.0135
+pout2: AVG(V(vout)*(I(Rload)+I(Istep)) )=11.22680206 FROM 0.0125 TO 0.0135
+eff2: 100*Pout2/Pin2=90.1890758981

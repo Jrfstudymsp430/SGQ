@@ -1,0 +1,38 @@
+* 24 V -> 5 V buck, TPS5430 datasheet power stage
+.include TPS5430_beh.lib
+
+V1 VIN 0 24
+C1 VIN 0 10u Rser=5m
+XU1 VIN ENA BOOT SW FB 0 TPS5430
+Cboot BOOT SW 10n
+L1 SW LX 15u
+RL LX VOUT 47m
+D1 0 SW B340A
+C3 VOUT CESR 220u
+RESR CESR 0 40m
+R1 VOUT FB 10k
+R2 FB 0 3.24k
+Rload VOUT 0 {5/0.75}
+Istep VOUT 0 PULSE(0 1.5 11m 1u 1u 5m)
+
+.model B340A D(Is=50u Rs=50m N=1.05 Cjo=200p M=0.4 Vj=0.4 Eg=0.69 Xti=2 BV=40 Ibv=200u)
+
+.tran 0 14m 0 30n uic
+.options plotwinsize=0
+.meas TRAN Vout_ss AVG V(vout) FROM 9.5m TO 10.5m
+.meas TRAN Vout_pp PP V(vout) FROM 10m TO 10.2m
+.meas TRAN IL_avg AVG I(L1) FROM 9.5m TO 10.5m
+.meas TRAN IL_pp PP I(L1) FROM 10m TO 10.2m
+.meas TRAN Pin AVG -I(V1)*V(vin) FROM 9.5m TO 10.5m
+.meas TRAN Pout AVG V(vout)*I(Rload) FROM 9.5m TO 10.5m
+.meas TRAN Eff PARAM 100*Pout/Pin
+.meas TRAN Vout_dip MIN V(vout) FROM 11m TO 12m
+.meas TRAN Vout_hi MAX V(vout) FROM 11m TO 13.5m
+.meas TRAN Vout_load AVG V(vout) FROM 12.5m TO 13.5m
+.meas TRAN Pin2 AVG -I(V1)*V(vin) FROM 12.5m TO 13.5m
+.meas TRAN Pout2 AVG V(vout)*(I(Rload)+I(Istep)) FROM 12.5m TO 13.5m
+.meas TRAN Eff2 PARAM 100*Pout2/Pin2
+.meas TRAN t_4v5 WHEN V(vout)=4.5
+.save V(vout) V(sw) V(fb) V(vin) I(L1) I(V1) I(Rload) I(Istep)
+.backanno
+.end

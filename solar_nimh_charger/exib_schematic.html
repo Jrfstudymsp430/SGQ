@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>按 Ex ib IIB T4 Gb 原则设计的三节镍氢充电原理图</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #111; }
+  .page { width: 1580px; height: 1080px; page-break-after: always; box-sizing: border-box; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .calc { padding: 28px 40px 16px; font-family: "Microsoft YaHei", "Segoe UI", sans-serif; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 10px 0 4px; }
+  p { font-size: 16px; line-height: 1.35; margin: 3px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  th, td { border: 1.5px solid #222; padding: 4px 8px; font-size: 15px; text-align: left; }
+  th { background: #e8eef3; }
+  .eq { font-family: Consolas, "Courier New", monospace; font-size: 15px; background: #f3f6f8; padding: 3px 10px; margin: 3px 0; }
+  svg { width: 1580px; height: 1080px; display: block; }
+  text { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; fill: #111; }
+  .title { font-size: 26px; font-weight: 700; }
+  .sub { font-size: 16px; }
+  .lab { font-size: 16px; }
+  .val { font-size: 16px; font-weight: 700; }
+  .net { font-size: 16px; font-weight: 700; fill: #0a3d6b; }
+  .pin { font-size: 15px; }
+  .note { font-size: 15px; }
+  .w { stroke: #111; stroke-width: 2.2; fill: none; }
+  .box { stroke: #111; stroke-width: 2.2; fill: #f3f6f8; }
+</style>
+</head>
+<body>
+
+<section class="page">
+<svg viewBox="0 0 1580 1080" xmlns="http://www.w3.org/2000/svg">
+  <text x="28" y="34" class="title">按 Ex ib IIB T4 Gb 原则设计　三节镍氢充电　第 1 页</text>
+  <text x="28" y="60" class="sub">输入最高按 30 V 计算。无降压电感。可靠电阻限流，电压钳位用两只并联齐纳。</text>
+  <text x="28" y="84" class="sub">本图供本安评估，不是防爆证书，不能据此印制防爆标志。</text>
+
+  <text x="28" y="124" class="net">J1　输入 ≤ 30 V</text>
+  <circle cx="46" cy="168" r="7" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="22" y="198" class="lab">J1-1 +</text>
+  <line x1="53" y1="168" x2="96" y2="168" class="w"/>
+  <rect x="96" y="150" width="78" height="36" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="100" y="142" class="val">F1 250 mA</text>
+  <line x1="174" y1="168" x2="220" y2="168" class="w"/>
+  <polygon points="220,152 220,184 250,168" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="250" y1="150" x2="250" y2="186" class="w"/>
+  <line x1="250" y1="168" x2="340" y2="168" class="w"/>
+  <text x="206" y="142" class="val">D1 SS510</text>
+  <text x="206" y="210" class="lab">100 V 防反接</text>
+
+  <line x1="340" y1="168" x2="470" y2="168" class="w"/>
+  <text x="360" y="158" class="net">30V</text>
+  <circle cx="400" cy="168" r="4" fill="#111"/>
+  <line x1="400" y1="168" x2="400" y2="220" class="w"/>
+  <line x1="382" y1="220" x2="418" y2="220" class="w"/>
+  <line x1="382" y1="234" x2="418" y2="234" class="w"/>
+  <line x1="400" y1="234" x2="400" y2="266" class="w"/>
+  <line x1="384" y1="266" x2="416" y2="266" class="w"/>
+  <line x1="390" y1="274" x2="410" y2="274" class="w"/>
+  <line x1="396" y1="282" x2="404" y2="282" class="w"/>
+  <text x="360" y="310" class="val">C1 100 nF / 50 V</text>
+  <text x="360" y="332" class="lab">30 V 节点仅此电容</text>
+
+  <rect x="470" y="146" width="100" height="44" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="478" y="136" class="val">R1 150 Ω</text>
+  <text x="468" y="214" class="lab">15 W 可靠电阻</text>
+  <line x1="570" y1="168" x2="980" y2="168" class="w"/>
+  <text x="600" y="158" class="net">VREG ≤ 5.4 V</text>
+
+  <circle cx="640" cy="168" r="4" fill="#111"/>
+  <line x1="640" y1="168" x2="640" y2="230" class="w"/>
+  <line x1="618" y1="230" x2="662" y2="230" class="w"/>
+  <polygon points="618,230 662,230 640,262" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="640" y1="262" x2="640" y2="292" class="w"/>
+  <line x1="624" y1="292" x2="656" y2="292" class="w"/>
+  <line x1="630" y1="300" x2="650" y2="300" class="w"/>
+  <line x1="636" y1="308" x2="644" y2="308" class="w"/>
+  <text x="600" y="336" class="val">DZ1</text>
+  <text x="586" y="358" class="lab">1N5338B</text>
+  <text x="586" y="380" class="lab">5.1 V / 5 W</text>
+
+  <circle cx="780" cy="168" r="4" fill="#111"/>
+  <line x1="780" y1="168" x2="780" y2="230" class="w"/>
+  <line x1="758" y1="230" x2="802" y2="230" class="w"/>
+  <polygon points="758,230 802,230 780,262" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="780" y1="262" x2="780" y2="292" class="w"/>
+  <line x1="764" y1="292" x2="796" y2="292" class="w"/>
+  <line x1="770" y1="300" x2="790" y2="300" class="w"/>
+  <line x1="776" y1="308" x2="784" y2="308" class="w"/>
+  <text x="740" y="336" class="val">DZ2</text>
+  <text x="726" y="358" class="lab">1N5338B</text>
+  <text x="726" y="380" class="lab">与 DZ1 并联</text>
+
+  <circle cx="920" cy="168" r="4" fill="#111"/>
+  <line x1="920" y1="168" x2="920" y2="220" class="w"/>
+  <line x1="902" y1="220" x2="938" y2="220" class="w"/>
+  <line x1="902" y1="234" x2="938" y2="234" class="w"/>
+  <line x1="920" y1="234" x2="920" y2="266" class="w"/>
+  <line x1="904" y1="266" x2="936" y2="266" class="w"/>
+  <line x1="910" y1="274" x2="930" y2="274" class="w"/>
+  <line x1="916" y1="282" x2="924" y2="282" class="w"/>
+  <text x="880" y="310" class="val">C2 1 µF / 16 V</text>
+
+  <line x1="980" y1="168" x2="980" y2="430" class="w"/>
+  <line x1="980" y1="430" x2="1040" y2="430" class="w"/>
+
+  <rect x="1040" y="400" width="280" height="470" class="box"/>
+  <text x="1110" y="432" class="val">U1 CN3085</text>
+  <text x="1124" y="456" class="lab">C93054　SOP-8</text>
+
+  <text x="1052" y="436" class="pin">4 VIN</text>
+
+  <text x="1052" y="500" class="pin">3 GND</text>
+  <line x1="1040" y1="494" x2="1000" y2="494" class="w"/>
+  <line x1="1000" y1="494" x2="1000" y2="524" class="w"/>
+  <line x1="984" y1="524" x2="1016" y2="524" class="w"/>
+  <line x1="990" y1="532" x2="1010" y2="532" class="w"/>
+  <line x1="996" y1="540" x2="1004" y2="540" class="w"/>
+
+  <text x="1052" y="560" class="pin">1 TEMP</text>
+  <line x1="1040" y1="554" x2="760" y2="554" class="w"/>
+  <circle cx="760" cy="554" r="4" fill="#111"/>
+  <line x1="760" y1="554" x2="760" y2="500" class="w"/>
+  <rect x="742" y="444" width="36" height="56" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="760" y1="444" x2="760" y2="400" class="w"/>
+  <line x1="760" y1="400" x2="980" y2="400" class="w"/>
+  <line x1="980" y1="400" x2="980" y2="168" class="w"/>
+  <circle cx="980" cy="168" r="4" fill="#111"/>
+  <text x="640" y="476" class="val">R3 6.8 kΩ</text>
+  <line x1="760" y1="554" x2="760" y2="610" class="w"/>
+  <rect x="742" y="610" width="36" height="56" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="760" y1="666" x2="760" y2="696" class="w"/>
+  <line x1="744" y1="696" x2="776" y2="696" class="w"/>
+  <line x1="750" y1="704" x2="770" y2="704" class="w"/>
+  <line x1="756" y1="712" x2="764" y2="712" class="w"/>
+  <text x="640" y="636" class="val">RT1 10 kΩ</text>
+  <text x="640" y="658" class="lab">NTC B3950</text>
+
+  <text x="1052" y="640" class="pin">2 ISET</text>
+  <line x1="1040" y1="634" x2="860" y2="634" class="w"/>
+  <line x1="860" y1="634" x2="860" y2="760" class="w"/>
+  <line x1="860" y1="760" x2="700" y2="760" class="w"/>
+  <line x1="700" y1="760" x2="700" y2="790" class="w"/>
+  <rect x="682" y="790" width="36" height="56" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="700" y1="846" x2="700" y2="876" class="w"/>
+  <line x1="684" y1="876" x2="716" y2="876" class="w"/>
+  <line x1="690" y1="884" x2="710" y2="884" class="w"/>
+  <line x1="696" y1="892" x2="704" y2="892" class="w"/>
+  <text x="724" y="816" class="val">R2 8.2 kΩ</text>
+  <text x="724" y="838" class="lab">约 149 mA</text>
+
+  <text x="1236" y="500" class="pin">6 RC</text>
+  <line x1="1320" y1="494" x2="1400" y2="494" class="w"/>
+  <circle cx="1400" cy="494" r="4" fill="#111"/>
+  <line x1="1400" y1="494" x2="1400" y2="430" class="w"/>
+  <rect x="1382" y="374" width="36" height="56" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="1400" y1="374" x2="1400" y2="340" class="w"/>
+  <line x1="1400" y1="340" x2="980" y2="340" class="w"/>
+  <line x1="980" y1="340" x2="980" y2="168" class="w"/>
+  <text x="1424" y="404" class="val">R4 1.02 MΩ</text>
+  <line x1="1400" y1="494" x2="1400" y2="530" class="w"/>
+  <line x1="1382" y1="530" x2="1418" y2="530" class="w"/>
+  <line x1="1382" y1="544" x2="1418" y2="544" class="w"/>
+  <line x1="1400" y1="544" x2="1400" y2="574" class="w"/>
+  <line x1="1384" y1="574" x2="1416" y2="574" class="w"/>
+  <line x1="1390" y1="582" x2="1410" y2="582" class="w"/>
+  <line x1="1396" y1="590" x2="1404" y2="590" class="w"/>
+  <text x="1288" y="540" class="val">C3 1 µF</text>
+  <text x="1288" y="562" class="lab">约 45 min</text>
+
+  <text x="1224" y="640" class="pin">7 CHRG</text>
+  <line x1="1320" y1="634" x2="1520" y2="634" class="w"/>
+  <line x1="1520" y1="634" x2="1520" y2="572" class="w"/>
+  <line x1="1502" y1="572" x2="1538" y2="572" class="w"/>
+  <polygon points="1502,540 1538,540 1520,572" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="1520" y1="540" x2="1520" y2="500" class="w"/>
+  <rect x="1502" y="444" width="36" height="56" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="1520" y1="444" x2="1520" y2="340" class="w"/>
+  <line x1="1520" y1="340" x2="1400" y2="340" class="w"/>
+  <circle cx="1400" cy="340" r="4" fill="#111"/>
+  <text x="1436" y="430" class="val">R5 1 kΩ</text>
+  <text x="1436" y="600" class="val">LED1 红</text>
+  <text x="1436" y="622" class="lab">阴极朝 CHRG</text>
+
+  <text x="1236" y="720" class="pin">5 BAT</text>
+  <line x1="1320" y1="714" x2="1540" y2="714" class="w"/>
+  <text x="1360" y="704" class="net">BAT+　接第 2 页</text>
+
+  <text x="1236" y="800" class="pin">8 FB</text>
+  <line x1="1320" y1="794" x2="1360" y2="794" class="w"/>
+  <line x1="1360" y1="794" x2="1360" y2="850" class="w"/>
+  <circle cx="1360" cy="850" r="4" fill="#111"/>
+  <line x1="1360" y1="850" x2="1400" y2="850" class="w"/>
+  <rect x="1400" y="834" width="86" height="32" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="1486" y1="850" x2="1540" y2="850" class="w"/>
+  <line x1="1540" y1="850" x2="1540" y2="714" class="w"/>
+  <circle cx="1540" cy="714" r="4" fill="#111"/>
+  <text x="1396" y="824" class="val">R6 2.55 MΩ</text>
+  <line x1="1360" y1="850" x2="1360" y2="890" class="w"/>
+  <rect x="1342" y="890" width="36" height="56" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="1360" y1="946" x2="1360" y2="976" class="w"/>
+  <line x1="1344" y1="976" x2="1376" y2="976" class="w"/>
+  <line x1="1350" y1="984" x2="1370" y2="984" class="w"/>
+  <line x1="1356" y1="992" x2="1364" y2="992" class="w"/>
+  <text x="1386" y="916" class="val">R7 1.00 MΩ</text>
+  <text x="1386" y="938" class="lab">最高 4.28 V</text>
+
+  <text x="28" y="250" class="net">J1-2 −</text>
+  <circle cx="46" cy="280" r="7" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="53" y1="280" x2="100" y2="280" class="w"/>
+  <line x1="100" y1="280" x2="100" y2="310" class="w"/>
+  <line x1="84" y1="310" x2="116" y2="310" class="w"/>
+  <line x1="90" y1="318" x2="110" y2="318" class="w"/>
+  <line x1="96" y1="326" x2="104" y2="326" class="w"/>
+
+  <rect x="28" y="1000" width="900" height="60" fill="#f7f7f7" stroke="#ccc"/>
+  <text x="40" y="1024" class="note">交叉但无圆点的线不相连。有圆点才是连接。齐纳阴极朝向被钳位的正端。</text>
+  <text x="40" y="1046" class="note">R3 上端接到 VREG。LED 由 VREG 经 R5 供电，阴极接到 CHRG。</text>
+</svg>
+</section>
+
+<section class="page">
+<svg viewBox="0 0 1580 1080" xmlns="http://www.w3.org/2000/svg">
+  <text x="28" y="34" class="title">按 Ex ib IIB T4 Gb 原则设计　三节镍氢充电　第 2 页</text>
+  <text x="28" y="60" class="sub">电池、故障钳位和负载限流。负载仍由电池供电，正极经过可靠电阻 R8 后再到外部端子。</text>
+  <text x="28" y="84" class="sub">本图供本安评估，不是防爆证书，不能据此印制防爆标志。</text>
+
+  <text x="40" y="150" class="net">BAT+　来自第 1 页 U1 的 5 脚</text>
+  <line x1="40" y1="180" x2="1500" y2="180" class="w"/>
+  <circle cx="40" cy="180" r="5" fill="#111"/>
+
+  <circle cx="220" cy="180" r="4" fill="#111"/>
+  <line x1="220" y1="180" x2="220" y2="250" class="w"/>
+  <line x1="200" y1="250" x2="240" y2="250" class="w"/>
+  <line x1="200" y1="264" x2="240" y2="264" class="w"/>
+  <line x1="220" y1="264" x2="220" y2="300" class="w"/>
+  <line x1="204" y1="300" x2="236" y2="300" class="w"/>
+  <line x1="210" y1="308" x2="230" y2="308" class="w"/>
+  <line x1="216" y1="316" x2="224" y2="316" class="w"/>
+  <text x="250" y="256" class="val">C4 10 µF / 16 V</text>
+  <text x="250" y="278" class="lab">并在电池两端</text>
+
+  <circle cx="520" cy="180" r="4" fill="#111"/>
+  <line x1="520" y1="180" x2="520" y2="280" class="w"/>
+  <line x1="470" y1="280" x2="570" y2="280" class="w"/>
+  <line x1="490" y1="298" x2="550" y2="298" class="w"/>
+  <line x1="470" y1="316" x2="570" y2="316" class="w"/>
+  <line x1="490" y1="334" x2="550" y2="334" class="w"/>
+  <line x1="470" y1="352" x2="570" y2="352" class="w"/>
+  <line x1="490" y1="370" x2="550" y2="370" class="w"/>
+  <line x1="520" y1="370" x2="520" y2="410" class="w"/>
+  <line x1="504" y1="410" x2="536" y2="410" class="w"/>
+  <line x1="510" y1="418" x2="530" y2="418" class="w"/>
+  <line x1="516" y1="426" x2="524" y2="426" class="w"/>
+  <text x="586" y="316" class="val">BT1　3 节镍氢</text>
+  <text x="586" y="340" class="lab">负极接地</text>
+  <text x="586" y="364" class="lab">电池座不外露</text>
+  <text x="586" y="388" class="lab">J2 仅内部连接</text>
+
+  <circle cx="900" cy="180" r="4" fill="#111"/>
+  <line x1="900" y1="180" x2="900" y2="280" class="w"/>
+  <line x1="876" y1="280" x2="924" y2="280" class="w"/>
+  <polygon points="876,280 924,280 900,316" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="900" y1="316" x2="900" y2="350" class="w"/>
+  <line x1="884" y1="350" x2="916" y2="350" class="w"/>
+  <line x1="890" y1="358" x2="910" y2="358" class="w"/>
+  <line x1="896" y1="366" x2="904" y2="366" class="w"/>
+  <text x="860" y="400" class="val">DZ3</text>
+  <text x="840" y="422" class="lab">1N5337B</text>
+  <text x="840" y="444" class="lab">4.7 V / 5 W</text>
+
+  <circle cx="1120" cy="180" r="4" fill="#111"/>
+  <line x1="1120" y1="180" x2="1120" y2="280" class="w"/>
+  <line x1="1096" y1="280" x2="1144" y2="280" class="w"/>
+  <polygon points="1096,280 1144,280 1120,316" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="1120" y1="316" x2="1120" y2="350" class="w"/>
+  <line x1="1104" y1="350" x2="1136" y2="350" class="w"/>
+  <line x1="1110" y1="358" x2="1130" y2="358" class="w"/>
+  <line x1="1116" y1="366" x2="1124" y2="366" class="w"/>
+  <text x="1080" y="400" class="val">DZ4</text>
+  <text x="1060" y="422" class="lab">1N5337B</text>
+  <text x="1060" y="444" class="lab">与 DZ3 并联</text>
+
+  <circle cx="1500" cy="180" r="4" fill="#111"/>
+  <line x1="1500" y1="180" x2="1500" y2="560" class="w"/>
+  <line x1="1500" y1="560" x2="760" y2="560" class="w"/>
+  <rect x="600" y="538" width="140" height="44" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="608" y="526" class="val">R8 1.0 Ω / 50 W</text>
+  <text x="608" y="606" class="lab">可靠电阻，串在电池正极与负载之间</text>
+  <line x1="600" y1="560" x2="420" y2="560" class="w"/>
+  <circle cx="406" cy="560" r="7" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text x="250" y="556" class="net">J3-1　VSYS</text>
+  <text x="250" y="580" class="lab">负载正极</text>
+
+  <circle cx="406" cy="680" r="7" fill="#fff" stroke="#111" stroke-width="2"/>
+  <line x1="406" y1="687" x2="406" y2="720" class="w"/>
+  <line x1="390" y1="720" x2="422" y2="720" class="w"/>
+  <line x1="396" y1="728" x2="416" y2="728" class="w"/>
+  <line x1="402" y1="736" x2="410" y2="736" class="w"/>
+  <text x="250" y="686" class="net">J3-2　负载负极</text>
+  <text x="250" y="710" class="lab">接地</text>
+
+  <text x="40" y="820" class="lab">负载电流经过 R8。250 mA 时压降约 0.25 V，500 mA 时压降约 0.50 V。</text>
+  <text x="40" y="848" class="lab">外部端子短路时，电流由 R8 限制。电池本体端子不引到外壳外面。</text>
+  <text x="40" y="876" class="lab">DZ3、DZ4 的阴极接 BAT+，阳极接地。正常充电最高 4.28 V，低于 4.7 V 齐纳的导通电压。</text>
+
+  <rect x="28" y="980" width="1200" height="70" fill="#f7f7f7" stroke="#ccc"/>
+  <text x="40" y="1008" class="note">夜间无输入时，CN3085 从电池取电低于 3 µA，分压电阻约 1.2 µA。指示灯不从电池取电。</text>
+  <text x="40" y="1032" class="note">参数、电阻计算和元件表见后续页。</text>
+</svg>
+</section>
+
+<section class="page calc">
+  <h1>按 Ex ib IIB T4 Gb 原则　参数与计算</h1>
+  <p>依据 GB/T 3836.4 / IEC 60079-11 表 A.1、表 A.2。组别 IIB，安全系数 1.5。输入最高按 30 V 计算。本文件是设计评估，不是防爆合格证，不能据此印制防爆标志。</p>
+  <table>
+    <tr><th>参数</th><th>数值</th><th>依据</th></tr>
+    <tr><td>Ui</td><td>30 V</td><td>输入最高电压</td></tr>
+    <tr><td>Ii</td><td>0.20 A</td><td>30 V / 150 Ω。表 A.1 在 30 V、IIB、系数 1.5 时允许 253 mA</td></tr>
+    <tr><td>Ci</td><td>0.10 µF</td><td>只有 C1。表 A.2 在 30 V、IIB、系数 1.5 时允许 0.560 µF</td></tr>
+    <tr><td>Li</td><td>0</td><td>功率回路没有电感</td></tr>
+    <tr><td>Uo</td><td>5.4 V</td><td>5.1 V 齐纳计及正公差后的最高钳位</td></tr>
+    <tr><td>Io</td><td>5.0 A</td><td>电池故障最高按 4.94 V，经 R8 最小阻值 0.99 Ω</td></tr>
+    <tr><td>Co</td><td>500 µF</td><td>5～6 V 时 IIB、系数 1.5 的允许电容远大于此值</td></tr>
+    <tr><td>Po</td><td>6.2 W</td><td>电池侧按 U×I/4，4.94 V × 5.0 A / 4</td></tr>
+    <tr><td>Tamb</td><td>−20 °C ～ +40 °C</td><td>T4 要求表面温度不超过 135 °C。R1、R8 故障发热必须实测</td></tr>
+  </table>
+
+  <h2>为什么改成电阻限流</h2>
+  <p>30 V、IIB、系数 1.5 只允许 0.560 µF 和 253 mA。原方案的 10 µF 输入电容和 22 µH 电感超过这个限额，降压芯片的限流也不能当作可靠限流。30 V 先经可靠电阻，再由齐纳钳到 5.4 V 以下，然后供给 CN3085。5 V 一侧允许的电容远大于 10 µF，所以 C2、C3、C4 可以保留。</p>
+  <p class="eq">R1 ≥ 30 V / 0.253 A = 119 Ω。取 150 Ω、1%、15 W。最小阻值约 148.5 Ω，短路电流约 202 mA。</p>
+  <p class="eq">短路功耗 P = 30² / 148.5 ≈ 6.1 W。15 W 的三分之二是 10 W，满足可靠电阻的功率降额。表面温度必须实测，不超过 135 °C。</p>
+  <p>在 30 V 和 253 mA 的限制下，充电电流不能再按 250 mA 设定。R2 取 8.2 kΩ，ICH = 1218 / 8200 ≈ 149 mA。</p>
+
+  <h2>输入电压与可提供的充电电流</h2>
+  <p>R1 上的压降随电流增大。输入经 D1 后，芯片输入电压约等于电池电压加充电芯片的压差。</p>
+  <p class="eq">30 V 时齐纳把 VREG 钳在约 5.1 V，R1 电流约 166 mA，充电芯片取约 149 mA。</p>
+  <p class="eq">24 V、电池约 4.0 V 时，可提供电流约 129 mA。18 V 时约 89 mA。12 V 时约 49 mA。</p>
+  <p>太阳能板的工作电压宜在较好日照下接近 18 V 或更高，否则充电电流会明显低于 149 mA。</p>
+
+  <h2>钳位</h2>
+  <p>ib 的电压钳位用两只齐纳。一只开路时，另一只仍须承受全部电流。DZ1、DZ2 为 5.1 V / 5 W，使 CN3085 输入不超过约 5.4 V，低于芯片 6 V 工作上限。DZ3、DZ4 为 4.7 V / 5 W，直接并在电池两端。若 CN3085 内部发生输入脚与电池脚短路，电池被钳在约 4.7 V，电流仍由 R1 限制。</p>
+  <p class="eq">充电最高电压 VBAT = 1.205 × (1 + 2.55 MΩ / 1.00 MΩ) = 4.28 V</p>
+  <p>4.28 V 低于 4.7 V 齐纳的下限，正常充电时 DZ3、DZ4 不导通。恒流约在 3.85 V 结束，随后以约 89 mA 维持约 45 min。</p>
+  <p class="eq">维持时间 T = 2654 × 1.02 + 4.98 = 2712 s ≈ 45.2 min。C3 宜用薄膜电容。</p>
+
+  <h2>负载电阻</h2>
+  <p>负载电流需要大于 250 mA 时，限流电阻不能取 10 Ω，否则压降会超过电池电压。R8 取 1.0 Ω、50 W 可靠线绕电阻。</p>
+  <p class="eq">250 mA 压降 0.25 V。500 mA 压降 0.50 V。</p>
+  <p class="eq">故障最高电压按 4.94 V，最小阻值 0.99 Ω，短路电流约 5.0 A，功耗约 24.7 W。50 W 的三分之二是 33 W，满足功率降额。</p>
+  <p>4.5 V 附近，IIB 允许的短路电流高于表 A.1 在 12 V 附近已经超过 5 A 的量级。外部电缆电感仍须按 IIB 电感曲线评定，必要时做火花试验。负载端子持续短路时的表面温度必须实测。</p>
+</section>
+
+<section class="page calc">
+  <h1>元件表</h1>
+  <table>
+    <tr><th>位号</th><th>参数</th><th>作用</th></tr>
+    <tr><td>F1</td><td>250 mA</td><td>保护齐纳。限流由 R1 承担</td></tr>
+    <tr><td>D1</td><td>SS510，100 V</td><td>输入防反接，耐压高于 30 V</td></tr>
+    <tr><td>R1</td><td>150 Ω，15 W，线绕，可靠电阻</td><td>30 V 回路限流</td></tr>
+    <tr><td>DZ1、DZ2</td><td>1N5338B，5.1 V，5 W</td><td>充电芯片电源钳位，两只并联</td></tr>
+    <tr><td>C1</td><td>100 nF，50 V</td><td>30 V 节点上的唯一电容</td></tr>
+    <tr><td>C2</td><td>1 µF，16 V</td><td>CN3085 输入电容，位于钳位之后</td></tr>
+    <tr><td>U1</td><td>CN3085，C93054</td><td>三节镍氢充电</td></tr>
+    <tr><td>R2</td><td>8.2 kΩ，1%</td><td>充电电流约 149 mA</td></tr>
+    <tr><td>R3、RT1</td><td>6.8 kΩ，10 kΩ NTC B3950</td><td>约 4 °C 至 39 °C 允许充电</td></tr>
+    <tr><td>R4、C3</td><td>1.02 MΩ，1 µF 薄膜</td><td>维持充电约 45 min</td></tr>
+    <tr><td>R5、LED1</td><td>1 kΩ，红色 LED</td><td>充电指示，由 VREG 供电</td></tr>
+    <tr><td>R6、R7</td><td>2.55 MΩ，1.00 MΩ</td><td>最高充电电压 4.28 V</td></tr>
+    <tr><td>C4</td><td>10 µF，16 V</td><td>电池端电容</td></tr>
+    <tr><td>DZ3、DZ4</td><td>1N5337B，4.7 V，5 W</td><td>电池故障钳位，两只并联</td></tr>
+    <tr><td>R8</td><td>1.0 Ω，50 W，线绕，可靠电阻</td><td>串在电池正极与负载之间</td></tr>
+    <tr><td>BT1</td><td>3 节镍氢</td><td>负极接地，电池端子不外露</td></tr>
+    <tr><td>J1</td><td>输入端子</td><td>最高 30 V</td></tr>
+    <tr><td>J2</td><td>电池座</td><td>仅内部连接</td></tr>
+    <tr><td>J3</td><td>负载端子</td><td>正极经 R8</td></tr>
+  </table>
+  <h2>安装与系统评定</h2>
+  <p>爬电距离和电气间隙按 GB/T 3836.4 中 30 V、ib、未涂覆的要求核算。</p>
+  <p>外接电缆的电容和电感要计入 Co、Lo。若两者都超过允许值的 1%，允许值还要减半。</p>
+  <p>若电源短路电流可能超过 0.20 A，电源和进线应放在安全区，R1 放在进入危险区的边界。</p>
+  <p>可靠电阻采用金属膜或线绕结构，并按故障功率降额使用。齐纳在一只开路后，剩下的一只须能长期承受全部故障电流。</p>
+  <p>本设计按本安评定常用的限能、限压和可靠元件原则绘制。火花点燃、表面温度、爬电距离和元件故障仍须由检验机构试验和评定。未取得证书前，不得把产品标为 Ex ib IIB T4 Gb。</p>
+</section>
+
+</body>
+</html>

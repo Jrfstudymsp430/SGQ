@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>三节镍氢太阳能充电原理图</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  .page { width: 1580px; height: 1080px; page-break-after: always; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  svg { width: 1580px; height: 1080px; display: block; }
+  text { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; fill: #111; }
+  .title { font-size: 32px; font-weight: 700; }
+  .sub { font-size: 18px; }
+  .lab { font-size: 18px; }
+  .val { font-size: 17px; font-weight: 700; }
+  .net { font-size: 18px; font-weight: 700; fill: #0a3d6b; }
+  .pin { font-size: 16px; }
+  .note { font-size: 16px; }
+  .w { stroke: #111; stroke-width: 2.2; fill: none; }
+  .box { stroke: #111; stroke-width: 2.4; fill: #f3f6f8; }
+</style>
+</head>
+<body>
+
+<section class="page">
+<svg viewBox="0 0 1580 1080" xmlns="http://www.w3.org/2000/svg">
+  <text x="36" y="46" class="title">三节镍氢太阳能充电原理图　第 1 页 / 2</text>
+  <text x="36" y="76" class="sub">太阳能输入、保护、LMR36510ADDAR 降压到约 5.22 V</text>
+
+  <text x="36" y="140" class="net">SOLAR+</text>
+  <circle cx="70" cy="180" r="7" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="48" y="210" class="lab">J1-1</text>
+  <line x1="77" y1="180" x2="130" y2="180" class="w"/>
+
+  <rect x="130" y="162" width="78" height="36" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="132" y="154" class="val">F1</text>
+  <text x="128" y="220" class="lab">500 mA</text>
+  <line x1="208" y1="180" x2="260" y2="180" class="w"/>
+
+  <polygon points="260,162 260,198 296,180" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="296" y1="160" x2="296" y2="200" class="w"/>
+  <line x1="296" y1="180" x2="360" y2="180" class="w"/>
+  <text x="248" y="150" class="val">D1 SS510</text>
+  <text x="248" y="224" class="lab">防反接</text>
+
+  <line x1="360" y1="180" x2="900" y2="180" class="w"/>
+  <text x="430" y="168" class="net">VIN_PV</text>
+
+  <circle cx="400" cy="180" r="4" fill="#111"/>
+  <line x1="400" y1="180" x2="400" y2="250" class="w"/>
+  <polygon points="382,250 418,250 400,278" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <polygon points="382,306 418,306 400,278" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="378" y1="246" x2="422" y2="254" class="w"/>
+  <line x1="400" y1="306" x2="400" y2="340" class="w"/>
+  <line x1="382" y1="340" x2="418" y2="340" class="w"/>
+  <line x1="388" y1="348" x2="412" y2="348" class="w"/>
+  <line x1="394" y1="356" x2="406" y2="356" class="w"/>
+  <text x="424" y="282" class="val">D2</text>
+  <text x="424" y="304" class="lab">SMAJ40A</text>
+
+  <circle cx="530" cy="180" r="4" fill="#111"/>
+  <line x1="530" y1="180" x2="530" y2="250" class="w"/>
+  <line x1="512" y1="250" x2="548" y2="250" class="w"/>
+  <line x1="512" y1="262" x2="548" y2="262" class="w"/>
+  <line x1="530" y1="262" x2="530" y2="340" class="w"/>
+  <line x1="512" y1="340" x2="548" y2="340" class="w"/>
+  <line x1="518" y1="348" x2="542" y2="348" class="w"/>
+  <line x1="524" y1="356" x2="536" y2="356" class="w"/>
+  <text x="554" y="258" class="val">C1</text>
+  <text x="554" y="280" class="lab">10 µF / 100 V</text>
+
+  <circle cx="680" cy="180" r="4" fill="#111"/>
+  <line x1="680" y1="180" x2="680" y2="250" class="w"/>
+  <line x1="662" y1="250" x2="698" y2="250" class="w"/>
+  <line x1="662" y1="262" x2="698" y2="262" class="w"/>
+  <line x1="680" y1="262" x2="680" y2="340" class="w"/>
+  <line x1="662" y1="340" x2="698" y2="340" class="w"/>
+  <line x1="668" y1="348" x2="692" y2="348" class="w"/>
+  <line x1="674" y1="356" x2="686" y2="356" class="w"/>
+  <text x="560" y="430" class="val">C2 100 nF / 100 V</text>
+
+  <circle cx="820" cy="180" r="4" fill="#111"/>
+  <line x1="820" y1="180" x2="820" y2="220" class="w"/>
+  <rect x="802" y="220" width="36" height="70" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="700" y="210" class="val">R1 549 kΩ</text>
+  <line x1="820" y1="290" x2="820" y2="320" class="w"/>
+  <circle cx="820" cy="320" r="4" fill="#111"/>
+  <text x="760" y="316" class="net">EN</text>
+  <line x1="820" y1="320" x2="900" y2="320" class="w"/>
+  <line x1="820" y1="320" x2="820" y2="350" class="w"/>
+  <rect x="802" y="350" width="36" height="70" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="700" y="390" class="val">R2 100 kΩ</text>
+  <line x1="820" y1="420" x2="820" y2="450" class="w"/>
+  <line x1="802" y1="450" x2="838" y2="450" class="w"/>
+  <line x1="808" y1="458" x2="832" y2="458" class="w"/>
+  <line x1="814" y1="466" x2="826" y2="466" class="w"/>
+  <text x="760" y="496" class="lab">约 8.0 V 开启</text>
+  <text x="760" y="520" class="lab">约 7.3 V 关闭</text>
+
+  <rect x="900" y="140" width="280" height="340" class="box"/>
+  <text x="930" y="176" class="val">U1 LMR36510ADDAR</text>
+  <text x="960" y="202" class="lab">立创 C1858393</text>
+
+  <line x1="900" y1="180" x2="900" y2="230" class="w"/>
+  <text x="912" y="236" class="pin">2 VIN</text>
+  <text x="912" y="326" class="pin">3 EN</text>
+  <text x="912" y="430" class="pin">1 PGND</text>
+  <line x1="900" y1="424" x2="860" y2="424" class="w"/>
+  <line x1="860" y1="424" x2="860" y2="450" class="w"/>
+  <line x1="842" y1="450" x2="878" y2="450" class="w"/>
+  <line x1="848" y1="458" x2="872" y2="458" class="w"/>
+  <line x1="854" y1="466" x2="866" y2="466" class="w"/>
+
+  <text x="1060" y="236" class="pin">7 BOOT</text>
+  <text x="1074" y="300" class="pin">8 SW</text>
+  <text x="1068" y="364" class="pin">6 VCC</text>
+  <text x="1080" y="428" class="pin">5 FB</text>
+  <text x="980" y="456" class="pin">4 PG 悬空</text>
+  <text x="960" y="500" class="lab">散热焊盘接 GND</text>
+
+  <line x1="1180" y1="230" x2="1230" y2="230" class="w"/>
+  <line x1="1230" y1="230" x2="1230" y2="252" class="w"/>
+  <line x1="1212" y1="252" x2="1248" y2="252" class="w"/>
+  <line x1="1212" y1="264" x2="1248" y2="264" class="w"/>
+  <line x1="1230" y1="264" x2="1230" y2="294" class="w"/>
+  <line x1="1180" y1="294" x2="1230" y2="294" class="w"/>
+  <text x="1188" y="220" class="val">C3 100 nF / 25 V</text>
+
+  <line x1="1180" y1="294" x2="1280" y2="294" class="w"/>
+  <text x="1200" y="286" class="net">SW</text>
+  <path d="M1280 294 q12 -18 24 0 q12 -18 24 0 q12 -18 24 0 q12 -18 24 0" class="w"/>
+  <line x1="1376" y1="294" x2="1520" y2="294" class="w"/>
+  <text x="1288" y="248" class="val">L1 22 µH，Isat ≥ 1.5 A</text>
+  <text x="1390" y="278" class="net">+5V2</text>
+  <text x="1390" y="330" class="lab">去第 2 页</text>
+
+  <line x1="1180" y1="358" x2="1230" y2="358" class="w"/>
+  <line x1="1230" y1="358" x2="1230" y2="386" class="w"/>
+  <line x1="1212" y1="386" x2="1248" y2="386" class="w"/>
+  <line x1="1212" y1="398" x2="1248" y2="398" class="w"/>
+  <line x1="1230" y1="398" x2="1230" y2="430" class="w"/>
+  <line x1="1212" y1="430" x2="1248" y2="430" class="w"/>
+  <line x1="1218" y1="438" x2="1242" y2="438" class="w"/>
+  <line x1="1224" y1="446" x2="1236" y2="446" class="w"/>
+  <text x="1256" y="396" class="val">C4 1 µF / 16 V</text>
+
+  <circle cx="1420" cy="294" r="4" fill="#111"/>
+  <line x1="1420" y1="294" x2="1420" y2="370" class="w"/>
+  <line x1="1402" y1="370" x2="1438" y2="370" class="w"/>
+  <line x1="1402" y1="382" x2="1438" y2="382" class="w"/>
+  <line x1="1420" y1="382" x2="1420" y2="430" class="w"/>
+  <line x1="1402" y1="430" x2="1438" y2="430" class="w"/>
+  <line x1="1408" y1="438" x2="1432" y2="438" class="w"/>
+  <line x1="1414" y1="446" x2="1426" y2="446" class="w"/>
+  <text x="1436" y="360" class="val">C5</text>
+  <text x="1436" y="382" class="lab">22 µF</text>
+
+  <circle cx="1500" cy="294" r="4" fill="#111"/>
+  <line x1="1500" y1="294" x2="1500" y2="370" class="w"/>
+  <line x1="1482" y1="370" x2="1518" y2="370" class="w"/>
+  <line x1="1482" y1="382" x2="1518" y2="382" class="w"/>
+  <line x1="1500" y1="382" x2="1500" y2="430" class="w"/>
+  <line x1="1482" y1="430" x2="1518" y2="430" class="w"/>
+  <line x1="1488" y1="438" x2="1512" y2="438" class="w"/>
+  <line x1="1494" y1="446" x2="1506" y2="446" class="w"/>
+  <text x="1436" y="470" class="val">C6 22 µF / 16 V</text>
+
+  <circle cx="1360" cy="294" r="4" fill="#111"/>
+  <line x1="1360" y1="294" x2="1360" y2="500" class="w"/>
+  <line x1="1360" y1="500" x2="1360" y2="520" class="w"/>
+  <rect x="1342" y="520" width="36" height="70" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="1386" y="558" class="val">R3 100 kΩ</text>
+  <line x1="1360" y1="590" x2="1360" y2="620" class="w"/>
+  <circle cx="1360" cy="620" r="4" fill="#111"/>
+  <text x="1372" y="616" class="net">FB</text>
+  <line x1="1360" y1="620" x2="1180" y2="422" class="w"/>
+  <line x1="1360" y1="620" x2="1360" y2="650" class="w"/>
+  <rect x="1342" y="650" width="36" height="70" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="1386" y="688" class="val">R4 23.7 kΩ</text>
+  <line x1="1360" y1="720" x2="1360" y2="750" class="w"/>
+  <line x1="1342" y1="750" x2="1378" y2="750" class="w"/>
+  <line x1="1348" y1="758" x2="1372" y2="758" class="w"/>
+  <line x1="1354" y1="766" x2="1366" y2="766" class="w"/>
+  <text x="1280" y="800" class="lab">输出 ≈ 5.22 V</text>
+
+  <text x="36" y="250" class="net">SOLAR-</text>
+  <circle cx="70" cy="290" r="7" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="48" y="320" class="lab">J1-2</text>
+  <line x1="77" y1="290" x2="150" y2="290" class="w"/>
+  <line x1="150" y1="290" x2="150" y2="340" class="w"/>
+  <line x1="132" y1="340" x2="168" y2="340" class="w"/>
+  <line x1="138" y1="348" x2="162" y2="348" class="w"/>
+  <line x1="144" y1="356" x2="156" y2="356" class="w"/>
+
+  <rect x="36" y="840" width="1500" height="200" fill="#fafafa" stroke="#bbb"/>
+  <text x="56" y="874" class="val">第 1 页说明</text>
+  <text x="56" y="904" class="note">1. 按太阳能开路电压 Voc ≤ 40 V 设计。输入电容耐压 100 V。</text>
+  <text x="56" y="932" class="note">2. R1 / R2 设定启动电压：约 8.0 V 开启，约 7.3 V 关闭。</text>
+  <text x="56" y="960" class="note">3. 输出电压 = 1.0 × (1 + 100 kΩ / 23.7 kΩ) ≈ 5.22 V，供给第 2 页 CN3085。</text>
+  <text x="56" y="988" class="note">4. +5V2、GND 与第 2 页同名网络相连。</text>
+  <text x="56" y="1016" class="note">5. U1 的 PG 脚悬空，EN 不可悬空。</text>
+</svg>
+</section>
+
+<section class="page">
+<svg viewBox="0 0 1580 1080" xmlns="http://www.w3.org/2000/svg">
+  <text x="36" y="46" class="title">三节镍氢太阳能充电原理图　第 2 页 / 2</text>
+  <text x="36" y="76" class="sub">CN3085 给 3 节镍氢充电，恒流约 250 mA。负载从电池取电，不受 250 mA 限制。</text>
+
+  <text x="36" y="120" class="net">+5V2　来自第 1 页</text>
+  <line x1="36" y1="140" x2="1500" y2="140" class="w"/>
+
+  <rect x="430" y="250" width="300" height="430" class="box"/>
+  <text x="490" y="286" class="val">U2 CN3085</text>
+  <text x="500" y="312" class="lab">立创 C93054　SOP-8-EP</text>
+
+  <line x1="180" y1="140" x2="180" y2="360" class="w"/>
+  <line x1="180" y1="360" x2="430" y2="360" class="w"/>
+  <text x="442" y="366" class="pin">4 VIN</text>
+
+  <circle cx="250" cy="360" r="4" fill="#111"/>
+  <line x1="250" y1="360" x2="250" y2="400" class="w"/>
+  <line x1="232" y1="400" x2="268" y2="400" class="w"/>
+  <line x1="232" y1="412" x2="268" y2="412" class="w"/>
+  <line x1="250" y1="412" x2="250" y2="450" class="w"/>
+  <line x1="232" y1="450" x2="268" y2="450" class="w"/>
+  <line x1="238" y1="458" x2="262" y2="458" class="w"/>
+  <line x1="244" y1="466" x2="256" y2="466" class="w"/>
+  <text x="276" y="412" class="val">C7 1 µF / 16 V</text>
+
+  <text x="442" y="420" class="pin">3 GND</text>
+  <line x1="430" y1="414" x2="390" y2="414" class="w"/>
+  <line x1="390" y1="414" x2="390" y2="450" class="w"/>
+  <line x1="372" y1="450" x2="408" y2="450" class="w"/>
+  <line x1="378" y1="458" x2="402" y2="458" class="w"/>
+  <line x1="384" y1="466" x2="396" y2="466" class="w"/>
+  <text x="520" y="660" class="lab">EP 接 GND</text>
+
+  <text x="442" y="480" class="pin">2 ISET</text>
+  <line x1="430" y1="474" x2="360" y2="474" class="w"/>
+  <line x1="360" y1="474" x2="360" y2="510" class="w"/>
+  <rect x="342" y="510" width="36" height="70" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="200" y="546" class="val">R5 4.87 kΩ</text>
+  <text x="200" y="570" class="lab">约 250 mA</text>
+  <line x1="360" y1="580" x2="360" y2="616" class="w"/>
+  <line x1="342" y1="616" x2="378" y2="616" class="w"/>
+  <line x1="348" y1="624" x2="372" y2="624" class="w"/>
+  <line x1="354" y1="632" x2="366" y2="632" class="w"/>
+
+  <text x="442" y="540" class="pin">1 TEMP</text>
+  <line x1="430" y1="534" x2="120" y2="534" class="w"/>
+  <circle cx="120" cy="534" r="4" fill="#111"/>
+  <text x="128" y="524" class="net">TEMP</text>
+
+  <line x1="120" y1="534" x2="120" y2="470" class="w"/>
+  <rect x="102" y="400" width="36" height="70" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="120" y1="400" x2="120" y2="360" class="w"/>
+  <line x1="120" y1="360" x2="180" y2="360" class="w"/>
+  <text x="146" y="430" class="val">R6</text>
+  <text x="146" y="452" class="lab">6.8 kΩ</text>
+
+  <line x1="120" y1="534" x2="120" y2="700" class="w"/>
+  <rect x="102" y="700" width="36" height="70" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="120" y1="770" x2="120" y2="806" class="w"/>
+  <line x1="102" y1="806" x2="138" y2="806" class="w"/>
+  <line x1="108" y1="814" x2="132" y2="814" class="w"/>
+  <line x1="114" y1="822" x2="126" y2="822" class="w"/>
+  <text x="146" y="730" class="val">RT1</text>
+  <text x="146" y="752" class="lab">10 kΩ NTC</text>
+  <text x="146" y="774" class="lab">B3950</text>
+  <text x="36" y="850" class="lab">贴在电池上，约 4–39 °C 允许充电。</text>
+  <text x="36" y="874" class="lab">电池没有 NTC 时，TEMP 接地。</text>
+
+  <text x="640" y="366" class="pin">6 RC</text>
+  <line x1="730" y1="360" x2="800" y2="360" class="w"/>
+  <circle cx="800" cy="360" r="4" fill="#111"/>
+  <line x1="800" y1="360" x2="800" y2="250" class="w"/>
+  <rect x="782" y="180" width="36" height="70" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="800" y1="180" x2="800" y2="140" class="w"/>
+  <text x="826" y="210" class="val">R7 1.02 MΩ</text>
+  <text x="826" y="234" class="lab">接 +5V2</text>
+
+  <line x1="800" y1="360" x2="800" y2="400" class="w"/>
+  <line x1="782" y1="400" x2="818" y2="400" class="w"/>
+  <line x1="782" y1="412" x2="818" y2="412" class="w"/>
+  <line x1="800" y1="412" x2="800" y2="450" class="w"/>
+  <line x1="782" y1="450" x2="818" y2="450" class="w"/>
+  <line x1="788" y1="458" x2="812" y2="458" class="w"/>
+  <line x1="794" y1="466" x2="806" y2="466" class="w"/>
+  <text x="826" y="412" class="val">C8 1 µF</text>
+  <text x="826" y="436" class="lab">维持约 45 min</text>
+
+  <text x="620" y="420" class="pin">7 CHRG</text>
+  <line x1="730" y1="414" x2="900" y2="414" class="w"/>
+  <line x1="900" y1="414" x2="900" y2="250" class="w"/>
+  <line x1="882" y1="250" x2="918" y2="250" class="w"/>
+  <polygon points="882,286 918,286 900,250" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="900" y1="286" x2="900" y2="310" class="w"/>
+  <rect x="882" y="310" width="36" height="50" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="900" y1="360" x2="1060" y2="360" class="w"/>
+  <line x1="1060" y1="360" x2="1060" y2="140" class="w"/>
+  <circle cx="1060" cy="140" r="4" fill="#111"/>
+  <text x="924" y="270" class="val">LED1 红色</text>
+  <text x="924" y="336" class="val">R8 1 kΩ</text>
+  <text x="924" y="358" class="lab">充电时亮</text>
+
+  <text x="650" y="480" class="pin">5 BAT</text>
+  <line x1="730" y1="474" x2="1280" y2="474" class="w"/>
+  <text x="900" y="462" class="net">BAT+</text>
+
+  <circle cx="1120" cy="474" r="4" fill="#111"/>
+  <line x1="1120" y1="474" x2="1120" y2="520" class="w"/>
+  <line x1="1102" y1="520" x2="1138" y2="520" class="w"/>
+  <line x1="1102" y1="532" x2="1138" y2="532" class="w"/>
+  <line x1="1120" y1="532" x2="1120" y2="570" class="w"/>
+  <line x1="1102" y1="570" x2="1138" y2="570" class="w"/>
+  <line x1="1108" y1="578" x2="1132" y2="578" class="w"/>
+  <line x1="1114" y1="586" x2="1126" y2="586" class="w"/>
+  <text x="1146" y="532" class="val">C9 10 µF / 16 V</text>
+
+  <text x="650" y="540" class="pin">8 FB</text>
+  <line x1="730" y1="534" x2="860" y2="534" class="w"/>
+  <line x1="860" y1="534" x2="860" y2="620" class="w"/>
+  <circle cx="860" cy="620" r="4" fill="#111"/>
+  <text x="872" y="612" class="net">FB_BAT</text>
+
+  <line x1="860" y1="620" x2="980" y2="620" class="w"/>
+  <rect x="980" y="602" width="78" height="36" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="1058" y1="620" x2="1200" y2="620" class="w"/>
+  <line x1="1200" y1="620" x2="1200" y2="474" class="w"/>
+  <circle cx="1200" cy="474" r="4" fill="#111"/>
+  <text x="980" y="590" class="val">R9 2.67 MΩ</text>
+
+  <line x1="860" y1="620" x2="860" y2="660" class="w"/>
+  <rect x="842" y="660" width="36" height="70" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="886" y="698" class="val">R10 1.00 MΩ</text>
+  <line x1="860" y1="730" x2="860" y2="766" class="w"/>
+  <line x1="842" y1="766" x2="878" y2="766" class="w"/>
+  <line x1="848" y1="774" x2="872" y2="774" class="w"/>
+  <line x1="854" y1="782" x2="866" y2="782" class="w"/>
+  <text x="760" y="812" class="lab">最高约 4.42 V</text>
+
+  <line x1="1280" y1="474" x2="1360" y2="474" class="w"/>
+  <line x1="1360" y1="474" x2="1360" y2="510" class="w"/>
+  <line x1="1332" y1="510" x2="1388" y2="510" class="w"/>
+  <line x1="1344" y1="526" x2="1376" y2="526" class="w"/>
+  <line x1="1332" y1="542" x2="1388" y2="542" class="w"/>
+  <line x1="1344" y1="558" x2="1376" y2="558" class="w"/>
+  <line x1="1332" y1="574" x2="1388" y2="574" class="w"/>
+  <line x1="1344" y1="590" x2="1376" y2="590" class="w"/>
+  <line x1="1360" y1="590" x2="1360" y2="630" class="w"/>
+  <line x1="1342" y1="630" x2="1378" y2="630" class="w"/>
+  <line x1="1348" y1="638" x2="1372" y2="638" class="w"/>
+  <line x1="1354" y1="646" x2="1366" y2="646" class="w"/>
+  <text x="1396" y="530" class="val">BT1</text>
+  <text x="1396" y="554" class="lab">3 节镍氢串联</text>
+  <text x="1396" y="578" class="lab">J2：BAT+ / NTC / BAT-</text>
+  <text x="1396" y="602" class="lab">NTC 另一端接 BAT-</text>
+
+  <circle cx="1280" cy="474" r="4" fill="#111"/>
+  <line x1="1280" y1="474" x2="1280" y2="700" class="w"/>
+  <line x1="1280" y1="700" x2="1360" y2="700" class="w"/>
+  <rect x="1360" y="682" width="70" height="36" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="1368" y="674" class="val">F2 1 A</text>
+  <line x1="1430" y1="700" x2="1480" y2="700" class="w"/>
+  <circle cx="1490" cy="700" r="7" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <text x="1400" y="736" class="net">VSYS　J3-1 负载+</text>
+  <text x="1280" y="770" class="lab">负载电流不受 250 mA 限制</text>
+
+  <circle cx="1490" cy="800" r="7" fill="#fff" stroke="#111" stroke-width="2.2"/>
+  <line x1="1490" y1="807" x2="1490" y2="840" class="w"/>
+  <line x1="1472" y1="840" x2="1508" y2="840" class="w"/>
+  <line x1="1478" y1="848" x2="1502" y2="848" class="w"/>
+  <line x1="1484" y1="856" x2="1496" y2="856" class="w"/>
+  <text x="1400" y="806" class="lab">J3-2 负载-</text>
+
+  <rect x="36" y="900" width="1500" height="150" fill="#fafafa" stroke="#bbb"/>
+  <text x="56" y="932" class="val">第 2 页说明</text>
+  <text x="56" y="960" class="note">1. 充电电流 ICH = 1218 / 4.87 kΩ ≈ 250 mA。光照不足时实际电流低于此值。</text>
+  <text x="56" y="986" class="note">2. 恒流在约 3.98 V 结束，随后约 150 mA 维持约 45 min。电压到约 4.42 V 时钳位。</text>
+  <text x="56" y="1012" class="note">3. 无太阳能时 U2 睡眠。LED1 只从 +5V2 取电。电池不可反接。R5、R9、R10 用 1%。</text>
+  <text x="56" y="1038" class="note">4. 跨线无圆点表示不相连。有圆点表示连接。</text>
+</svg>
+</section>
+
+</body>
+</html>
