@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>RS-485 保护电路设计</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #17202a; }
+  .page {
+    width: 1580px;
+    height: 1080px;
+    page-break-after: always;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 28px 36px 24px;
+    font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h2 { font-size: 22px; margin: 16px 0 8px; }
+  p, li { font-size: 16px; line-height: 1.45; margin: 4px 0; }
+  .sub { font-size: 16px; color: #334; margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  th, td { border: 1px solid #243040; padding: 6px 8px; font-size: 14.5px; text-align: left; vertical-align: top; }
+  th { background: #e7eef5; }
+  .note { font-size: 14.5px; color: #243040; }
+  svg { width: 1508px; height: 930px; display: block; }
+  text { font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; fill: #17202a; }
+  .w { stroke: #17202a; stroke-width: 2.2; fill: none; }
+  .thin { stroke: #17202a; stroke-width: 1.6; fill: none; }
+  .box { stroke: #17202a; stroke-width: 2; fill: #f4f7fa; }
+  .chip { stroke: #17202a; stroke-width: 2.2; fill: #eef4ea; }
+  .lab { font-size: 15px; }
+  .val { font-size: 14px; font-weight: 700; }
+  .net { font-size: 15px; font-weight: 700; fill: #0b3d6e; }
+  .small { font-size: 13px; }
+  .title { font-size: 26px; font-weight: 700; }
+  .footer { position: absolute; left: 36px; right: 36px; bottom: 12px; font-size: 13px; color: #445; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <svg viewBox="0 0 1508 930" xmlns="http://www.w3.org/2000/svg">
+    <text x="0" y="28" class="title">RS-485 保护电路原理图</text>
+    <text x="0" y="52" class="lab">非隔离半双工端口。从左到右：端子、气体放电管、配合电阻、自恢复保险丝、SM712、限流电阻、共模电感、终端与偏置、收发器。</text>
+
+    <!-- connector -->
+    <rect x="18" y="150" width="118" height="600" class="box"/>
+    <text x="36" y="176" class="val">J1 端子</text>
+    <text x="28" y="198" class="small">3.81 mm</text>
+
+    <circle cx="136" cy="250" r="5" fill="#17202a"/>
+    <text x="28" y="246" class="net">1 A</text>
+    <line x1="136" y1="250" x2="250" y2="250" class="w"/>
+
+    <circle cx="136" cy="560" r="5" fill="#17202a"/>
+    <text x="28" y="556" class="net">2 B</text>
+    <line x1="136" y1="560" x2="250" y2="560" class="w"/>
+
+    <circle cx="136" cy="640" r="5" fill="#17202a"/>
+    <text x="28" y="636" class="net">3 GND</text>
+    <line x1="136" y1="640" x2="210" y2="640" class="w"/>
+    <line x1="210" y1="640" x2="210" y2="700" class="w"/>
+    <line x1="196" y1="700" x2="224" y2="700" class="w"/>
+    <line x1="200" y1="708" x2="220" y2="708" class="w"/>
+    <line x1="205" y1="716" x2="215" y2="716" class="w"/>
+    <text x="228" y="708" class="small">收发器地</text>
+
+    <circle cx="136" cy="720" r="5" fill="#17202a"/>
+    <text x="28" y="716" class="net">4 SHIELD</text>
+    <line x1="136" y1="720" x2="188" y2="720" class="w"/>
+    <line x1="188" y1="720" x2="188" y2="790" class="w"/>
+    <line x1="188" y1="790" x2="250" y2="790" class="w"/>
+
+    <!-- GDT -->
+    <line x1="250" y1="250" x2="292" y2="250" class="w"/>
+    <line x1="250" y1="560" x2="292" y2="560" class="w"/>
+    <circle cx="292" cy="250" r="4" fill="#17202a"/>
+    <circle cx="292" cy="560" r="4" fill="#17202a"/>
+    <line x1="292" y1="250" x2="292" y2="330" class="w"/>
+    <line x1="292" y1="480" x2="292" y2="560" class="w"/>
+    <path d="M274 330 L310 330 L292 358 Z" class="thin"/>
+    <path d="M274 480 L310 480 L292 452 Z" class="thin"/>
+    <line x1="292" y1="358" x2="292" y2="392" class="w"/>
+    <line x1="292" y1="418" x2="292" y2="452" class="w"/>
+    <circle cx="292" cy="405" r="13" class="thin"/>
+    <line x1="305" y1="405" x2="330" y2="405" class="w"/>
+    <line x1="330" y1="405" x2="330" y2="548" class="w"/>
+    <line x1="330" y1="572" x2="330" y2="790" class="w"/>
+    <text x="360" y="388" class="val">GDT1</text>
+    <text x="360" y="406" class="small">3R090A-5S</text>
+    <text x="360" y="424" class="small">90 V 三极</text>
+
+    <line x1="292" y1="250" x2="370" y2="250" class="w"/>
+    <line x1="292" y1="560" x2="322" y2="560" class="w"/>
+    <path d="M322 560 C328 548, 332 548, 338 560" class="w"/>
+    <line x1="338" y1="560" x2="370" y2="560" class="w"/>
+
+    <!-- coordination resistors -->
+    <rect x="370" y="236" width="78" height="28" class="box"/>
+    <text x="384" y="255" class="val">R1</text>
+    <text x="362" y="226" class="small">4.7 Ω / 2 W</text>
+    <rect x="370" y="546" width="78" height="28" class="box"/>
+    <text x="384" y="565" class="val">R2</text>
+    <text x="362" y="596" class="small">4.7 Ω / 2 W</text>
+    <line x1="448" y1="250" x2="500" y2="250" class="w"/>
+    <line x1="448" y1="560" x2="500" y2="560" class="w"/>
+
+    <!-- PTC -->
+    <rect x="500" y="236" width="86" height="28" class="box"/>
+    <text x="512" y="255" class="val">F1</text>
+    <text x="488" y="226" class="small">0.5 A / 60 V</text>
+    <rect x="500" y="546" width="86" height="28" class="box"/>
+    <text x="512" y="565" class="val">F2</text>
+    <text x="488" y="596" class="small">0.5 A / 60 V</text>
+    <line x1="586" y1="250" x2="680" y2="250" class="w"/>
+    <line x1="586" y1="560" x2="680" y2="560" class="w"/>
+
+    <!-- SM712 -->
+    <circle cx="680" cy="250" r="4" fill="#17202a"/>
+    <circle cx="680" cy="560" r="4" fill="#17202a"/>
+    <line x1="680" y1="250" x2="680" y2="330" class="w"/>
+    <rect x="628" y="330" width="104" height="170" class="chip"/>
+    <text x="652" y="354" class="val">D1</text>
+    <text x="644" y="374" class="small">SM712</text>
+    <text x="640" y="400" class="small">1 → A</text>
+    <text x="640" y="422" class="small">2 → B</text>
+    <text x="640" y="444" class="small">3 → GND</text>
+    <text x="638" y="470" class="small">−7 V / +12 V</text>
+    <line x1="732" y1="430" x2="748" y2="430" class="w"/>
+    <line x1="748" y1="430" x2="748" y2="560" class="w"/>
+    <line x1="680" y1="500" x2="680" y2="640" class="w"/>
+    <line x1="666" y1="640" x2="694" y2="640" class="w"/>
+    <line x1="670" y1="648" x2="690" y2="648" class="w"/>
+    <line x1="675" y1="656" x2="685" y2="656" class="w"/>
+    <text x="640" y="676" class="small">GND</text>
+
+    <line x1="680" y1="250" x2="760" y2="250" class="w"/>
+    <line x1="680" y1="560" x2="760" y2="560" class="w"/>
+
+    <!-- series resistors -->
+    <rect x="760" y="236" width="78" height="28" class="box"/>
+    <text x="776" y="255" class="val">R3</text>
+    <text x="758" y="226" class="small">10 Ω / 1%</text>
+    <rect x="760" y="546" width="78" height="28" class="box"/>
+    <text x="776" y="565" class="val">R4</text>
+    <text x="758" y="596" class="small">10 Ω / 1%</text>
+    <line x1="838" y1="250" x2="890" y2="250" class="w"/>
+    <line x1="838" y1="560" x2="890" y2="560" class="w"/>
+
+    <!-- CMC -->
+    <rect x="890" y="220" width="92" height="370" class="box"/>
+    <text x="908" y="244" class="val">L1</text>
+    <text x="900" y="400" class="small">共模电感</text>
+    <text x="898" y="418" class="small">2×47 µH</text>
+    <path d="M890 250 C910 250, 910 232, 928 232 C946 232, 946 250, 964 250 C982 250, 982 232, 982 250" class="thin"/>
+    <path d="M890 560 C910 560, 910 542, 928 542 C946 542, 946 560, 964 560 C982 560, 982 542, 982 560" class="thin"/>
+    <line x1="982" y1="250" x2="1030" y2="250" class="w"/>
+    <line x1="982" y1="560" x2="1030" y2="560" class="w"/>
+
+    <!-- termination -->
+    <circle cx="1060" cy="250" r="4" fill="#17202a"/>
+    <circle cx="1060" cy="560" r="4" fill="#17202a"/>
+    <line x1="1030" y1="250" x2="1188" y2="250" class="w"/>
+    <line x1="1030" y1="560" x2="1188" y2="560" class="w"/>
+    <line x1="1060" y1="250" x2="1060" y2="330" class="w"/>
+    <rect x="1046" y="330" width="28" height="70" class="box"/>
+    <text x="1082" y="360" class="val">R5</text>
+    <text x="1082" y="378" class="small">120 Ω</text>
+    <line x1="1060" y1="400" x2="1060" y2="430" class="w"/>
+    <line x1="1048" y1="430" x2="1072" y2="430" class="w"/>
+    <line x1="1048" y1="442" x2="1072" y2="442" class="w"/>
+    <text x="1078" y="442" class="small">JP1</text>
+    <line x1="1060" y1="442" x2="1060" y2="560" class="w"/>
+    <text x="1018" y="470" class="small">仅总线两端闭合</text>
+
+    <!-- bias -->
+    <circle cx="1148" cy="250" r="4" fill="#17202a"/>
+    <circle cx="1148" cy="560" r="4" fill="#17202a"/>
+    <line x1="1148" y1="250" x2="1148" y2="196" class="w"/>
+    <rect x="1134" y="126" width="28" height="70" class="box"/>
+    <line x1="1148" y1="126" x2="1148" y2="108" class="w"/>
+    <text x="1168" y="150" class="val">R6</text>
+    <text x="1168" y="168" class="small">680 Ω</text>
+    <line x1="1136" y1="108" x2="1160" y2="108" class="w"/>
+    <line x1="1136" y1="96" x2="1160" y2="96" class="w"/>
+    <text x="1168" y="106" class="small">JP2</text>
+    <line x1="1148" y1="96" x2="1148" y2="78" class="w"/>
+    <line x1="1134" y1="78" x2="1162" y2="78" class="w"/>
+    <text x="1168" y="82" class="net">VCC</text>
+
+    <line x1="1148" y1="560" x2="1148" y2="612" class="w"/>
+    <rect x="1134" y="612" width="28" height="70" class="box"/>
+    <line x1="1148" y1="682" x2="1148" y2="700" class="w"/>
+    <text x="1168" y="640" class="val">R7</text>
+    <text x="1168" y="658" class="small">680 Ω</text>
+    <line x1="1136" y1="700" x2="1160" y2="700" class="w"/>
+    <line x1="1136" y1="712" x2="1160" y2="712" class="w"/>
+    <text x="1168" y="712" class="small">JP2</text>
+    <line x1="1148" y1="712" x2="1148" y2="732" class="w"/>
+    <line x1="1134" y1="732" x2="1162" y2="732" class="w"/>
+    <line x1="1138" y1="740" x2="1158" y2="740" class="w"/>
+    <line x1="1143" y1="748" x2="1153" y2="748" class="w"/>
+    <text x="1168" y="744" class="small">GND</text>
+    <text x="1010" y="768" class="small">偏置只装在一个节点，中间节点断开 JP2</text>
+
+    <!-- transceiver -->
+    <line x1="1188" y1="250" x2="1260" y2="250" class="w"/>
+    <line x1="1188" y1="560" x2="1260" y2="560" class="w"/>
+    <rect x="1260" y="210" width="220" height="390" class="chip"/>
+    <text x="1304" y="242" class="val">U1</text>
+    <text x="1284" y="266" class="lab">RS-485 收发器</text>
+    <text x="1280" y="300" class="net">A</text>
+    <text x="1280" y="560" class="net">B</text>
+    <text x="1280" y="340" class="lab">VCC  3.3 V 或 5 V</text>
+    <text x="1280" y="368" class="lab">GND</text>
+    <text x="1280" y="400" class="lab">DI / RO / DE</text>
+    <text x="1280" y="428" class="small">接控制器</text>
+    <text x="1280" y="470" class="small">C1 100 nF</text>
+    <text x="1280" y="490" class="small">靠近 VCC 与 GND</text>
+    <text x="1280" y="530" class="small">A、B 为总线脚</text>
+
+    <!-- PE rail -->
+    <line x1="188" y1="790" x2="520" y2="790" class="w"/>
+    <line x1="348" y1="790" x2="348" y2="790" class="w"/>
+    <circle cx="348" cy="790" r="4" fill="#17202a"/>
+    <line x1="250" y1="790" x2="250" y2="812" class="w"/>
+    <line x1="232" y1="812" x2="268" y2="812" class="w"/>
+    <line x1="238" y1="820" x2="262" y2="820" class="w"/>
+    <line x1="244" y1="828" x2="256" y2="828" class="w"/>
+    <text x="276" y="822" class="net">PE 机壳地 / 保护地</text>
+    <text x="276" y="842" class="small">放电管中心电极和屏蔽层回到 PE，不经过收发器地</text>
+
+    <text x="18" y="880" class="small">说明：JP1 闭合时接入 120 Ω 终端。JP2 闭合时接入失效保护偏置，5 V 用 680 Ω，3.3 V 用 470 Ω。GDT1 放在端子旁，D1 的地脚用短而宽的走线回到收发器地。</text>
+    <text x="18" y="902" class="small">网络名：端子侧为 A、B；R3、R4 之后为收发器侧总线。F1、F2 为 MF-MSMF050/60X。</text>
+  </svg>
+  <div class="footer"><span>RS-485 保护电路设计</span><span>第 1 页 / 共 3 页</span></div>
+</section>
+
+<section class="page">
+  <h1>设计说明</h1>
+  <p class="sub">本电路用于非隔离 RS-485 端口，覆盖静电、快速脉冲群、感应浪涌和持续误接电源。共模工作范围按 −7 V 到 +12 V 设计。</p>
+
+  <h2>保护顺序</h2>
+  <table>
+    <tr><th>级别</th><th>器件</th><th>作用</th></tr>
+    <tr><td>一级浪涌</td><td>GDT1，3R090A-5S</td><td>三极气体放电管，直流击穿 90 V ±20%。A、B 同时对 PE 放电，减小共模浪涌转成差模电压。电容约 1 pF，对总线波形影响很小。</td></tr>
+    <tr><td>配合阻抗</td><td>R1、R2，4.7 Ω / 2 W</td><td>放在放电管和 TVS 之间。浪涌电流在电阻上形成压降，使放电管两端电压升到击穿点。正常驱动电流约数十毫安，4.7 Ω 上的压降较小。</td></tr>
+    <tr><td>持续过流</td><td>F1、F2，MF-MSMF050/60X</td><td>保持电流 0.5 A，动作电流 1 A，额定电压 60 V。正常通信电流低于保持电流。线路持续短路或误接电源时发热并变为高阻，故障消失后恢复。</td></tr>
+    <tr><td>二级钳位</td><td>D1，SM712</td><td>RS-485 专用非对称 TVS。正向工作电压 12 V，负向工作电压 7 V，与 −7 V 到 +12 V 共模范围匹配。8/20 µs 浪涌电流 19 A，峰值功率 600 W。结电容约 75 pF。</td></tr>
+    <tr><td>引脚限流</td><td>R3、R4，10 Ω / 1%</td><td>SM712 在 19 A 时正向钳位最高约 31 V，负向最高约 19 V，高于许多收发器的引脚耐压。10 Ω 限制进入 A、B 脚的残余电流。</td></tr>
+    <tr><td>共模滤波</td><td>L1，2×47 µH</td><td>抑制共模干扰。放在 TVS 之后，使浪涌电流先被钳位，再进入电感。额定电流不小于 200 mA，直流电阻尽量小。</td></tr>
+  </table>
+
+  <h2>为什么不用 6.5 V 对地 TVS</h2>
+  <p>RS-485 接收器允许的共模电压通常是 −7 V 到 +12 V。工作电压为 6.5 V 的 TVS 在正常共模偏移下就会漏电甚至导通，总线被拉偏，通信出错。SM712 在 12 V 和 −7 V 以内保持高阻，漏电分别为约 1 µA 和 20 µA，适合多节点总线。</p>
+
+  <h2>终端和偏置</h2>
+  <p>R5 为 120 Ω 终端电阻，只在总线两端闭合 JP1。中间节点断开 JP1，否则总线负载过重。</p>
+  <p>R6 把 A 上拉到 VCC，R7 把 B 下拉到 GND，使总线空闲时差分电压保持在接收门限以上。5 V 系统用 680 Ω，3.3 V 系统用 470 Ω。偏置只装在一个节点，中间节点断开 JP2。若收发器本身带失效保护，可以不装 R6、R7。</p>
+
+  <h2>接地</h2>
+  <p>放电管中心电极和连接器屏蔽脚接到 PE。浪涌电流走机壳地或保护地，不经过收发器地。SM712 的地脚回到收发器地，走线短而宽。</p>
+  <p>端子 3 脚 GND 是信号参考地，用于需要共地的非隔离总线。它与 PE 在电源入口单点连接。若产品没有保护地，把 PE 网络在端子旁用宽走线接到板地，并把连接点远离收发器地脚。</p>
+  <p>屏蔽层在本端接到 PE。电缆另一端的屏蔽按系统接地规则处理，避免屏蔽层形成地环流。</p>
+
+  <h2>动作过程</h2>
+  <p>静电和快速脉冲先由 SM712 钳位。放电管动作较慢，起始能量由 SM712 和 R1、R2 承担。</p>
+  <p>较大浪涌时，R1、R2 上的压降使放电管击穿，大部分能量经 PE 泄放，SM712 限制残余电压，R3、R4 限制进入收发器的电流。</p>
+  <p>线路持续误接到电源或对地短路时，保险丝发热断开。60 V 额定电压覆盖常见的 24 V 和 36 V 误接。误接电压高于 60 V 时，保险丝本身可能损坏，需要另行限制故障电压。</p>
+  <p>自恢复保险丝的动作时间是毫秒到秒级，浪涌持续期间它仍是低阻，因此不能代替放电管和 TVS。</p>
+  <div class="footer"><span>RS-485 保护电路设计</span><span>第 2 页 / 共 3 页</span></div>
+</section>
+
+<section class="page">
+  <h1>物料清单与版图要求</h1>
+  <table>
+    <tr><th>位号</th><th>规格</th><th>数量</th><th>说明</th></tr>
+    <tr><td>J1</td><td>4 位 3.81 mm 接线端子</td><td>1</td><td>1=A，2=B，3=GND，4=SHIELD</td></tr>
+    <tr><td>GDT1</td><td>3R090A-5S，90 V，三极，SMD</td><td>1</td><td>中心电极接 PE</td></tr>
+    <tr><td>R1、R2</td><td>4.7 Ω，2 W，脉冲耐受，1%</td><td>2</td><td>配合电阻，A、B 两路阻值一致</td></tr>
+    <tr><td>F1、F2</td><td>MF-MSMF050/60X，0.5 A，60 V，1812</td><td>2</td><td>自恢复保险丝</td></tr>
+    <tr><td>D1</td><td>SM712，SOT-23</td><td>1</td><td>1 脚接 A，2 脚接 B，3 脚接 GND</td></tr>
+    <tr><td>R3、R4</td><td>10 Ω，0.5 W，1%</td><td>2</td><td>收发器前限流</td></tr>
+    <tr><td>L1</td><td>共模电感 2×47 µH，≥200 mA</td><td>1</td><td>直流电阻尽量小</td></tr>
+    <tr><td>R5</td><td>120 Ω，0.25 W，1%</td><td>1</td><td>经 JP1 接入，仅总线两端使用</td></tr>
+    <tr><td>R6、R7</td><td>680 Ω，0.25 W，1%（5 V）；3.3 V 改用 470 Ω</td><td>2</td><td>经 JP2 接入，仅一个节点使用</td></tr>
+    <tr><td>JP1、JP2</td><td>2.54 mm 跳线或 0 Ω 电阻</td><td>3</td><td>JP2 同时控制 R6 和 R7</td></tr>
+    <tr><td>C1</td><td>100 nF，X7R，靠近收发器电源脚</td><td>1</td><td>收发器去耦</td></tr>
+    <tr><td>U1</td><td>RS-485 收发器，3.3 V 或 5 V</td><td>1</td><td>按接口电平选择，带短路保护更合适</td></tr>
+  </table>
+
+  <h2>版图</h2>
+  <ul>
+    <li>保护器件按原理图从端子向内排列。GDT1 紧靠 J1，放电回路短。</li>
+    <li>PE 走线加宽，放电管到 PE 的路径不要绕到收发器下方。</li>
+    <li>D1 靠近 R3、R4，地脚直接回到收发器地区域，避免细长地线。</li>
+    <li>A、B 走线平行、长度接近。R1 与 R2、F1 与 F2、R3 与 R4 对称放置。</li>
+    <li>终端电阻和偏置电阻放在电感之后、收发器之前。</li>
+    <li>收发器电源脚旁放置 C1，地回流短。</li>
+    <li>若端口需要隔离，收发器地改为隔离地，PE 仍接机壳；隔离不能代替本页的浪涌器件。</li>
+  </ul>
+
+  <h2>信号幅度</h2>
+  <p>每线串联电阻约为 4.7 Ω + 保险丝冷态电阻 + 10 Ω + 电感直流电阻。两线合计大约 30 Ω 量级。RS-485 驱动器在 54 Ω 负载下的最小差分输出为 1.5 V，接收门限为 200 mV。本电路的串联电阻会降低到达接收端的幅度，但仍保留通信余量。若波特率较高或电缆很长，可把 R3、R4 改为 4.7 Ω，并复核接收端差分幅度。</p>
+
+  <h2>投板后需要实测的项目</h2>
+  <ul>
+    <li>空闲偏置：断开驱动后，A 对 B 的差分电压应高于 200 mV。</li>
+    <li>共模偏移：在 −7 V 到 +12 V 范围内，SM712 不应明显导通，通信应保持正常。</li>
+    <li>静电：按 IEC 61000-4-2 做接触放电和空气放电，检查通信是否恢复、器件是否损坏。</li>
+    <li>快速脉冲群：按 IEC 61000-4-4 检查误码和损坏。</li>
+    <li>浪涌：按 IEC 61000-4-5 对信号线施加设计目标等级，检查放电管是否动作、SM712 和收发器是否损坏。</li>
+    <li>持续误接：将 A 或 B 接到 24 V，确认保险丝动作，撤除故障后通信恢复。再按产品允许的最高误接电压复核，且不超过 60 V。</li>
+  </ul>
+  <p class="note">上述试验等级以产品规格为准。本设计给出器件配合关系，具体通过等级以样机实测结果为准。</p>
+  <div class="footer"><span>RS-485 保护电路设计</span><span>第 3 页 / 共 3 页</span></div>
+</section>
+
+</body>
+</html>
