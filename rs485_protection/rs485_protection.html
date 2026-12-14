@@ -49,7 +49,7 @@
     <!-- connector -->
     <rect x="18" y="150" width="118" height="600" class="box"/>
     <text x="36" y="176" class="val">J1 端子</text>
-    <text x="28" y="198" class="small">3.81 mm</text>
+    <text x="28" y="198" class="small">2.54 mm</text>
 
     <circle cx="136" cy="250" r="5" fill="#17202a"/>
     <text x="28" y="246" class="net">1 A</text>
@@ -90,8 +90,8 @@
     <line x1="330" y1="405" x2="330" y2="548" class="w"/>
     <line x1="330" y1="572" x2="330" y2="790" class="w"/>
     <text x="360" y="388" class="val">GDT1</text>
-    <text x="360" y="406" class="small">3R090A-5S</text>
-    <text x="360" y="424" class="small">90 V 三极</text>
+    <text x="360" y="406" class="small">TG30-A90XSMD</text>
+    <text x="360" y="424" class="small">Ø3.5×6.8 mm</text>
 
     <line x1="292" y1="250" x2="370" y2="250" class="w"/>
     <line x1="292" y1="560" x2="322" y2="560" class="w"/>
@@ -101,20 +101,20 @@
     <!-- coordination resistors -->
     <rect x="370" y="236" width="78" height="28" class="box"/>
     <text x="384" y="255" class="val">R1</text>
-    <text x="362" y="226" class="small">4.7 Ω / 2 W</text>
+    <text x="362" y="226" class="small">4.7 Ω / 1206</text>
     <rect x="370" y="546" width="78" height="28" class="box"/>
     <text x="384" y="565" class="val">R2</text>
-    <text x="362" y="596" class="small">4.7 Ω / 2 W</text>
+    <text x="362" y="596" class="small">4.7 Ω / 1206</text>
     <line x1="448" y1="250" x2="500" y2="250" class="w"/>
     <line x1="448" y1="560" x2="500" y2="560" class="w"/>
 
     <!-- PTC -->
     <rect x="500" y="236" width="86" height="28" class="box"/>
     <text x="512" y="255" class="val">F1</text>
-    <text x="488" y="226" class="small">0.5 A / 60 V</text>
+    <text x="488" y="226" class="small">0.5 A / 1206</text>
     <rect x="500" y="546" width="86" height="28" class="box"/>
     <text x="512" y="565" class="val">F2</text>
-    <text x="488" y="596" class="small">0.5 A / 60 V</text>
+    <text x="488" y="596" class="small">0.5 A / 1206</text>
     <line x1="586" y1="250" x2="680" y2="250" class="w"/>
     <line x1="586" y1="560" x2="680" y2="560" class="w"/>
 
@@ -143,18 +143,19 @@
     <!-- series resistors -->
     <rect x="760" y="236" width="78" height="28" class="box"/>
     <text x="776" y="255" class="val">R3</text>
-    <text x="758" y="226" class="small">10 Ω / 1%</text>
+    <text x="758" y="226" class="small">10 Ω / 0603</text>
     <rect x="760" y="546" width="78" height="28" class="box"/>
     <text x="776" y="565" class="val">R4</text>
-    <text x="758" y="596" class="small">10 Ω / 1%</text>
+    <text x="758" y="596" class="small">10 Ω / 0603</text>
     <line x1="838" y1="250" x2="890" y2="250" class="w"/>
     <line x1="838" y1="560" x2="890" y2="560" class="w"/>
 
     <!-- CMC -->
     <rect x="890" y="220" width="92" height="370" class="box"/>
     <text x="908" y="244" class="val">L1</text>
-    <text x="900" y="400" class="small">共模电感</text>
-    <text x="898" y="418" class="small">2×47 µH</text>
+    <text x="900" y="392" class="small">共模电感</text>
+    <text x="896" y="410" class="small">2012</text>
+    <text x="892" y="428" class="small">90 Ω</text>
     <path d="M890 250 C910 250, 910 232, 928 232 C946 232, 946 250, 964 250 C982 250, 982 232, 982 250" class="thin"/>
     <path d="M890 560 C910 560, 910 542, 928 542 C946 542, 946 560, 964 560 C982 560, 982 542, 982 560" class="thin"/>
     <line x1="982" y1="250" x2="1030" y2="250" class="w"/>
@@ -234,7 +235,7 @@
     <text x="276" y="842" class="small">放电管中心电极和屏蔽层回到 PE，不经过收发器地</text>
 
     <text x="18" y="880" class="small">说明：JP1 闭合时接入 120 Ω 终端。JP2 闭合时接入失效保护偏置，5 V 用 680 Ω，3.3 V 用 470 Ω。GDT1 放在端子旁，D1 的地脚用短而宽的走线回到收发器地。</text>
-    <text x="18" y="902" class="small">网络名：端子侧为 A、B；R3、R4 之后为收发器侧总线。F1、F2 为 MF-MSMF050/60X。</text>
+    <text x="18" y="902" class="small">封装：GDT1 为 Ø3.5×6.8 mm；F1、F2 为 1206；R1、R2 为 1206；R3、R4 为 0603；R5、R6、R7 和跳线为 0402；L1 为 2012；D1 为 SOT-23。</text>
   </svg>
   <div class="footer"><span>RS-485 保护电路设计</span><span>第 1 页 / 共 3 页</span></div>
 </section>
@@ -246,12 +247,12 @@
   <h2>保护顺序</h2>
   <table>
     <tr><th>级别</th><th>器件</th><th>作用</th></tr>
-    <tr><td>一级浪涌</td><td>GDT1，3R090A-5S</td><td>三极气体放电管，直流击穿 90 V ±20%。A、B 同时对 PE 放电，减小共模浪涌转成差模电压。电容约 1 pF，对总线波形影响很小。</td></tr>
-    <tr><td>配合阻抗</td><td>R1、R2，4.7 Ω / 2 W</td><td>放在放电管和 TVS 之间。浪涌电流在电阻上形成压降，使放电管两端电压升到击穿点。正常驱动电流约数十毫安，4.7 Ω 上的压降较小。</td></tr>
-    <tr><td>持续过流</td><td>F1、F2，MF-MSMF050/60X</td><td>保持电流 0.5 A，动作电流 1 A，额定电压 60 V。正常通信电流低于保持电流。线路持续短路或误接电源时发热并变为高阻，故障消失后恢复。</td></tr>
-    <tr><td>二级钳位</td><td>D1，SM712</td><td>RS-485 专用非对称 TVS。正向工作电压 12 V，负向工作电压 7 V，与 −7 V 到 +12 V 共模范围匹配。8/20 µs 浪涌电流 19 A，峰值功率 600 W。结电容约 75 pF。</td></tr>
-    <tr><td>引脚限流</td><td>R3、R4，10 Ω / 1%</td><td>SM712 在 19 A 时正向钳位最高约 31 V，负向最高约 19 V，高于许多收发器的引脚耐压。10 Ω 限制进入 A、B 脚的残余电流。</td></tr>
-    <tr><td>共模滤波</td><td>L1，2×47 µH</td><td>抑制共模干扰。放在 TVS 之后，使浪涌电流先被钳位，再进入电感。额定电流不小于 200 mA，直流电阻尽量小。</td></tr>
+    <tr><td>一级浪涌</td><td>GDT1，TG30-A90XSMD</td><td>三极气体放电管，Ø3.5 mm × 6.8 mm，是 90 V 三极贴片里较小的尺寸。直流击穿 90 V ±30%。A、B 同时对 PE 放电。电容低于 1 pF。</td></tr>
+    <tr><td>配合阻抗</td><td>R1、R2，4.7 Ω，1206 抗浪涌</td><td>放在放电管和 TVS 之间。浪涌电流在电阻上形成压降，使放电管两端电压升到击穿点。正常电流只有数十毫安，不需要 2 W 大电阻。1206 抗浪涌电阻能承受短时脉冲，比 2512 小很多。</td></tr>
+    <tr><td>持续过流</td><td>F1、F2，1206L050/24</td><td>1206 封装，保持电流 0.5 A，动作电流 1 A，额定电压 24 V。0.5 A 且能承受 24 V 误接的保险丝，1206 已是较小尺寸。再缩小到 0805 时，0.5 A 型号只有约 6 V，盖不住 24 V 误接。</td></tr>
+    <tr><td>二级钳位</td><td>D1，SM712，SOT-23</td><td>RS-485 专用非对称 TVS。正向工作电压 12 V，负向工作电压 7 V。8/20 µs 浪涌电流 19 A。同等 −7 V / +12 V 规格目前就是 SOT-23，没有更小的替代封装。</td></tr>
+    <tr><td>引脚限流</td><td>R3、R4，10 Ω，0603，1%</td><td>SM712 在 19 A 时正向钳位最高约 31 V。10 Ω 限制进入 A、B 脚的残余电流。正常电流很小，0603 足够；0402 的脉冲余量偏小。</td></tr>
+    <tr><td>共模滤波</td><td>L1，ACM2012-900-2P-T002</td><td>2012 封装，2.0 mm × 1.2 mm × 1.3 mm。100 MHz 共模阻抗典型 90 Ω，额定电流 400 mA，单线直流电阻最大 0.19 Ω。放在 TVS 之后。</td></tr>
   </table>
 
   <h2>为什么不用 6.5 V 对地 TVS</h2>
@@ -269,7 +270,7 @@
   <h2>动作过程</h2>
   <p>静电和快速脉冲先由 SM712 钳位。放电管动作较慢，起始能量由 SM712 和 R1、R2 承担。</p>
   <p>较大浪涌时，R1、R2 上的压降使放电管击穿，大部分能量经 PE 泄放，SM712 限制残余电压，R3、R4 限制进入收发器的电流。</p>
-  <p>线路持续误接到电源或对地短路时，保险丝发热断开。60 V 额定电压覆盖常见的 24 V 和 36 V 误接。误接电压高于 60 V 时，保险丝本身可能损坏，需要另行限制故障电压。</p>
+  <p>线路持续误接到 24 V 或对地短路时，保险丝发热断开。选用 1206 后，持续故障电压上限是 24 V。36 V 及以上的误接需要改回 1812、60 V 的保险丝，封装会变大。</p>
   <p>自恢复保险丝的动作时间是毫秒到秒级，浪涌持续期间它仍是低阻，因此不能代替放电管和 TVS。</p>
   <div class="footer"><span>RS-485 保护电路设计</span><span>第 2 页 / 共 3 页</span></div>
 </section>
@@ -278,17 +279,17 @@
   <h1>物料清单与版图要求</h1>
   <table>
     <tr><th>位号</th><th>规格</th><th>数量</th><th>说明</th></tr>
-    <tr><td>J1</td><td>4 位 3.81 mm 接线端子</td><td>1</td><td>1=A，2=B，3=GND，4=SHIELD</td></tr>
-    <tr><td>GDT1</td><td>3R090A-5S，90 V，三极，SMD</td><td>1</td><td>中心电极接 PE</td></tr>
-    <tr><td>R1、R2</td><td>4.7 Ω，2 W，脉冲耐受，1%</td><td>2</td><td>配合电阻，A、B 两路阻值一致</td></tr>
-    <tr><td>F1、F2</td><td>MF-MSMF050/60X，0.5 A，60 V，1812</td><td>2</td><td>自恢复保险丝</td></tr>
-    <tr><td>D1</td><td>SM712，SOT-23</td><td>1</td><td>1 脚接 A，2 脚接 B，3 脚接 GND</td></tr>
-    <tr><td>R3、R4</td><td>10 Ω，0.5 W，1%</td><td>2</td><td>收发器前限流</td></tr>
-    <tr><td>L1</td><td>共模电感 2×47 µH，≥200 mA</td><td>1</td><td>直流电阻尽量小</td></tr>
-    <tr><td>R5</td><td>120 Ω，0.25 W，1%</td><td>1</td><td>经 JP1 接入，仅总线两端使用</td></tr>
-    <tr><td>R6、R7</td><td>680 Ω，0.25 W，1%（5 V）；3.3 V 改用 470 Ω</td><td>2</td><td>经 JP2 接入，仅一个节点使用</td></tr>
-    <tr><td>JP1、JP2</td><td>2.54 mm 跳线或 0 Ω 电阻</td><td>3</td><td>JP2 同时控制 R6 和 R7</td></tr>
-    <tr><td>C1</td><td>100 nF，X7R，靠近收发器电源脚</td><td>1</td><td>收发器去耦</td></tr>
+    <tr><td>J1</td><td>4 位 2.54 mm 接线端子</td><td>1</td><td>1=A，2=B，3=GND，4=SHIELD。线径不够时再改回 3.81 mm</td></tr>
+    <tr><td>GDT1</td><td>TG30-A90XSMD，订货号 B88069X9991T203，90 V，Ø3.5×6.8 mm</td><td>1</td><td>三极，中心电极接 PE。击穿公差 ±30%</td></tr>
+    <tr><td>R1、R2</td><td>4.7 Ω，1206，抗浪涌厚膜</td><td>2</td><td>配合电阻。可用 Panasonic ERJP08 系列</td></tr>
+    <tr><td>F1、F2</td><td>1206L050/24，0.5 A，24 V，1206</td><td>2</td><td>自恢复保险丝。持续误接上限 24 V</td></tr>
+    <tr><td>D1</td><td>SM712，SOT-23</td><td>1</td><td>1 脚接 A，2 脚接 B，3 脚接 GND。该规格已是最小封装</td></tr>
+    <tr><td>R3、R4</td><td>10 Ω，0603，1%</td><td>2</td><td>收发器前限流</td></tr>
+    <tr><td>L1</td><td>ACM2012-900-2P-T002，2012，90 Ω @ 100 MHz，400 mA</td><td>1</td><td>单线直流电阻最大 0.19 Ω</td></tr>
+    <tr><td>R5</td><td>120 Ω，0402，1%</td><td>1</td><td>经 JP1 接入，仅总线两端使用</td></tr>
+    <tr><td>R6、R7</td><td>680 Ω，0402，1%（5 V）；3.3 V 改用 470 Ω，0402</td><td>2</td><td>经 JP2 接入，仅一个节点使用</td></tr>
+    <tr><td>JP1、JP2</td><td>0 Ω，0402</td><td>3</td><td>JP2 同时控制 R6 和 R7。不装时该功能断开</td></tr>
+    <tr><td>C1</td><td>100 nF，0402，16 V，X7R</td><td>1</td><td>靠近收发器电源脚</td></tr>
     <tr><td>U1</td><td>RS-485 收发器，3.3 V 或 5 V</td><td>1</td><td>按接口电平选择，带短路保护更合适</td></tr>
   </table>
 
@@ -304,7 +305,7 @@
   </ul>
 
   <h2>信号幅度</h2>
-  <p>每线串联电阻约为 4.7 Ω + 保险丝冷态电阻 + 10 Ω + 电感直流电阻。两线合计大约 30 Ω 量级。RS-485 驱动器在 54 Ω 负载下的最小差分输出为 1.5 V，接收门限为 200 mV。本电路的串联电阻会降低到达接收端的幅度，但仍保留通信余量。若波特率较高或电缆很长，可把 R3、R4 改为 4.7 Ω，并复核接收端差分幅度。</p>
+  <p>每线串联电阻约为 4.7 Ω + 保险丝冷态电阻 + 10 Ω + 电感直流电阻。共模电感单线直流电阻最大 0.19 Ω。两线合计大约 30 Ω 量级。RS-485 驱动器在 54 Ω 负载下的最小差分输出为 1.5 V，接收门限为 200 mV。本电路的串联电阻会降低到达接收端的幅度，但仍保留通信余量。若波特率较高或电缆很长，可把 R3、R4 改为 4.7 Ω、0603，并复核接收端差分幅度。</p>
 
   <h2>投板后需要实测的项目</h2>
   <ul>
@@ -313,7 +314,7 @@
     <li>静电：按 IEC 61000-4-2 做接触放电和空气放电，检查通信是否恢复、器件是否损坏。</li>
     <li>快速脉冲群：按 IEC 61000-4-4 检查误码和损坏。</li>
     <li>浪涌：按 IEC 61000-4-5 对信号线施加设计目标等级，检查放电管是否动作、SM712 和收发器是否损坏。</li>
-    <li>持续误接：将 A 或 B 接到 24 V，确认保险丝动作，撤除故障后通信恢复。再按产品允许的最高误接电压复核，且不超过 60 V。</li>
+    <li>持续误接：将 A 或 B 接到 24 V，确认保险丝动作，撤除故障后通信恢复。本版保险丝额定电压是 24 V，不要用 36 V 或更高电压做这项试验。</li>
   </ul>
   <p class="note">上述试验等级以产品规格为准。本设计给出器件配合关系，具体通过等级以样机实测结果为准。</p>
   <div class="footer"><span>RS-485 保护电路设计</span><span>第 3 页 / 共 3 页</span></div>
