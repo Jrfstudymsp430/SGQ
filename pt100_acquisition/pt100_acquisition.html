@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>三线 PT100 采集电路</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #17202a; }
+  .page {
+    width: 1580px;
+    height: 1080px;
+    page-break-after: always;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 28px 36px 24px;
+    font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h2 { font-size: 22px; margin: 14px 0 6px; }
+  p, li { font-size: 16px; line-height: 1.42; margin: 3px 0; }
+  .sub { font-size: 16px; color: #334; margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { border: 1px solid #243040; padding: 5px 8px; font-size: 14.5px; text-align: left; vertical-align: top; }
+  th { background: #e7eef5; }
+  .note { font-size: 14.5px; color: #243040; }
+  svg { width: 1508px; height: 930px; display: block; }
+  text { font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; fill: #17202a; }
+  .w { stroke: #17202a; stroke-width: 2.2; fill: none; }
+  .thin { stroke: #17202a; stroke-width: 1.6; fill: none; }
+  .box { stroke: #17202a; stroke-width: 2; fill: #f4f7fa; }
+  .chip { stroke: #17202a; stroke-width: 2.2; fill: #eef4ea; }
+  .lab { font-size: 15px; }
+  .val { font-size: 14px; font-weight: 700; }
+  .net { font-size: 15px; font-weight: 700; fill: #0b3d6e; }
+  .small { font-size: 13px; }
+  .title { font-size: 26px; font-weight: 700; }
+  .footer { position: absolute; left: 36px; right: 36px; bottom: 12px; font-size: 13px; color: #445; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <svg viewBox="0 0 1508 930" xmlns="http://www.w3.org/2000/svg">
+    <text x="0" y="28" class="title">三线 PT100 采集电路</text>
+    <text x="0" y="52" class="lab">ADS1220 比率测量。A、B、C 任一端对电路地持续 ±24 V，或三端同时接到 24 V，不损坏芯片和基准电阻。激励和采样分开走线。</text>
+
+    <!-- sensor -->
+    <rect x="8" y="78" width="210" height="168" class="box"/>
+    <text x="20" y="100" class="val">探头接法</text>
+    <line x1="28" y1="150" x2="70" y2="150" class="w"/>
+    <rect x="70" y="132" width="78" height="36" class="box"/>
+    <text x="86" y="155" class="val">PT100</text>
+    <line x1="148" y1="150" x2="190" y2="128" class="w"/>
+    <line x1="148" y1="150" x2="190" y2="172" class="w"/>
+    <text x="20" y="146" class="net">A</text>
+    <text x="194" y="124" class="net">B</text>
+    <text x="194" y="186" class="net">C</text>
+    <text x="20" y="214" class="small">A 单独接元件一端</text>
+    <text x="20" y="232" class="small">B、C 接元件另一端</text>
+
+    <!-- connector -->
+    <rect x="250" y="78" width="88" height="620" class="box"/>
+    <text x="268" y="104" class="val">J1</text>
+    <text x="262" y="124" class="small">端子</text>
+    <circle cx="338" cy="180" r="4" fill="#17202a"/>
+    <text x="262" y="176" class="net">1 A</text>
+    <circle cx="338" cy="420" r="4" fill="#17202a"/>
+    <text x="262" y="416" class="net">2 B</text>
+    <circle cx="338" cy="640" r="4" fill="#17202a"/>
+    <text x="262" y="636" class="net">3 C</text>
+
+    <!-- A force / sense -->
+    <line x1="338" y1="180" x2="400" y2="180" class="w"/>
+    <line x1="400" y1="140" x2="400" y2="220" class="w"/>
+    <circle cx="400" cy="180" r="4" fill="#17202a"/>
+    <line x1="400" y1="140" x2="430" y2="140" class="w"/>
+    <rect x="430" y="126" width="86" height="28" class="box"/>
+    <text x="446" y="145" class="val">R1</text>
+    <text x="430" y="118" class="small">3.3 kΩ 激励</text>
+    <line x1="516" y1="140" x2="560" y2="140" class="w"/>
+    <rect x="560" y="114" width="118" height="52" class="chip"/>
+    <text x="578" y="134" class="val">D1 BAV199</text>
+    <text x="572" y="154" class="small">3 信号 2 AVDD</text>
+    <text x="688" y="136" class="net">AIN2</text>
+    <text x="688" y="154" class="small">IDAC1 250 µA</text>
+
+    <line x1="400" y1="220" x2="430" y2="220" class="w"/>
+    <rect x="430" y="206" width="86" height="28" class="box"/>
+    <text x="446" y="225" class="val">R2</text>
+    <text x="430" y="252" class="small">4.7 kΩ 采样</text>
+    <line x1="516" y1="220" x2="560" y2="220" class="w"/>
+    <rect x="560" y="194" width="118" height="52" class="chip"/>
+    <text x="578" y="214" class="val">D2 BAV199</text>
+    <text x="572" y="234" class="small">1 脚接 GND</text>
+    <text x="688" y="216" class="net">AIN1</text>
+    <text x="688" y="234" class="small">AINP 测 A</text>
+
+    <!-- B -->
+    <line x1="338" y1="420" x2="400" y2="420" class="w"/>
+    <line x1="400" y1="380" x2="400" y2="460" class="w"/>
+    <circle cx="400" cy="420" r="4" fill="#17202a"/>
+    <line x1="400" y1="380" x2="430" y2="380" class="w"/>
+    <rect x="430" y="366" width="86" height="28" class="box"/>
+    <text x="446" y="385" class="val">R3</text>
+    <text x="430" y="358" class="small">3.3 kΩ 激励</text>
+    <line x1="516" y1="380" x2="560" y2="380" class="w"/>
+    <rect x="560" y="354" width="118" height="52" class="chip"/>
+    <text x="578" y="374" class="val">D3 BAV199</text>
+    <text x="572" y="394" class="small">3 信号 2 AVDD</text>
+    <text x="688" y="376" class="net">AIN3</text>
+    <text x="688" y="394" class="small">IDAC2 250 µA</text>
+
+    <line x1="400" y1="460" x2="430" y2="460" class="w"/>
+    <rect x="430" y="446" width="86" height="28" class="box"/>
+    <text x="446" y="465" class="val">R4</text>
+    <text x="430" y="492" class="small">4.7 kΩ 采样</text>
+    <line x1="516" y1="460" x2="560" y2="460" class="w"/>
+    <rect x="560" y="434" width="118" height="52" class="chip"/>
+    <text x="578" y="454" class="val">D4 BAV199</text>
+    <text x="572" y="474" class="small">1 脚接 GND</text>
+    <text x="688" y="456" class="net">AIN0</text>
+    <text x="688" y="474" class="small">AINN 测 B</text>
+
+    <!-- C return -->
+    <line x1="338" y1="640" x2="430" y2="640" class="w"/>
+    <rect x="430" y="626" width="100" height="28" class="box"/>
+    <text x="446" y="645" class="val">R5</text>
+    <text x="430" y="618" class="small">1.2 kΩ 0.5 W</text>
+    <line x1="530" y1="640" x2="590" y2="640" class="w"/>
+    <circle cx="590" cy="640" r="4" fill="#17202a"/>
+    <text x="598" y="628" class="net">REF</text>
+    <line x1="590" y1="640" x2="590" y2="700" class="w"/>
+    <rect x="576" y="700" width="28" height="70" class="box"/>
+    <text x="612" y="728" class="val">R7</text>
+    <text x="612" y="746" class="small">3.32 kΩ</text>
+    <text x="612" y="764" class="small">0.01%</text>
+    <line x1="590" y1="770" x2="590" y2="800" class="w"/>
+    <line x1="576" y1="800" x2="604" y2="800" class="w"/>
+    <line x1="580" y1="808" x2="600" y2="808" class="w"/>
+    <line x1="584" y1="816" x2="596" y2="816" class="w"/>
+    <text x="612" y="808" class="small">GND</text>
+    <text x="612" y="826" class="small">星形地</text>
+
+    <line x1="590" y1="640" x2="700" y2="640" class="w"/>
+    <rect x="700" y="614" width="118" height="52" class="chip"/>
+    <text x="718" y="634" class="val">D5 BAV199</text>
+    <text x="712" y="654" class="small">钳在 REF 节点</text>
+    <line x1="590" y1="640" x2="590" y2="560" class="w"/>
+    <line x1="590" y1="560" x2="700" y2="560" class="w"/>
+    <rect x="700" y="546" width="86" height="28" class="box"/>
+    <text x="716" y="565" class="val">R6</text>
+    <text x="700" y="538" class="small">4.7 kΩ</text>
+    <line x1="786" y1="560" x2="830" y2="560" class="w"/>
+    <rect x="830" y="534" width="118" height="52" class="chip"/>
+    <text x="848" y="554" class="val">D6 BAV199</text>
+    <text x="842" y="574" class="small">1=GND 2=AVDD</text>
+    <text x="956" y="556" class="net">REFP0</text>
+    <text x="956" y="574" class="small">REFN0 = GND</text>
+
+    <!-- ADC -->
+    <rect x="1100" y="120" width="390" height="430" class="chip"/>
+    <text x="1220" y="148" class="val">U1 ADS1220IPWR</text>
+    <text x="1120" y="176" class="lab">TSSOP-16，AVDD 与 DVDD 分开</text>
+    <text x="1120" y="206" class="net">AIN1 − AIN0</text>
+    <text x="1280" y="206" class="small">增益 16，PGA 开</text>
+    <text x="1120" y="234" class="lab">AIN2 = IDAC1，AIN3 = IDAC2</text>
+    <text x="1120" y="262" class="lab">基准：REFP0 / REFN0，不用内部 2.048 V</text>
+    <text x="1120" y="290" class="lab">20 SPS，同时抑制 50 Hz 和 60 Hz</text>
+    <text x="1120" y="324" class="lab">SPI：CS SCLK DIN DOUT/DRDY</text>
+    <text x="1120" y="352" class="lab">DRDY 接控制器</text>
+    <text x="1120" y="386" class="net">AVDD</text>
+    <text x="1200" y="386" class="small">约 4.7 V，见右侧供电</text>
+    <text x="1120" y="414" class="net">DVDD</text>
+    <text x="1200" y="414" class="small">3.3 V，与控制器同电平</text>
+    <text x="1120" y="448" class="lab">DGND 与模拟地在星形点汇合</text>
+    <text x="1120" y="482" class="small">C4 100 nF、C5 4.7 µF 靠近 AVDD</text>
+    <text x="1120" y="504" class="small">C6 100 nF 靠近 DVDD</text>
+    <text x="1120" y="526" class="small">C7 10 nF C0G 接在 AIN1 与 AIN0 之间</text>
+
+    <!-- supply -->
+    <rect x="1100" y="580" width="390" height="250" class="box"/>
+    <text x="1116" y="606" class="val">AVDD 供电与误接泄放</text>
+    <text x="1116" y="634" class="lab">系统 5.0 V → D7 SS14 → R8 22 Ω → AVDD</text>
+    <text x="1116" y="658" class="small">SS14 阴极朝 AVDD，故障电流不倒灌 5 V 电源</text>
+    <text x="1116" y="686" class="lab">D8 1SMA5919BT3G，5.6 V，接在 AVDD 与 GND</text>
+    <text x="1116" y="710" class="small">正常时齐纳不导通。误接时钳住 AVDD，芯片最高 7 V</text>
+    <text x="1116" y="738" class="lab">BAV199：1 脚 GND，2 脚 AVDD，3 脚信号</text>
+    <text x="1116" y="762" class="small">信号从 3 脚进。两只二极管一到地、一到 AVDD</text>
+    <text x="1116" y="790" class="small">C4、C5 放在 R8 之后、齐纳旁边</text>
+
+    <text x="8" y="880" class="small">读数：R = (Code / 8388608) × (2 × R7) / 16。R7 按实际焊接值代入。100.00 Ω 且 R7 = 3320 Ω 时，Code 约为 2021356。</text>
+    <text x="8" y="902" class="small">误接期间读数无效。撤除 24 V 后立即恢复，电路里没有自恢复保险丝的冷却时间。</text>
+  </svg>
+  <div class="footer"><span>三线 PT100 采集电路</span><span>第 1 页 / 共 3 页</span></div>
+</section>
+
+<section class="page">
+  <h1>设计说明</h1>
+  <p class="sub">目标是三线 PT100、电路误差 ±0.1°C，并且 A、B、C 误接到 24 V 时不损坏。测量范围按 −50°C 到 +250°C 保证误差；寄存器仍可测到约 850°C，超出 ±0.1°C 的保证区间。</p>
+
+  <h2>为什么这样分配误差</h2>
+  <p>PT100 每 0.1°C 大约变化 0.0385 Ω。激励 250 µA 时，对应电压约 9.6 µV。ADS1220 在增益 16、20 SPS 时输入折算噪声约 0.35 µV 有效值，噪声不是限制项。限制项是基准电阻、两路激励电流的匹配，以及保护电阻上的输入电流压降。</p>
+  <p>比率测量把激励电流和 PGA 增益的绝对误差消掉。Code 只跟 PT100 和 R7 的比值有关，所以不用精密电压基准。R7 用 0.01%、≤10 ppm/°C。内部 2.048 V 基准不参与这次测量。</p>
+  <p>三线补偿要求 A、B 两根线的电阻和两路电流分别匹配。数据手册给出的 IDAC 匹配是 0.3%。引线每根 5 Ω 时，这项约为 0.039°C。引线加到 20 Ω 时约为 0.16°C，就超出 ±0.1°C。长线改四线。</p>
+
+  <table>
+    <tr><th>误差来源</th><th>条件</th><th>折合温度</th></tr>
+    <tr><td>R7 温漂</td><td>10 ppm/°C，板温相对校准点 ±10°C</td><td>0.026°C</td></tr>
+    <tr><td>IDAC 匹配</td><td>0.3%，A/B 引线各 5 Ω</td><td>0.039°C</td></tr>
+    <tr><td>INL</td><td>15 ppm 满量程</td><td>约 0.02°C</td></tr>
+    <tr><td>输入电流在 R2、R4 上的压降</td><td>按差分输入电流 1 nA、4.7 kΩ</td><td>约 0.05°C</td></tr>
+    <tr><td>噪声、自热</td><td>250 µA 在 100 Ω 上约 6 µW</td><td>&lt; 0.01°C</td></tr>
+  </table>
+  <p>用 100.00 Ω、0.01% 电阻代替探头做一次零点校准，可以去掉 R7 初值、失调和当时的输入电流压降。校准后，在 −50°C 到 +250°C、每根引线 ≤ 5 Ω、板温相对校准点 ±10°C 时，电路误差按 ±0.1°C 使用。</p>
+  <p>探头另计。A 级在 0°C 的允差是 ±0.15°C，探头本身就超出 ±0.1°C。要整机 ±0.1°C，探头用经过校准的元件，或只在 0°C 附近使用 AA 级。</p>
+
+  <h2>24 V 误接时电流走哪里</h2>
+  <p>激励脚和采样脚不能共用一只大电阻。3.3 kΩ 或 4.7 kΩ 若串在 250 µA 激励里又被采样进去，两只 1% 电阻的差值是几十欧，相当于十几摄氏度。所以每个端子分成两路：激励电阻只走电流，采样电阻从端子直接取电压，只走芯片输入电流。</p>
+  <p>采样电阻 4.7 kΩ 把进入 AIN 脚的电流限制在约 4 mA，低于 ADS1220 连续 10 mA 的绝对最大电流。BAV199 的 3 脚接信号，2 脚接 AVDD，1 脚接 GND，漏电典型 3 pA。肖特基漏电会到微安，会吃掉激励电流，这里不用。</p>
+  <p>C 端是两路电流的回流，正常约 0.5 mA。R5 用 1.2 kΩ、0.5 W。正向 24 V 时电阻功耗约 0.28 W；反向 24 V 时约 0.45 W。反向误接时板温不要超过 70°C。R5 后面的 REF 节点由 D5 钳位，R7 上大约只有 5.6 V，功耗约 10 mW，0.01% 电阻不会被烧掉。</p>
+  <p>三端同时接 +24 V 时，泄放电流合计约 30 mA，由 D8 在 AVDD 上吸收。D7 阻止电流倒灌进系统 5 V。AVDD 被钳在 5.6 V，ADS1220 的电源绝对最大是 7 V。DVDD 仍是 3.3 V，控制器电平不变。</p>
+  <p>激励脚电压还要满足合规：不超过 AVDD − 0.9 V。按 AVDD 约 4.7 V、电流偏高 6%、250°C 和 5 Ω 引线估算，AIN2 约为 3.3 V，低于 3.8 V 的合规上限。</p>
+
+  <h2>温度换算</h2>
+  <p>先算电阻。Code 为 24 位二进制补码。R7 用欧姆。</p>
+  <p>R = (Code / 8388608) × (2 × R7) / 16</p>
+  <p>0°C 以上用 Callendar–Van Dusen 反算。R0 = 100 Ω，A = 3.9083×10⁻³，B = −5.775×10⁻⁷。</p>
+  <p>T = [ −A + √(A² − 4B(1 − R/R0)) ] / (2B)</p>
+  <p>0°C 以下要带 C = −4.183×10⁻¹² 做迭代。只按 0.385 Ω/°C 线性换算，100°C 附近会偏零点几度，到不了 ±0.1°C。</p>
+  <div class="footer"><span>三线 PT100 采集电路</span><span>第 2 页 / 共 3 页</span></div>
+</section>
+
+<section class="page">
+  <h1>物料、寄存器与测试</h1>
+  <table>
+    <tr><th>位号</th><th>规格</th><th>数量</th><th>说明</th></tr>
+    <tr><td>U1</td><td>ADS1220IPWR，TSSOP-16</td><td>1</td><td>24 位，双 IDAC，PGA。比例测量用这颗，比外加精密基准便宜</td></tr>
+    <tr><td>R7</td><td>3.32 kΩ，0.01%，≤10 ppm/°C，≥0.1 W</td><td>1</td><td>低侧基准电阻。固件里的阻值必须和焊接值一致。可用 3.30 kΩ 同精度，同时改常数</td></tr>
+    <tr><td>R1、R3</td><td>3.3 kΩ，1206，1%</td><td>2</td><td>A、B 激励。正常压降约 0.83 V</td></tr>
+    <tr><td>R2、R4、R6</td><td>4.7 kΩ，1206，1%</td><td>3</td><td>A、B 采样和 REFP0 滤波。只走纳安级电流</td></tr>
+    <tr><td>R5</td><td>1.2 kΩ，1210，0.5 W，1%</td><td>1</td><td>C 端回流。正向 24 V 约 0.28 W，反向约 0.45 W</td></tr>
+    <tr><td>R8</td><td>22 Ω，0603，1%</td><td>1</td><td>AVDD 串联，与 D7、D8 配合</td></tr>
+    <tr><td>D1–D6</td><td>BAV199，SOT-23</td><td>6</td><td>1=GND，2=AVDD，3=信号。低漏电钳位</td></tr>
+    <tr><td>D7</td><td>SS14 或同级肖特基</td><td>1</td><td>阴极接向 AVDD</td></tr>
+    <tr><td>D8</td><td>1SMA5919BT3G，5.6 V，1.5 W</td><td>1</td><td>AVDD 对 GND。正常 4.7 V 时不导通</td></tr>
+    <tr><td>C4、C6</td><td>100 nF，0603，X7R，16 V</td><td>2</td><td>AVDD、DVDD 去耦</td></tr>
+    <tr><td>C5</td><td>4.7 µF，0603 或 0805，X7R，10 V</td><td>1</td><td>AVDD 储能，放在 R8 之后</td></tr>
+    <tr><td>C7</td><td>10 nF，0603，C0G</td><td>1</td><td>AIN1 与 AIN0 之间</td></tr>
+    <tr><td>J1</td><td>3 位接线端子</td><td>1</td><td>1=A，2=B，3=C</td></tr>
+  </table>
+
+  <h2>寄存器</h2>
+  <table>
+    <tr><th>地址</th><th>写入</th><th>含义</th></tr>
+    <tr><td>00h</td><td>68h</td><td>AINP = AIN1，AINN = AIN0，增益 16，PGA 开启</td></tr>
+    <tr><td>01h</td><td>04h</td><td>20 SPS，普通模式，连续转换</td></tr>
+    <tr><td>02h</td><td>54h</td><td>外部基准 REFP0/REFN0，50 Hz 与 60 Hz 同时抑制，IDAC = 250 µA。写成 55h 会变成 500 µA，激励脚电压会超出合规范围</td></tr>
+    <tr><td>03h</td><td>70h</td><td>IDAC1 → AIN2，IDAC2 → AIN3</td></tr>
+  </table>
+  <p>断线检测可短时间打开 burnout 电流，看完关掉。检测电流留在电路里会叠加到 250 µA 上，破坏 ±0.1°C。</p>
+
+  <h2>版图</h2>
+  <ul>
+    <li>R7 下端、REFN0、D1–D6 的地、D8 的地在一颗星形点汇合，再接电源地。C 端的故障电流不要从 R7 的焊盘上横穿。</li>
+    <li>R1–R6 靠近端子，BAV199 靠近 ADS1220 引脚。采样走线不要再绕回激励电阻后面。</li>
+    <li>A、B 从端子到探头的线阻尽量相等，每根 ≤ 5 Ω。C 是公共回流，多几欧不影响差分结果，但会抬高激励脚电压。</li>
+    <li>模拟地和 DGND 只在星形点相连。SPI 不要从 R7 旁边穿过。</li>
+  </ul>
+
+  <h2>投板后要做的测试</h2>
+  <ul>
+    <li>用 100.00 Ω 代替探头，按公式应得到约 0°C。记下零点，作为校准值。</li>
+    <li>换 138.51 Ω，对应约 100°C。校准后与公式值之差应在 ±0.1°C。</li>
+    <li>A 与 B 各串 5 Ω，读数变化应明显小于串在单边时的变化，用来确认补偿方向接对。</li>
+    <li>A、B、C 分别对电路地接 +24 V，持续 1 分钟，然后撤除再测 100 Ω。三端同时接 +24 V 再做一次。芯片、R7、R5 不应损坏，100 Ω 读数回到校准值。</li>
+    <li>有反向 24 V 风险时，对 C 端做 −24 V，手摸 R5 不应烫到失效应。这项在板温 70°C 以下做。</li>
+  </ul>
+  <p class="note">±0.1°C 是校准后的电路误差，不含探头允差。A 级探头需要单独校准后才能把整机做到这个指标。</p>
+  <div class="footer"><span>三线 PT100 采集电路</span><span>第 3 页 / 共 3 页</span></div>
+</section>
+
+</body>
+</html>
