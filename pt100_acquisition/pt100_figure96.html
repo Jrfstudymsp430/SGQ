@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>三线 PT100 采集电路（手册接法）</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #17202a; }
+  .page {
+    width: 1580px;
+    height: 1080px;
+    page-break-after: always;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 28px 36px 24px;
+    font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h2 { font-size: 22px; margin: 16px 0 6px; }
+  p, li { font-size: 16px; line-height: 1.45; margin: 3px 0; }
+  .sub { font-size: 16px; color: #334; margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { border: 1px solid #243040; padding: 5px 8px; font-size: 14.5px; text-align: left; vertical-align: top; }
+  th { background: #e7eef5; }
+  svg { width: 1508px; height: 930px; display: block; }
+  text { font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; fill: #17202a; }
+  .w { stroke: #17202a; stroke-width: 2.2; fill: none; }
+  .box { stroke: #17202a; stroke-width: 2; fill: #f4f7fa; }
+  .chip { stroke: #17202a; stroke-width: 2.2; fill: #eef4ea; }
+  .lab { font-size: 15px; }
+  .val { font-size: 14px; font-weight: 700; }
+  .net { font-size: 15px; font-weight: 700; fill: #0b3d6e; }
+  .small { font-size: 13px; }
+  .title { font-size: 26px; font-weight: 700; }
+  .footer { position: absolute; left: 36px; right: 36px; bottom: 12px; font-size: 13px; color: #445; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <svg viewBox="0 0 1508 930" xmlns="http://www.w3.org/2000/svg">
+    <text x="0" y="28" class="title">三线 PT100 采集电路（按手册图 9-6）</text>
+    <text x="0" y="52" class="lab">ADS1220 比率测量，3.0 V 供电。激励脚直接接到端子。这张图只接 PT100，A、B、C 误接到 24 V 会损坏芯片。</text>
+
+    <rect x="8" y="78" width="200" height="176" class="box"/>
+    <text x="20" y="102" class="val">探头</text>
+    <line x1="24" y1="148" x2="62" y2="148" class="w"/>
+    <rect x="62" y="130" width="72" height="36" class="box"/>
+    <text x="76" y="153" class="val">PT100</text>
+    <line x1="134" y1="148" x2="176" y2="128" class="w"/>
+    <line x1="134" y1="148" x2="176" y2="168" class="w"/>
+    <text x="8" y="144" class="net">A</text>
+    <text x="180" y="124" class="net">B</text>
+    <text x="180" y="182" class="net">C</text>
+    <text x="20" y="214" class="small">A 单独接元件一端</text>
+    <text x="20" y="234" class="small">B、C 接元件另一端</text>
+
+    <rect x="236" y="78" width="78" height="640" class="box"/>
+    <text x="256" y="104" class="val">J1</text>
+    <circle cx="314" cy="150" r="4" fill="#17202a"/>
+    <text x="248" y="154" class="net">1 A</text>
+    <circle cx="314" cy="340" r="4" fill="#17202a"/>
+    <text x="248" y="344" class="net">2 B</text>
+    <circle cx="314" cy="560" r="4" fill="#17202a"/>
+    <text x="248" y="564" class="net">3 C</text>
+
+    <!-- A excitation, direct -->
+    <line x1="314" y1="150" x2="430" y2="150" class="w"/>
+    <circle cx="430" cy="150" r="4" fill="#17202a"/>
+    <line x1="430" y1="150" x2="1000" y2="150" class="w"/>
+    <text x="620" y="140" class="small">IDAC1 500 µA，直连 AIN2</text>
+
+    <!-- A sense -->
+    <line x1="430" y1="150" x2="430" y2="230" class="w"/>
+    <line x1="430" y1="230" x2="470" y2="230" class="w"/>
+    <rect x="470" y="216" width="96" height="28" class="box"/>
+    <text x="492" y="235" class="val">RF1 1 kΩ</text>
+    <line x1="566" y1="230" x2="1000" y2="230" class="w"/>
+    <text x="680" y="220" class="net">AIN1</text>
+
+    <!-- CCM1 on ADC side of RF1 -->
+    <line x1="760" y1="230" x2="760" y2="268" class="w"/>
+    <line x1="748" y1="268" x2="772" y2="268" class="w"/>
+    <line x1="748" y1="276" x2="772" y2="276" class="w"/>
+    <line x1="760" y1="276" x2="760" y2="292" class="w"/>
+    <line x1="750" y1="292" x2="770" y2="292" class="w"/>
+    <line x1="754" y1="297" x2="766" y2="297" class="w"/>
+    <line x1="758" y1="302" x2="762" y2="302" class="w"/>
+    <text x="778" y="286" class="small">CCM1 10 nF</text>
+
+    <!-- B excitation -->
+    <line x1="314" y1="340" x2="430" y2="340" class="w"/>
+    <circle cx="430" cy="340" r="4" fill="#17202a"/>
+    <line x1="430" y1="340" x2="1000" y2="340" class="w"/>
+    <text x="620" y="330" class="small">IDAC2 500 µA，直连 AIN3</text>
+
+    <!-- B sense -->
+    <line x1="430" y1="340" x2="430" y2="420" class="w"/>
+    <line x1="430" y1="420" x2="470" y2="420" class="w"/>
+    <rect x="470" y="406" width="96" height="28" class="box"/>
+    <text x="492" y="425" class="val">RF2 1 kΩ</text>
+    <line x1="566" y1="420" x2="1000" y2="420" class="w"/>
+    <text x="680" y="410" class="net">AIN0</text>
+
+    <!-- CCM2 -->
+    <line x1="760" y1="420" x2="760" y2="458" class="w"/>
+    <line x1="748" y1="458" x2="772" y2="458" class="w"/>
+    <line x1="748" y1="466" x2="772" y2="466" class="w"/>
+    <line x1="760" y1="466" x2="760" y2="482" class="w"/>
+    <line x1="750" y1="482" x2="770" y2="482" class="w"/>
+    <line x1="754" y1="487" x2="766" y2="487" class="w"/>
+    <line x1="758" y1="492" x2="762" y2="492" class="w"/>
+    <text x="778" y="476" class="small">CCM2 10 nF</text>
+
+    <!-- CDIF1 between ADC-side sense nodes. Hop over the AIN3 wire. -->
+    <line x1="900" y1="230" x2="900" y2="328" class="w"/>
+    <path d="M900 328 C912 328 912 352 900 352" class="w"/>
+    <line x1="900" y1="352" x2="900" y2="404" class="w"/>
+    <line x1="888" y1="404" x2="912" y2="404" class="w"/>
+    <line x1="888" y1="412" x2="912" y2="412" class="w"/>
+    <line x1="900" y1="412" x2="900" y2="420" class="w"/>
+    <text x="916" y="280" class="small">CDIF1 100 nF</text>
+
+    <!-- C return and RREF -->
+    <line x1="314" y1="560" x2="470" y2="560" class="w"/>
+    <circle cx="470" cy="560" r="4" fill="#17202a"/>
+    <rect x="500" y="546" width="120" height="28" class="box"/>
+    <text x="514" y="565" class="val">RREF 1.65 kΩ</text>
+    <line x1="620" y1="560" x2="700" y2="560" class="w"/>
+    <line x1="700" y1="560" x2="700" y2="590" class="w"/>
+    <line x1="688" y1="590" x2="712" y2="590" class="w"/>
+    <line x1="694" y1="596" x2="706" y2="596" class="w"/>
+    <line x1="698" y1="602" x2="702" y2="602" class="w"/>
+    <text x="716" y="586" class="small">GND</text>
+    <text x="508" y="538" class="small">0.01%，≤10 ppm/°C</text>
+
+    <!-- RF3 from RREF top -->
+    <line x1="470" y1="560" x2="470" y2="660" class="w"/>
+    <line x1="470" y1="660" x2="520" y2="660" class="w"/>
+    <rect x="520" y="646" width="96" height="28" class="box"/>
+    <text x="538" y="665" class="val">RF3 1 kΩ</text>
+    <line x1="616" y1="660" x2="1000" y2="660" class="w"/>
+    <text x="760" y="650" class="net">REFP0</text>
+
+    <!-- RF4 from RREF bottom / GND -->
+    <line x1="700" y1="560" x2="700" y2="648" class="w"/>
+    <path d="M700 648 C688 648 688 672 700 672" class="w"/>
+    <line x1="700" y1="672" x2="700" y2="760" class="w"/>
+    <line x1="700" y1="760" x2="760" y2="760" class="w"/>
+    <rect x="760" y="746" width="96" height="28" class="box"/>
+    <text x="778" y="765" class="val">RF4 1 kΩ</text>
+    <line x1="856" y1="760" x2="1000" y2="760" class="w"/>
+    <!-- reference caps on the ADC side -->
+    <line x1="900" y1="660" x2="900" y2="700" class="w"/>
+    <line x1="888" y1="700" x2="912" y2="700" class="w"/>
+    <line x1="888" y1="708" x2="912" y2="708" class="w"/>
+    <line x1="900" y1="708" x2="900" y2="748" class="w"/>
+    <line x1="888" y1="748" x2="912" y2="748" class="w"/>
+    <line x1="888" y1="756" x2="912" y2="756" class="w"/>
+    <text x="760" y="718" class="small">CDIF2 100 nF</text>
+
+    <line x1="990" y1="660" x2="990" y2="624" class="w"/>
+    <line x1="978" y1="624" x2="1002" y2="624" class="w"/>
+    <line x1="978" y1="616" x2="1002" y2="616" class="w"/>
+    <line x1="990" y1="616" x2="990" y2="598" class="w"/>
+    <line x1="980" y1="598" x2="1000" y2="598" class="w"/>
+    <line x1="984" y1="593" x2="996" y2="593" class="w"/>
+    <line x1="988" y1="588" x2="992" y2="588" class="w"/>
+    <text x="860" y="608" class="small">CCM3 10 nF</text>
+
+    <line x1="990" y1="760" x2="990" y2="788" class="w"/>
+    <line x1="978" y1="788" x2="1002" y2="788" class="w"/>
+    <line x1="978" y1="796" x2="1002" y2="796" class="w"/>
+    <line x1="990" y1="796" x2="990" y2="810" class="w"/>
+    <line x1="980" y1="810" x2="1000" y2="810" class="w"/>
+    <line x1="984" y1="815" x2="996" y2="815" class="w"/>
+    <text x="820" y="830" class="small">CCM4 10 nF</text>
+
+    <!-- chip -->
+    <rect x="1040" y="100" width="450" height="720" class="chip"/>
+    <text x="1056" y="128" class="val">U1 ADS1220IPWR</text>
+    <text x="1056" y="150" class="small">TSSOP-16，AVDD 与 DVDD 都接 3.0 V</text>
+    <line x1="1000" y1="150" x2="1040" y2="150" class="w"/>
+    <text x="1056" y="178" class="lab">AIN2　IDAC1 输出</text>
+    <line x1="1000" y1="230" x2="1040" y2="230" class="w"/>
+    <text x="1056" y="258" class="lab">AIN1　采样正端，AINP</text>
+    <line x1="1000" y1="340" x2="1040" y2="340" class="w"/>
+    <text x="1056" y="368" class="lab">AIN3　IDAC2 输出</text>
+    <line x1="1000" y1="420" x2="1040" y2="420" class="w"/>
+    <text x="1056" y="448" class="lab">AIN0　采样负端，AINN</text>
+    <text x="1056" y="490" class="small">增益 8，PGA 开。基准 REFP0 / REFN0</text>
+    <text x="1056" y="514" class="small">20 SPS，50 Hz 与 60 Hz 同时抑制</text>
+    <text x="1056" y="548" class="lab">AVDD、DVDD　3.0 V</text>
+    <text x="1056" y="572" class="small">各接 100 nF 到地，电容靠近引脚</text>
+    <text x="1056" y="606" class="lab">DGND、AVSS　接星形地</text>
+    <line x1="1000" y1="660" x2="1040" y2="660" class="w"/>
+    <text x="1056" y="668" class="lab">REFP0</text>
+    <line x1="1000" y1="760" x2="1040" y2="760" class="w"/>
+    <text x="1056" y="700" class="lab">SPI：CS、SCLK、DIN、DOUT/DRDY</text>
+    <text x="1056" y="788" class="lab">REFN0</text>
+
+    <text x="0" y="860" class="small">读数：R = (Code / 8388608) × (2 × RREF) / 8。RREF 按实际焊接值代入。100.00 Ω 且 RREF = 1650 Ω 时，Code 约为 2033602。</text>
+    <text x="0" y="884" class="small">RF1–RF4 是滤波电阻，用普通 1%。只有 RREF 用 0.01%、低温漂。手册示例电源是 3.3 V；3.0 V 时激励脚最高约 1.87 V，上限 2.1 V，阻值和电流不用改。</text>
+  </svg>
+  <div class="footer"><span>三线 PT100 采集电路，手册接法</span><span>第 1 页 / 共 2 页</span></div>
+</section>
+
+<section class="page">
+  <h1>取值、寄存器与接线</h1>
+  <p class="sub">接法和 ADS1220 手册图 9-6、表 9-4 一致。电源按 3.0 V 使用，元件值沿用手册示例。</p>
+
+  <h2>和手册的对应关系</h2>
+  <p>AIN2 流出 500 µA，经 A 线、热电阻、C 线，再流过 RREF 到地。AIN3 流出另一路 500 µA，经 B 线汇入 C 线。AIN1、AIN0 只采样，不走激励电流。两路电流相等、A 线与 B 线电阻相等时，引线压降互相抵消，读数只剩热电阻和 RREF 的比值。</p>
+  <p>RREF 放在回流低端。两路电流之和 1 mA 在 1.65 kΩ 上产生 1.65 V，既做基准，也把采样共模电压放在放大器允许的范围内。买不到 1.65 kΩ 时，可用 1.62 kΩ 或 1.69 kΩ，固件里换成实际阻值。</p>
+  <p>RF1–RF4 用 1 kΩ、1% 普通电阻，不需要低温漂。输入电流在 1 kΩ 上的压降约 1 µV，折合约 0.005°C。差分电容 100 nF，共模电容 10 nF，差分转折频率约 800 Hz。基准侧用同一组阻容，两边转折频率一致。</p>
+
+  <h2>3.0 V 是否还满足手册的电流</h2>
+  <p>激励脚电压不得超过 AVDD − 0.9 V。3.0 V 时上限是 2.1 V。850°C、每根引线 15 Ω 时，AIN2 约为 1.87 V。−50°C 到 +250°C、引线 5 Ω 时约为 1.75 V。手册按 3.3 V 算出的 500 µA 和 1.65 kΩ 可以原样用。</p>
+  <p>100.00 Ω 校准一次之后，在 −50°C 到 +250°C、每根引线不超过 5 Ω、板温相对校准点 ±10°C 时，电路误差按 ±0.1°C 使用。探头自身允差另计。测量范围可以到约 850°C，超出 ±0.1°C 的保证区间。</p>
+
+  <h2>物料</h2>
+  <table>
+    <tr><th>位号</th><th>规格</th><th>数量</th><th>说明</th></tr>
+    <tr><td>U1</td><td>ADS1220IPWR，TSSOP-16</td><td>1</td><td>双路 500 µA，增益 8，外部基准</td></tr>
+    <tr><td>RREF</td><td>1.65 kΩ，0.01%，≤10 ppm/°C，≥0.1 W</td><td>1</td><td>唯一要精密和低温漂的电阻。可用 1.62 kΩ 或 1.69 kΩ，同时改固件</td></tr>
+    <tr><td>RF1–RF4</td><td>1 kΩ，0603，1%</td><td>4</td><td>采样和基准滤波。普通电阻</td></tr>
+    <tr><td>CDIF1、CDIF2</td><td>100 nF，0603，X7R</td><td>2</td><td>差分滤波。容值至少为共模电容的 10 倍</td></tr>
+    <tr><td>CCM1–CCM4</td><td>10 nF，0603，C0G 或 X7R</td><td>4</td><td>共模滤波。两只采样电容尽量配对</td></tr>
+    <tr><td>C1、C2</td><td>100 nF，0603，X7R</td><td>2</td><td>AVDD、DVDD 去耦，靠近引脚</td></tr>
+    <tr><td>J1</td><td>3 位接线端子</td><td>1</td><td>1=A，2=B，3=C</td></tr>
+  </table>
+
+  <h2>寄存器</h2>
+  <table>
+    <tr><th>地址</th><th>写入</th><th>含义</th></tr>
+    <tr><td>00h</td><td>66h</td><td>AINP = AIN1，AINN = AIN0，增益 8，PGA 开启</td></tr>
+    <tr><td>01h</td><td>04h</td><td>20 SPS，普通模式，连续转换</td></tr>
+    <tr><td>02h</td><td>55h</td><td>外部基准 REFP0/REFN0，50 Hz 与 60 Hz 同时抑制，IDAC = 500 µA</td></tr>
+    <tr><td>03h</td><td>70h</td><td>IDAC1 → AIN2，IDAC2 → AIN3</td></tr>
+  </table>
+  <p>带 24 V 保护的那张图写的是 53h、增益 32。两张图的寄存器不能混用。</p>
+
+  <h2>换算</h2>
+  <p>R = (Code / 8388608) × (2 × RREF) / 8</p>
+  <p>0°C 以上用 Callendar–Van Dusen 反算。R0 = 100 Ω，A = 3.9083×10⁻³，B = −5.775×10⁻⁷。T = [−A + √(A² − 4B(1 − R/R0))] / (2B)。0°C 以下要带 C = −4.183×10⁻¹² 做迭代。</p>
+  <p>版图上 RREF、REFN0 和去耦电容的地先汇到一颗星形点。A、B 两根线等长。采样走线从端子接到 RF1、RF2，不要串到激励线上。</p>
+  <div class="footer"><span>三线 PT100 采集电路，手册接法</span><span>第 2 页 / 共 2 页</span></div>
+</section>
+</body>
+</html>
