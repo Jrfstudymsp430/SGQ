@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>三线 PT100 采集电路 AD7793 开关保护</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #17202a; }
+  .page {
+    width: 1580px; height: 1080px; page-break-after: always; position: relative;
+    box-sizing: border-box; overflow: hidden; padding: 28px 36px 24px;
+    font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 10px 0 4px; }
+  p, li { font-size: 15px; line-height: 1.35; margin: 2px 0; }
+  .sub { font-size: 16px; color: #334; margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { border: 1px solid #243040; padding: 3px 7px; font-size: 14px; text-align: left; vertical-align: top; }
+  th { background: #e7eef5; }
+  svg { width: 1508px; height: 930px; display: block; }
+  text { font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; fill: #17202a; }
+  .w { stroke: #17202a; stroke-width: 2.2; fill: none; }
+  .box { stroke: #17202a; stroke-width: 2; fill: #f4f7fa; }
+  .chip { stroke: #17202a; stroke-width: 2.2; fill: #eef4ea; }
+  .sw { stroke: #17202a; stroke-width: 2; fill: #f7f1e8; }
+  .lab { font-size: 15px; }
+  .val { font-size: 14px; font-weight: 700; }
+  .net { font-size: 15px; font-weight: 700; fill: #0b3d6e; }
+  .small { font-size: 13px; }
+  .title { font-size: 26px; font-weight: 700; }
+  .footer { position: absolute; left: 36px; right: 36px; bottom: 12px; font-size: 13px; color: #445; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <svg viewBox="0 0 1508 930" xmlns="http://www.w3.org/2000/svg">
+    <text x="0" y="28" class="title">三线 PT100 采集电路（AD7793，ADG7421F 保护）</text>
+    <text x="0" y="52" class="lab">3.0 V 供电，测温 −30°C 到 70°C。A、B、C 误接 ±24 V 时，开关约 2 µs 内断开。激励和采样分开走开关。</text>
+
+    <rect x="8" y="70" width="168" height="150" class="box"/>
+    <text x="20" y="94" class="val">探头</text>
+    <line x1="24" y1="140" x2="58" y2="140" class="w"/>
+    <rect x="58" y="122" width="64" height="36" class="box"/>
+    <text x="70" y="145" class="val">PT100</text>
+    <line x1="122" y1="140" x2="158" y2="122" class="w"/>
+    <line x1="122" y1="140" x2="158" y2="162" class="w"/>
+    <text x="8" y="136" class="net">A</text>
+    <text x="160" y="118" class="net">B</text>
+    <text x="160" y="176" class="net">C</text>
+    <text x="20" y="198" class="small">A 单独一端，B 与 C 同一端</text>
+
+    <rect x="196" y="70" width="78" height="640" class="box"/>
+    <text x="214" y="96" class="val">J1</text>
+    <circle cx="274" cy="168" r="4" fill="#17202a"/>
+    <text x="206" y="172" class="net">1 A</text>
+    <circle cx="274" cy="400" r="4" fill="#17202a"/>
+    <text x="206" y="404" class="net">2 B</text>
+    <circle cx="274" cy="620" r="4" fill="#17202a"/>
+    <text x="206" y="624" class="net">3 C</text>
+
+    <!-- A force -->
+    <line x1="274" y1="168" x2="300" y2="168" class="w"/>
+    <circle cx="300" cy="168" r="4" fill="#17202a"/>
+    <line x1="300" y1="168" x2="300" y2="128" class="w"/>
+    <line x1="300" y1="128" x2="340" y2="128" class="w"/>
+    <rect x="340" y="112" width="150" height="32" class="sw"/>
+    <text x="350" y="133" class="val">U2 S1→D1 激励</text>
+    <line x1="490" y1="128" x2="530" y2="128" class="w"/>
+    <rect x="530" y="114" width="86" height="28" class="box"/>
+    <text x="540" y="133" class="val">R1 100 Ω</text>
+    <line x1="616" y1="128" x2="980" y2="128" class="w"/>
+    <text x="860" y="120" class="net">IOUT1</text>
+
+    <!-- A sense -->
+    <line x1="300" y1="168" x2="300" y2="208" class="w"/>
+    <line x1="300" y1="208" x2="340" y2="208" class="w"/>
+    <rect x="340" y="192" width="150" height="32" class="sw"/>
+    <text x="350" y="213" class="val">U2 S2→D2 采样</text>
+    <line x1="490" y1="208" x2="530" y2="208" class="w"/>
+    <rect x="530" y="194" width="86" height="28" class="box"/>
+    <text x="540" y="213" class="val">R2 100 Ω</text>
+    <line x1="616" y1="208" x2="980" y2="208" class="w"/>
+    <text x="860" y="200" class="net">AIN1+</text>
+
+    <!-- B force -->
+    <line x1="274" y1="400" x2="300" y2="400" class="w"/>
+    <circle cx="300" cy="400" r="4" fill="#17202a"/>
+    <line x1="300" y1="400" x2="300" y2="360" class="w"/>
+    <line x1="300" y1="360" x2="340" y2="360" class="w"/>
+    <rect x="340" y="344" width="150" height="32" class="sw"/>
+    <text x="350" y="365" class="val">U3 S1→D1 激励</text>
+    <line x1="490" y1="360" x2="530" y2="360" class="w"/>
+    <rect x="530" y="346" width="86" height="28" class="box"/>
+    <text x="540" y="365" class="val">R3 100 Ω</text>
+    <line x1="616" y1="360" x2="848" y2="360" class="w"/>
+    <line x1="848" y1="360" x2="848" y2="478" class="w"/>
+    <line x1="848" y1="478" x2="980" y2="478" class="w"/>
+    <text x="868" y="470" class="net">IOUT2</text>
+
+    <!-- B sense -->
+    <line x1="300" y1="400" x2="300" y2="440" class="w"/>
+    <line x1="300" y1="440" x2="340" y2="440" class="w"/>
+    <rect x="340" y="424" width="150" height="32" class="sw"/>
+    <text x="350" y="445" class="val">U3 S2→D2 采样</text>
+    <line x1="490" y1="440" x2="530" y2="440" class="w"/>
+    <rect x="530" y="426" width="86" height="28" class="box"/>
+    <text x="540" y="445" class="val">R4 100 Ω</text>
+    <line x1="616" y1="440" x2="980" y2="440" class="w"/>
+    <text x="860" y="432" class="net">AIN1−</text>
+
+    <!-- C return -->
+    <line x1="274" y1="620" x2="340" y2="620" class="w"/>
+    <rect x="340" y="604" width="150" height="32" class="sw"/>
+    <text x="350" y="625" class="val">U4 S1→D1 回流</text>
+    <line x1="490" y1="620" x2="530" y2="620" class="w"/>
+    <rect x="530" y="606" width="86" height="28" class="box"/>
+    <text x="540" y="625" class="val">R5 100 Ω</text>
+    <line x1="616" y1="620" x2="700" y2="620" class="w"/>
+    <circle cx="700" cy="620" r="4" fill="#17202a"/>
+    <line x1="700" y1="620" x2="700" y2="668" class="w"/>
+    <rect x="640" y="668" width="120" height="36" class="box"/>
+    <text x="656" y="684" class="val">RREF 2.49 kΩ</text>
+    <text x="668" y="700" class="small">0.01%</text>
+    <line x1="700" y1="704" x2="700" y2="736" class="w"/>
+    <line x1="686" y1="736" x2="714" y2="736" class="w"/>
+    <line x1="692" y1="742" x2="708" y2="742" class="w"/>
+    <line x1="696" y1="748" x2="704" y2="748" class="w"/>
+    <text x="724" y="742" class="small">REFIN− 接这只电阻的接地焊盘</text>
+
+    <line x1="700" y1="620" x2="700" y2="500" class="w"/>
+    <line x1="700" y1="500" x2="980" y2="500" class="w"/>
+    <text x="860" y="492" class="net">REFIN+</text>
+
+    <text x="340" y="268" class="small">U2：IN1、IN2 接 3.0 V。VDD 接 3.0 V，VSS 与 GND 接地。</text>
+    <text x="340" y="500" class="small">U3：IN1、IN2 接 3.0 V。接法与 U2 相同。</text>
+    <text x="340" y="668" class="small">U4：IN1 接 3.0 V，IN2 接 GND。S2、D2 悬空。</text>
+    <text x="340" y="688" class="small">三片 FF 连在一起，经 R6 10 kΩ 上拉到 3.0 V。</text>
+
+    <rect x="980" y="88" width="250" height="470" class="chip"/>
+    <text x="996" y="116" class="val">U1 AD7793BRUZ</text>
+    <text x="996" y="138" class="small">TSSOP-16</text>
+    <line x1="980" y1="128" x2="968" y2="128" class="w"/>
+    <text x="996" y="176" class="lab">IOUT1　210 µA</text>
+    <text x="996" y="216" class="lab">AIN1+　采样正端</text>
+    <text x="996" y="486" class="lab">IOUT2　210 µA</text>
+    <text x="996" y="448" class="lab">AIN1−　采样负端</text>
+    <text x="996" y="508" class="lab">REFIN+</text>
+    <text x="996" y="536" class="small">增益 32，单极性，外部基准</text>
+    <text x="996" y="558" class="small">REFIN− 接 RREF 下端</text>
+
+    <circle cx="900" cy="208" r="3" fill="#17202a"/>
+    <circle cx="900" cy="440" r="3" fill="#17202a"/>
+    <line x1="900" y1="208" x2="900" y2="300" class="w"/>
+    <line x1="900" y1="400" x2="900" y2="440" class="w"/>
+    <rect x="868" y="300" width="64" height="100" class="box"/>
+    <text x="884" y="342" class="val">C3</text>
+    <text x="878" y="362" class="small">10 nF</text>
+    <text x="876" y="382" class="small">C0G</text>
+
+    <rect x="980" y="576" width="500" height="250" class="box"/>
+    <text x="996" y="602" class="val">供电、开关和不用的脚</text>
+    <text x="996" y="628" class="lab">AVDD、DVDD、U2、U3、U4 都接 3.0 V</text>
+    <text x="996" y="652" class="small">每片开关 VDD 就近接 100 nF。3.0 V 再并 10 µF。</text>
+    <text x="996" y="676" class="small">AVDD、DVDD 各接 10 µF 和 100 nF 到地。</text>
+    <text x="996" y="700" class="small">AIN2+、AIN2− 接 GND。CLK 接 GND，时钟位保持 00。</text>
+    <text x="996" y="724" class="small">SPI：CS、SCLK、DIN、DOUT/RDY</text>
+    <text x="996" y="748" class="small">开关脚：1=S1，2=S2，3=FF，4=GND，5=VDD</text>
+    <text x="996" y="772" class="small">6=VSS，7=IN2，8=IN1，9=D2，10=D1</text>
+    <text x="996" y="796" class="small">IN 悬空时开关断开，必须按图接高或接低。</text>
+
+    <text x="0" y="860" class="small">读数：R = (Code / 16777216) × (2 × RREF) / 32。100.00 Ω 且 RREF = 2490 Ω 时，Code 约为 10780540。</text>
+    <text x="0" y="884" class="small">两路 210 µA 都流过 RREF，基准约 1.05 V。70°C、引线 5 Ω 时，激励脚约 1.15 V，采样脚约 1.13 V。</text>
+  </svg>
+  <div class="footer"><span>三线 PT100，AD7793，ADG7421F 保护</span><span>第 1 页 / 共 2 页</span></div>
+</section>
+
+<section class="page">
+  <h1>接法、保护和寄存器</h1>
+  <p class="sub">测温 −30°C 到 70°C。供电 3.0 V。A、B、C 可以持续误接到 ±24 V。</p>
+
+  <h2>为什么激励和采样要分开</h2>
+  <p>ADG7421F 在 3.0 V 时导通电阻典型 12 Ω，85°C 最大 19 Ω。若激励和采样共用一路开关，19 Ω 上的 210 µA 约 4 mV，大约 0.05°C，而且两路开关电阻对不上时误差更大。采样另走一路开关后，采样电流只有皮安级，开关电阻不进入读数。回流开关在 RREF 外面，REFIN 只测 RREF 两端，开关电阻也不进入基准。</p>
+  <p>3.0 V 时开关允许的信号是 0.1 V 到 2.75 V。本电路端子电压约 1.1 V，在这个范围里。开关不能串在 RREF 与地之间，那一端接近 0 V。</p>
+
+  <h2>误接 ±24 V</h2>
+  <p>端子电压超出 3.0 V 约 0.1 V 后，该片两路开关一起断开。断开后漏到后面的电流最大约 30 nA。断开前约 2 µs，漏极会跟着端子电压走，残余电流大约 20 mA。R1 到 R5 的 100 Ω 用来限制这一下。正常测温时，100 Ω 只在激励回路和回流上产生约 21 mV 到 42 mV，采样回路几乎没有电流。故障去掉后，开关约 10 µs 内恢复。</p>
+  <p>开关把故障电流灌进 3.0 V。每片 VDD 旁路 100 nF，电源上再放 10 µF。100.00 Ω 校准后，−30°C 到 70°C、引线 ≤ 5 Ω、板温相对校准点 ±10°C，按 ±0.1°C 使用。电流匹配典型值 ±0.5%，5 Ω 引线约 0.065°C。</p>
+
+  <h2>物料</h2>
+  <table>
+    <tr><th>位号</th><th>规格</th><th>数量</th><th>说明</th></tr>
+    <tr><td>U1</td><td>AD7793BRUZ，TSSOP-16</td><td>1</td><td>增益 32 时输入电流最大 250 pA</td></tr>
+    <tr><td>U2、U3、U4</td><td>ADG7421F，LFCSP-10，3 mm × 2 mm</td><td>3</td><td>1.8 V 到 5.5 V，源极 ±60 V</td></tr>
+    <tr><td>RREF</td><td>2.49 kΩ，0.01%，≤10 ppm/°C，≥0.1 W</td><td>1</td><td>可用 2.50 kΩ，固件改成实际阻值</td></tr>
+    <tr><td>R1 到 R5</td><td>100 Ω，0603，1%</td><td>5</td><td>只限制开关断开前的短脉冲</td></tr>
+    <tr><td>R6</td><td>10 kΩ，0603，1%</td><td>1</td><td>FF 上拉。不用故障标志时仍保留</td></tr>
+    <tr><td>C1、C2</td><td>10 µF，0805，X5R，≥10 V</td><td>2</td><td>AVDD、DVDD</td></tr>
+    <tr><td>C3</td><td>10 nF，0603，C0G</td><td>1</td><td>AIN1+ 与 AIN1− 之间</td></tr>
+    <tr><td>C4、C5</td><td>100 nF，0603，X7R</td><td>2</td><td>靠近 AVDD、DVDD</td></tr>
+    <tr><td>C6、C7、C8</td><td>100 nF，0603，X7R</td><td>3</td><td>靠近 U2、U3、U4 的 VDD</td></tr>
+    <tr><td>C9</td><td>10 µF，0805，X5R，≥10 V</td><td>1</td><td>3.0 V 开关电源储能</td></tr>
+    <tr><td>J1</td><td>3 位接线端子</td><td>1</td><td>1=A，2=B，3=C</td></tr>
+  </table>
+
+  <h2>寄存器</h2>
+  <table>
+    <tr><th>寄存器</th><th>写入</th><th>含义</th></tr>
+    <tr><td>配置</td><td>先写 10h，再写 1510h</td><td>单极性，增益 32，外部基准，通道 AIN1+ / AIN1−</td></tr>
+    <tr><td>模式</td><td>先写 08h，再写 000Ah</td><td>连续转换，内部时钟，16.7 Hz，50 Hz 与 60 Hz 都抑制</td></tr>
+    <tr><td>IO</td><td>先写 28h，再写 02h</td><td>210 µA。IEXC1 到 IOUT1，IEXC2 到 IOUT2。写成 03h 会变成 1 mA</td></tr>
+  </table>
+  <p>每一行的第一个字节是通信寄存器。burnout 电流平时关掉。REFIN− 只接到 RREF 的接地焊盘。基准脚没有缓冲，REFIN 上不要再加电容。FF 为低表示至少有一片开关检测到故障，这时读数无效。</p>
+  <p>R = (Code / 16777216) × (2 × RREF) / 32。0°C 以上按 Callendar–Van Dusen 反算，R0 = 100，A = 3.9083×10⁻³，B = −5.775×10⁻⁷。0°C 以下再加 C = −4.183×10⁻¹²。</p>
+  <div class="footer"><span>三线 PT100，AD7793，ADG7421F 保护</span><span>第 2 页 / 共 2 页</span></div>
+</section>
+
+</body>
+</html>
