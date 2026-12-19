@@ -37,7 +37,7 @@
 <section class="page">
   <svg viewBox="0 0 1508 930" xmlns="http://www.w3.org/2000/svg">
     <text x="0" y="28" class="title">三线 PT100 采集电路（AD7793，小封装 24 V 保护）</text>
-    <text x="0" y="52" class="lab">3.0 V 供电，测温 −30°C 到 70°C。阻值与原来相同，只缩小封装。A、B、C 误接 ±24 V 时，电流仍限制在 10 mA 以内。</text>
+    <text x="0" y="52" class="lab">3.0 V 供电，测温 −30°C 到 70°C。R2、R4 改为 10 kΩ，其余阻值不变。误接 ±24 V 时，进芯片引脚的电流限制在 10 mA 以内。</text>
 
     <rect x="8" y="70" width="196" height="150" class="box"/>
     <text x="20" y="94" class="val">探头</text>
@@ -155,19 +155,20 @@
     <text x="1136" y="508" class="lab">REFIN+</text>
     <text x="1136" y="536" class="small">增益 32，单极性，外部基准</text>
     <text x="1136" y="558" class="small">REFIN− 接 RREF 下端</text>
-    <text x="1136" y="580" class="small">AIN2+、AIN2− 接 GND。CLK 接 GND</text>
+    <text x="1136" y="580" class="small">AIN2+、AIN2− 接 GND。CLK 接 GND，时钟位保持 00</text>
 
     <rect x="1120" y="616" width="370" height="196" class="box"/>
     <text x="1136" y="640" class="val">供电与泄放</text>
     <text x="1136" y="664" class="lab">3.0 V → R8 47 Ω → AVDD</text>
     <text x="1136" y="688" class="small">D8 MMSZ5228B，3.9 V，SOD-123</text>
-    <text x="1136" y="712" class="small">AVDD 对 GND。正常不导通</text>
+    <text x="1136" y="712" class="small">阴极接 AVDD，阳极接 GND。正常不导通</text>
     <text x="1136" y="736" class="small">BAV199W：1 脚 GND，2 脚 AVDD，3 脚信号</text>
     <text x="1136" y="760" class="small">AVDD、DVDD 各接 10 µF 和 100 nF</text>
     <text x="1136" y="784" class="small">DVDD 接 3.0 V。SPI：CS、SCLK、DIN、DOUT/RDY</text>
 
     <text x="0" y="860" class="small">读数：R = (Code / 16777216) × (2 × RREF) / 32。100.00 Ω 且 RREF = 2490 Ω 时，Code 约为 10780540。</text>
     <text x="0" y="884" class="small">两路 210 µA 都流过 RREF。R1 压降 0.57 V。70°C、引线 5 Ω、电流偏高 5% 时，激励脚约 2.17 V，上限约 2.31 V。</text>
+    <text x="0" y="908" class="small">R1、R3 必须用 70°C 时仍为 0.25 W 的 0805。R5 必须用 1 W 的 1210。普通 0805、1210 在负向 24 V 时会过功率。</text>
   </svg>
   <div class="footer"><span>三线 PT100，AD7793，小封装 24 V 保护</span><span>第 1 页 / 共 2 页</span></div>
 </section>
@@ -178,7 +179,7 @@
 
   <h2>封装为什么能缩小</h2>
   <p>R1、R3 负向误接时约 0.20 W。普通 0805 只有 0.125 W，不能用。要选 70°C 时额定 0.25 W 的 0805，例如 Yageo RC0805 的 1/4 W 档。R5 负向约 0.54 W。普通 1210 只有 0.5 W，不能用。要选 1 W 的 1210，例如 Yageo AC1210 的 1 W 档。R2、R4 改成 10 kΩ 后，负向故障约 0.054 W，0603、0.1 W 足够。</p>
-  <p>BAV199W 与 BAV199 脚位相同：1 脚接 GND，2 脚接 AVDD，3 脚接信号。漏电流仍是低漏电规格，不要换成肖特基。D8 改用 SOD-123 的 MMSZ5228B，3.9 V、500 mW。三端同时接 +24 V 时，稳压管功耗约 0.15 W。</p>
+  <p>BAV199W 与 BAV199 脚位相同：1 脚接 GND，2 脚接 AVDD，3 脚接信号。单管连续电流最大 135 mA，C 端负向故障约 23 mA，在额定以内。漏电流仍是低漏电规格，不要换成肖特基。D8 用 MMSZ5228B，阴极接 AVDD。它在 20 mA 时为 3.71 V 到 4.10 V，高于 3.0 V。Diodes 手册的 500 mW 是按引脚 75°C 给出的，25°C 环境约 370 mW。三端同时接 +24 V 时，稳压管约 37 mA、0.16 W。</p>
 
   <h2>24 V 时各电阻</h2>
   <table>
@@ -201,7 +202,7 @@
     <tr><td>R6</td><td>470 Ω，0603，1%</td><td>1</td><td>REFIN+ 串联</td></tr>
     <tr><td>R8</td><td>47 Ω，0603，1%</td><td>1</td><td>3.0 V 到 AVDD</td></tr>
     <tr><td>D1–D6</td><td>BAV199W，SOT-323</td><td>6</td><td>1=GND，2=AVDD，3=信号</td></tr>
-    <tr><td>D8</td><td>MMSZ5228B，3.9 V，SOD-123，500 mW</td><td>1</td><td>AVDD 对 GND</td></tr>
+    <tr><td>D8</td><td>MMSZ5228B，3.9 V，SOD-123</td><td>1</td><td>阴极接 AVDD，阳极接 GND。25°C 环境约 370 mW</td></tr>
     <tr><td>C1、C4</td><td>10 µF，0805，X5R，≥10 V</td><td>2</td><td>AVDD、DVDD</td></tr>
     <tr><td>C2、C5</td><td>100 nF，0603，X7R</td><td>2</td><td>靠近 AVDD、DVDD</td></tr>
     <tr><td>C3</td><td>10 nF，0603，C0G</td><td>1</td><td>AIN1+ 与 AIN1− 之间</td></tr>
