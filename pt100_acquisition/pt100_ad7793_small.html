@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>三线 PT100 采集电路 AD7793 小封装保护</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #17202a; }
+  .page {
+    width: 1580px; height: 1080px; page-break-after: always; position: relative;
+    box-sizing: border-box; overflow: hidden; padding: 28px 36px 24px;
+    font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 8px 0 4px; }
+  p, li { font-size: 15px; line-height: 1.35; margin: 2px 0; }
+  .sub { font-size: 16px; color: #334; margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { border: 1px solid #243040; padding: 3px 7px; font-size: 14px; text-align: left; vertical-align: top; }
+  th { background: #e7eef5; }
+  svg { width: 1508px; height: 930px; display: block; }
+  text { font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; fill: #17202a; }
+  .w { stroke: #17202a; stroke-width: 2.2; fill: none; }
+  .box { stroke: #17202a; stroke-width: 2; fill: #f4f7fa; }
+  .chip { stroke: #17202a; stroke-width: 2.2; fill: #eef4ea; }
+  .lab { font-size: 15px; }
+  .val { font-size: 14px; font-weight: 700; }
+  .net { font-size: 15px; font-weight: 700; fill: #0b3d6e; }
+  .small { font-size: 13px; }
+  .title { font-size: 26px; font-weight: 700; }
+  .footer { position: absolute; left: 36px; right: 36px; bottom: 12px; font-size: 13px; color: #445; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <svg viewBox="0 0 1508 930" xmlns="http://www.w3.org/2000/svg">
+    <text x="0" y="28" class="title">三线 PT100 采集电路（AD7793，小封装 24 V 保护）</text>
+    <text x="0" y="52" class="lab">3.0 V 供电，测温 −30°C 到 70°C。R2、R4 改为 10 kΩ，其余阻值不变。误接 ±24 V 时，进芯片引脚的电流限制在 10 mA 以内。</text>
+
+    <rect x="8" y="70" width="196" height="150" class="box"/>
+    <text x="20" y="94" class="val">探头</text>
+    <line x1="24" y1="136" x2="64" y2="136" class="w"/>
+    <rect x="64" y="118" width="70" height="36" class="box"/>
+    <text x="78" y="141" class="val">PT100</text>
+    <line x1="134" y1="136" x2="176" y2="118" class="w"/>
+    <line x1="134" y1="136" x2="176" y2="158" class="w"/>
+    <text x="8" y="132" class="net">A</text>
+    <text x="180" y="114" class="net">B</text>
+    <text x="180" y="172" class="net">C</text>
+    <text x="20" y="196" class="small">A 单独一端，B 与 C 同一端</text>
+
+    <rect x="228" y="70" width="76" height="600" class="box"/>
+    <text x="248" y="96" class="val">J1</text>
+    <circle cx="304" cy="146" r="4" fill="#17202a"/>
+    <text x="240" y="150" class="net">1 A</text>
+    <circle cx="304" cy="350" r="4" fill="#17202a"/>
+    <text x="240" y="354" class="net">2 B</text>
+    <circle cx="304" cy="560" r="4" fill="#17202a"/>
+    <text x="240" y="564" class="net">3 C</text>
+
+    <line x1="304" y1="146" x2="400" y2="146" class="w"/>
+    <circle cx="400" cy="146" r="4" fill="#17202a"/>
+    <line x1="400" y1="146" x2="460" y2="146" class="w"/>
+    <rect x="460" y="132" width="128" height="28" class="box"/>
+    <text x="470" y="151" class="val">R1 2.7 kΩ 0805</text>
+    <line x1="588" y1="146" x2="700" y2="146" class="w"/>
+    <rect x="700" y="128" width="130" height="36" class="box"/>
+    <text x="712" y="144" class="val">D1 BAV199W</text>
+    <text x="712" y="160" class="small">3 脚接此线</text>
+    <line x1="830" y1="146" x2="1120" y2="146" class="w"/>
+    <text x="900" y="138" class="net">IOUT1</text>
+
+    <line x1="400" y1="146" x2="400" y2="220" class="w"/>
+    <line x1="400" y1="220" x2="460" y2="220" class="w"/>
+    <rect x="460" y="206" width="128" height="28" class="box"/>
+    <text x="472" y="225" class="val">R2 10 kΩ 0603</text>
+    <line x1="588" y1="220" x2="700" y2="220" class="w"/>
+    <rect x="700" y="202" width="130" height="36" class="box"/>
+    <text x="712" y="218" class="val">D2 BAV199W</text>
+    <text x="712" y="234" class="small">3 脚接此线</text>
+    <line x1="830" y1="220" x2="1120" y2="220" class="w"/>
+    <text x="900" y="212" class="net">AIN1+</text>
+
+    <line x1="304" y1="350" x2="400" y2="350" class="w"/>
+    <circle cx="400" cy="350" r="4" fill="#17202a"/>
+    <line x1="400" y1="350" x2="460" y2="350" class="w"/>
+    <rect x="460" y="336" width="128" height="28" class="box"/>
+    <text x="470" y="355" class="val">R3 2.7 kΩ 0805</text>
+    <line x1="588" y1="350" x2="700" y2="350" class="w"/>
+    <rect x="700" y="332" width="130" height="36" class="box"/>
+    <text x="712" y="348" class="val">D3 BAV199W</text>
+    <text x="712" y="364" class="small">3 脚接此线</text>
+    <line x1="830" y1="350" x2="900" y2="350" class="w"/>
+    <line x1="900" y1="350" x2="900" y2="470" class="w"/>
+    <line x1="900" y1="470" x2="1120" y2="470" class="w"/>
+    <text x="930" y="462" class="net">IOUT2</text>
+
+    <line x1="400" y1="350" x2="400" y2="424" class="w"/>
+    <line x1="400" y1="424" x2="460" y2="424" class="w"/>
+    <rect x="460" y="410" width="128" height="28" class="box"/>
+    <text x="472" y="429" class="val">R4 10 kΩ 0603</text>
+    <line x1="588" y1="424" x2="700" y2="424" class="w"/>
+    <rect x="700" y="406" width="130" height="36" class="box"/>
+    <text x="712" y="422" class="val">D4 BAV199W</text>
+    <text x="712" y="438" class="small">3 脚接此线</text>
+    <line x1="830" y1="424" x2="1120" y2="424" class="w"/>
+    <text x="900" y="416" class="net">AIN1−</text>
+
+    <circle cx="980" cy="220" r="3" fill="#17202a"/>
+    <circle cx="980" cy="424" r="3" fill="#17202a"/>
+    <line x1="980" y1="220" x2="980" y2="292" class="w"/>
+    <line x1="980" y1="352" x2="980" y2="424" class="w"/>
+    <rect x="948" y="292" width="64" height="60" class="box"/>
+    <text x="964" y="316" class="val">C3</text>
+    <text x="956" y="334" class="small">10 nF</text>
+
+    <line x1="304" y1="560" x2="460" y2="560" class="w"/>
+    <rect x="460" y="546" width="140" height="28" class="box"/>
+    <text x="470" y="565" class="val">R5 1.0 kΩ 1210</text>
+    <line x1="600" y1="560" x2="680" y2="560" class="w"/>
+    <circle cx="680" cy="560" r="4" fill="#17202a"/>
+    <rect x="700" y="542" width="130" height="36" class="box"/>
+    <text x="712" y="558" class="val">D5 BAV199W</text>
+    <text x="712" y="574" class="small">钳在 REF 节点</text>
+
+    <line x1="680" y1="560" x2="680" y2="640" class="w"/>
+    <rect x="620" y="640" width="120" height="36" class="box"/>
+    <text x="636" y="656" class="val">RREF 2.49 kΩ</text>
+    <text x="648" y="672" class="small">0.01%</text>
+    <line x1="680" y1="676" x2="680" y2="708" class="w"/>
+    <line x1="666" y1="708" x2="694" y2="708" class="w"/>
+    <line x1="672" y1="714" x2="688" y2="714" class="w"/>
+    <line x1="676" y1="720" x2="684" y2="720" class="w"/>
+    <text x="700" y="712" class="small">REFIN− 接到这只电阻的接地焊盘</text>
+
+    <line x1="680" y1="560" x2="680" y2="500" class="w"/>
+    <line x1="680" y1="500" x2="760" y2="500" class="w"/>
+    <rect x="760" y="486" width="100" height="28" class="box"/>
+    <text x="772" y="505" class="val">R6 470 Ω</text>
+    <line x1="860" y1="500" x2="940" y2="500" class="w"/>
+    <rect x="940" y="482" width="130" height="36" class="box"/>
+    <text x="952" y="498" class="val">D6 BAV199W</text>
+    <text x="952" y="514" class="small">3 脚接此线</text>
+    <line x1="1070" y1="500" x2="1120" y2="500" class="w"/>
+
+    <rect x="1120" y="100" width="370" height="500" class="chip"/>
+    <text x="1136" y="128" class="val">U1 AD7793BRUZ</text>
+    <text x="1136" y="150" class="small">TSSOP-16</text>
+    <text x="1136" y="176" class="lab">IOUT1　210 µA</text>
+    <text x="1136" y="228" class="lab">AIN1+　采样正端</text>
+    <text x="1136" y="432" class="lab">AIN1−　采样负端</text>
+    <text x="1136" y="478" class="lab">IOUT2　210 µA</text>
+    <text x="1136" y="508" class="lab">REFIN+</text>
+    <text x="1136" y="536" class="small">增益 32，单极性，外部基准</text>
+    <text x="1136" y="558" class="small">REFIN− 接 RREF 下端</text>
+    <text x="1136" y="580" class="small">AIN2+、AIN2− 接 GND。CLK 接 GND，时钟位保持 00</text>
+
+    <rect x="1120" y="616" width="370" height="196" class="box"/>
+    <text x="1136" y="640" class="val">供电与泄放</text>
+    <text x="1136" y="664" class="lab">3.0 V → R8 47 Ω → AVDD</text>
+    <text x="1136" y="688" class="small">D8 MMSZ5228B，3.9 V，SOD-123</text>
+    <text x="1136" y="712" class="small">阴极接 AVDD，阳极接 GND。正常不导通</text>
+    <text x="1136" y="736" class="small">BAV199W：1 脚 GND，2 脚 AVDD，3 脚信号</text>
+    <text x="1136" y="760" class="small">AVDD、DVDD 各接 10 µF 和 100 nF</text>
+    <text x="1136" y="784" class="small">DVDD 接 3.0 V。SPI：CS、SCLK、DIN、DOUT/RDY</text>
+
+    <text x="0" y="860" class="small">读数：R = (Code / 16777216) × (2 × RREF) / 32。100.00 Ω 且 RREF = 2490 Ω 时，Code 约为 10780540。</text>
+    <text x="0" y="884" class="small">两路 210 µA 都流过 RREF。R1 压降 0.57 V。70°C、引线 5 Ω、电流偏高 5% 时，激励脚约 2.17 V，上限约 2.31 V。</text>
+    <text x="0" y="908" class="small">R1、R3 必须用 70°C 时仍为 0.25 W 的 0805。R5 必须用 1 W 的 1210。普通 0805、1210 在负向 24 V 时会过功率。</text>
+  </svg>
+  <div class="footer"><span>三线 PT100，AD7793，小封装 24 V 保护</span><span>第 1 页 / 共 2 页</span></div>
+</section>
+
+<section class="page">
+  <h1>小封装取值和保护</h1>
+  <p class="sub">测温 −30°C 到 70°C。供电 3.0 V。A、B、C 可以持续误接到 ±24 V。电路接法不变，只改封装和采样电阻。</p>
+
+  <h2>封装为什么能缩小</h2>
+  <p>R1、R3 负向误接时约 0.20 W。普通 0805 只有 0.125 W，不能用。要选 70°C 时额定 0.25 W 的 0805，例如 Yageo RC0805 的 1/4 W 档。R5 负向约 0.54 W。普通 1210 只有 0.5 W，不能用。要选 1 W 的 1210，例如 Yageo AC1210 的 1 W 档。R2、R4 改成 10 kΩ 后，负向故障约 0.054 W，0603、0.1 W 足够。</p>
+  <p>BAV199W 与 BAV199 脚位相同：1 脚接 GND，2 脚接 AVDD，3 脚接信号。单管连续电流最大 135 mA，C 端负向故障约 23 mA，在额定以内。漏电流仍是低漏电规格，不要换成肖特基。D8 用 MMSZ5228B，阴极接 AVDD。它在 20 mA 时为 3.71 V 到 4.10 V，高于 3.0 V。Diodes 手册的 500 mW 是按引脚 75°C 给出的，25°C 环境约 370 mW。三端同时接 +24 V 时，稳压管约 37 mA、0.16 W。</p>
+
+  <h2>24 V 时各电阻</h2>
+  <table>
+    <tr><th>器件</th><th>正常</th><th>误接 −24 V</th></tr>
+    <tr><td>R1、R3，2.7 kΩ，0805，0.25 W</td><td>210 µA，0.57 V</td><td>约 8.6 mA，0.20 W</td></tr>
+    <tr><td>R2、R4，10 kΩ，0603，0.1 W</td><td>最大 250 pA，约 0.03°C</td><td>约 2.3 mA，0.054 W</td></tr>
+    <tr><td>R5，1.0 kΩ，1210，1 W</td><td>420 µA，0.42 V</td><td>约 23 mA，0.54 W</td></tr>
+    <tr><td>RREF，2.49 kΩ</td><td>420 µA，1.046 V</td><td>D5 钳位后不到 5 V</td></tr>
+  </table>
+  <p>R1 的 0.57 V 加在激励脚上。70°C、引线 5 Ω、电流偏高 5% 时 IOUT1 约 2.17 V，低于约 2.31 V 的合规上限。R1、R5 的阻值不要加大。100.00 Ω 校准后，−30°C 到 70°C、引线 ≤ 5 Ω、板温相对校准点 ±10°C，按 ±0.1°C 使用。</p>
+
+  <h2>物料</h2>
+  <table>
+    <tr><th>位号</th><th>规格</th><th>数量</th><th>说明</th></tr>
+    <tr><td>U1</td><td>AD7793BRUZ，TSSOP-16</td><td>1</td><td>增益 32 时输入电流最大 250 pA</td></tr>
+    <tr><td>RREF</td><td>2.49 kΩ，0.01%，≤10 ppm/°C，≥0.1 W</td><td>1</td><td>可用 2.50 kΩ，固件改成实际阻值</td></tr>
+    <tr><td>R1、R3</td><td>2.7 kΩ，0805，0.25 W，1%</td><td>2</td><td>必须是 0.25 W，普通 0805 只有 0.125 W</td></tr>
+    <tr><td>R2、R4</td><td>10 kΩ，0603，0.1 W，1%</td><td>2</td><td>采样。普通电阻</td></tr>
+    <tr><td>R5</td><td>1.0 kΩ，1210，1 W，1%</td><td>1</td><td>必须是 1 W，普通 1210 只有 0.5 W</td></tr>
+    <tr><td>R6</td><td>470 Ω，0603，1%</td><td>1</td><td>REFIN+ 串联</td></tr>
+    <tr><td>R8</td><td>47 Ω，0603，1%</td><td>1</td><td>3.0 V 到 AVDD</td></tr>
+    <tr><td>D1–D6</td><td>BAV199W，SOT-323</td><td>6</td><td>1=GND，2=AVDD，3=信号</td></tr>
+    <tr><td>D8</td><td>MMSZ5228B，3.9 V，SOD-123</td><td>1</td><td>阴极接 AVDD，阳极接 GND。25°C 环境约 370 mW</td></tr>
+    <tr><td>C1、C4</td><td>10 µF，0805，X5R，≥10 V</td><td>2</td><td>AVDD、DVDD</td></tr>
+    <tr><td>C2、C5</td><td>100 nF，0603，X7R</td><td>2</td><td>靠近 AVDD、DVDD</td></tr>
+    <tr><td>C3</td><td>10 nF，0603，C0G</td><td>1</td><td>AIN1+ 与 AIN1− 之间</td></tr>
+    <tr><td>J1</td><td>3 位接线端子</td><td>1</td><td>1=A，2=B，3=C</td></tr>
+  </table>
+
+  <h2>寄存器</h2>
+  <table>
+    <tr><th>寄存器</th><th>写入</th><th>含义</th></tr>
+    <tr><td>配置</td><td>先写 10h，再写 1510h</td><td>单极性，增益 32，外部基准，通道 AIN1+ / AIN1−</td></tr>
+    <tr><td>模式</td><td>先写 08h，再写 000Ah</td><td>连续转换，内部时钟，16.7 Hz。时钟位保持 00，CLK 接 GND</td></tr>
+    <tr><td>IO</td><td>先写 28h，再写 02h</td><td>210 µA。写成 03h 会变成 1 mA，激励脚超过合规电压</td></tr>
+  </table>
+  <p>REFIN− 只接到 RREF 的接地焊盘。基准脚没有缓冲，REFIN 上不要再加电容。burnout 电流平时关掉。</p>
+  <p>R = (Code / 16777216) × (2 × RREF) / 32。0°C 以上按 Callendar–Van Dusen 反算，R0 = 100，A = 3.9083×10⁻³，B = −5.775×10⁻⁷。0°C 以下再加 C = −4.183×10⁻¹²。</p>
+  <div class="footer"><span>三线 PT100，AD7793，小封装 24 V 保护</span><span>第 2 页 / 共 2 页</span></div>
+</section>
+
+</body>
+</html>
