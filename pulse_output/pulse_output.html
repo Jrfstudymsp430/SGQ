@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>无源脉冲输出原理图</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #17202a; }
+  .page {
+    width: 1580px; height: 1080px; page-break-after: always; position: relative;
+    box-sizing: border-box; overflow: hidden; padding: 28px 36px 24px;
+    font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 10px 0 4px; }
+  p, li { font-size: 15px; line-height: 1.38; margin: 3px 0; }
+  .sub { font-size: 16px; color: #334; margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { border: 1px solid #243040; padding: 4px 7px; font-size: 14px; text-align: left; vertical-align: top; }
+  th { background: #e7eef5; }
+  svg { width: 1508px; height: 930px; display: block; }
+  text { font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; fill: #17202a; }
+  .w { stroke: #17202a; stroke-width: 2.2; fill: none; }
+  .thin { stroke: #17202a; stroke-width: 1.6; fill: none; }
+  .box { stroke: #17202a; stroke-width: 2; fill: #f4f7fa; }
+  .chip { stroke: #17202a; stroke-width: 2.2; fill: #eef4ea; }
+  .lab { font-size: 15px; }
+  .val { font-size: 14px; font-weight: 700; }
+  .net { font-size: 15px; font-weight: 700; fill: #0b3d6e; }
+  .small { font-size: 13px; }
+  .title { font-size: 26px; font-weight: 700; }
+  .footer { position: absolute; left: 36px; right: 36px; bottom: 12px; font-size: 13px; color: #445; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <svg viewBox="0 0 1508 930" xmlns="http://www.w3.org/2000/svg">
+    <text x="0" y="28" class="title">无源脉冲输出原理图</text>
+    <text x="0" y="52" class="lab">3.0 V 供电。输出端不提供电压，只在 PULSE+ 与 PULSE− 之间接通。接收端自己提供上拉。端子持续误接 ±24 V 时，光继电器和控制器不被损坏。</text>
+
+    <!-- MCU -->
+    <rect x="16" y="250" width="210" height="280" class="chip"/>
+    <text x="78" y="282" class="val">控制器</text>
+    <text x="36" y="330" class="lab">脉冲脚</text>
+    <text x="36" y="356" class="small">高电平：有脉冲</text>
+    <text x="36" y="378" class="small">低电平：无脉冲</text>
+    <text x="36" y="410" class="small">该脚须能输出</text>
+    <text x="36" y="432" class="small">至少 8 mA</text>
+    <text x="36" y="470" class="small">复位期间保持低电平</text>
+    <circle cx="226" cy="340" r="5" fill="#17202a"/>
+    <line x1="226" y1="340" x2="300" y2="340" class="w"/>
+    <circle cx="300" cy="340" r="4" fill="#17202a"/>
+
+    <!-- pulldown -->
+    <line x1="300" y1="340" x2="300" y2="400" class="w"/>
+    <rect x="286" y="400" width="28" height="64" class="box"/>
+    <line x1="300" y1="464" x2="300" y2="492" class="w"/>
+    <line x1="286" y1="492" x2="314" y2="492" class="w"/>
+    <line x1="290" y1="500" x2="310" y2="500" class="w"/>
+    <line x1="295" y1="508" x2="305" y2="508" class="w"/>
+    <text x="322" y="424" class="val">R1</text>
+    <text x="322" y="444" class="small">10 kΩ</text>
+    <text x="322" y="462" class="small">0603</text>
+
+    <!-- LED resistor -->
+    <line x1="300" y1="340" x2="360" y2="340" class="w"/>
+    <rect x="360" y="326" width="110" height="28" class="box"/>
+    <text x="378" y="345" class="val">R2 180 Ω</text>
+    <line x1="470" y1="340" x2="560" y2="340" class="w"/>
+    <text x="368" y="316" class="small">0603</text>
+
+    <!-- PhotoMOS -->
+    <rect x="560" y="180" width="250" height="420" class="chip"/>
+    <text x="628" y="210" class="val">U1 AQY212GS</text>
+    <text x="612" y="232" class="small">SOP-4，60 V，1.0 A</text>
+    <text x="576" y="344" class="net">1</text>
+    <text x="596" y="344" class="small">阳极</text>
+    <line x1="560" y1="430" x2="500" y2="430" class="w"/>
+    <line x1="500" y1="430" x2="500" y2="500" class="w"/>
+    <line x1="486" y1="500" x2="514" y2="500" class="w"/>
+    <line x1="490" y1="508" x2="510" y2="508" class="w"/>
+    <line x1="495" y1="516" x2="505" y2="516" class="w"/>
+    <text x="576" y="434" class="net">2</text>
+    <text x="596" y="434" class="small">阴极</text>
+    <text x="640" y="300" class="small">1、2 脚为输入</text>
+    <text x="640" y="470" class="small">3、4 脚为输出</text>
+    <text x="640" y="492" class="small">交流直流两用</text>
+    <text x="748" y="344" class="net">4</text>
+    <text x="748" y="434" class="net">3</text>
+    <line x1="810" y1="340" x2="880" y2="340" class="w"/>
+    <line x1="810" y1="430" x2="1180" y2="430" class="w"/>
+    <line x1="1180" y1="430" x2="1180" y2="620" class="w"/>
+
+    <!-- series resistor and PTC -->
+    <rect x="880" y="326" width="100" height="28" class="box"/>
+    <text x="892" y="345" class="val">R3 33 Ω</text>
+    <text x="888" y="316" class="small">1206 抗浪涌</text>
+    <line x1="980" y1="340" x2="1030" y2="340" class="w"/>
+    <rect x="1030" y="326" width="120" height="28" class="box"/>
+    <text x="1040" y="345" class="val">F1 0.125 A</text>
+    <text x="1036" y="316" class="small">1206L012/48</text>
+    <line x1="1150" y1="340" x2="1280" y2="340" class="w"/>
+    <circle cx="1280" cy="340" r="4" fill="#17202a"/>
+
+    <!-- TVS -->
+    <line x1="1220" y1="340" x2="1220" y2="390" class="w"/>
+    <circle cx="1220" cy="340" r="4" fill="#17202a"/>
+    <line x1="1204" y1="390" x2="1236" y2="390" class="w"/>
+    <path d="M1204 430 L1236 430 L1220 390 Z" class="thin"/>
+    <path d="M1204 430 L1236 430 L1220 470 Z" class="thin"/>
+    <line x1="1204" y1="470" x2="1236" y2="470" class="w"/>
+    <line x1="1220" y1="470" x2="1220" y2="620" class="w"/>
+    <text x="1244" y="424" class="val">D1</text>
+    <text x="1244" y="444" class="small">SMAJ33CA</text>
+    <text x="1244" y="462" class="small">双向</text>
+
+    <!-- connector -->
+    <rect x="1280" y="250" width="200" height="420" class="box"/>
+    <text x="1336" y="282" class="val">J1 端子</text>
+    <circle cx="1280" cy="340" r="5" fill="#17202a"/>
+    <text x="1300" y="336" class="net">1 PULSE+</text>
+    <circle cx="1280" cy="620" r="5" fill="#17202a"/>
+    <text x="1300" y="616" class="net">2 PULSE−</text>
+    <line x1="1180" y1="620" x2="1280" y2="620" class="w"/>
+    <text x="1300" y="648" class="small">与控制器地隔离</text>
+    <text x="1300" y="668" class="small">不要接到板地</text>
+
+    <!-- receiver -->
+    <rect x="16" y="620" width="520" height="150" class="box"/>
+    <text x="36" y="648" class="val">接收端，不在本板</text>
+    <text x="36" y="676" class="small">接收电源 5 V 到 30 V，经上拉电阻接到 PULSE+</text>
+    <text x="36" y="700" class="small">PULSE− 接接收端地</text>
+    <text x="36" y="724" class="small">有脉冲时两端接通，无脉冲时两端断开</text>
+    <text x="36" y="748" class="small">脉冲电流不超过 20 mA 时，导通压降约 0.8 V</text>
+
+    <text x="16" y="880" class="small">说明：R1 保证复位时发光二极管熄灭。R2 把发光二极管电流限制在约 6 mA 到 11 mA。R3 把 ±24 V 误接的起始电流限制在约 0.7 A。F1 在持续过流时断开。D1 钳位浪涌，平时不导通。</text>
+    <text x="16" y="904" class="small">U1 的 3 脚和 4 脚可以互换，因为输出是交流直流两用。端子仍按 PULSE+、PULSE− 标识，便于接收端接线。</text>
+  </svg>
+  <div class="footer"><span>无源脉冲输出</span><span>第 1 页 / 共 2 页</span></div>
+</section>
+
+<section class="page">
+  <h1>设计说明</h1>
+  <p class="sub">这是成本较低、又能隔离的无源脉冲输出。光耦三极管 EL357 更便宜，但集电极电流最大只有 50 mA。串联电阻若小到能让导通压降低，24 V 短路电流就会超过 50 mA；电阻若大到能限制短路电流，导通压降又会超过多数接收端的低电平门限。AQY212GS 的导通电阻最大 0.7 Ω，连续电流 1.0 A，可以同时满足低压降和 ±24 V 误接。</p>
+
+  <h2>为什么是无源</h2>
+  <p>本板不向 PULSE+、PULSE− 送出电压。有脉冲时，控制器点亮 U1 的发光二极管，输出 MOSFET 接通。无脉冲时，输出断开。接收端用自己的电源和上拉电阻判断通断。输出与控制器地隔离，隔离电压 1500 Vrms。</p>
+
+  <h2>发光二极管电流</h2>
+  <p>AQY212GS 的动作电流最大 3 mA，建议工作电流 5 mA 到 10 mA。正向压降按 1.0 V 到 1.5 V 计算。控制器高电平按最低 2.6 V 计算。</p>
+  <p>最小电流 = (2.6 − 1.5) / 180 = 6.1 mA。最大电流 = (3.0 − 1.0) / 180 = 11.1 mA。最小电流高于 3 mA 动作上限，最大电流低于 30 mA 建议上限。控制器脉冲脚必须能输出至少 8 mA。R1 为 10 kΩ 下拉，复位和脚浮空时输出保持断开。</p>
+
+  <h2>导通压降</h2>
+  <p>脉冲电流 20 mA 时：R3 压降 0.66 V，F1 按动作后最大电阻 6 Ω 计为 0.12 V，U1 导通电阻 0.7 Ω 计为 0.01 V，合计约 0.8 V。脉冲电流 50 mA 时，合计约 2.0 V。接收端低电平门限若只有 0.8 V，脉冲电流应不超过 10 mA。24 V 输入的低电平门限通常高于 5 V，50 mA 仍然可用。</p>
+
+  <h2>±24 V 误接</h2>
+  <p>输出断开时，±24 V 加在端子上，电压低于 U1 的 60 V 额定值，也低于 D1 的 33 V 截止电压，没有持续大电流。</p>
+  <p>输出接通且端子被接到 24 V 低阻电源时，R3 把起始电流限制在 24 / (33 + 1.5) ≈ 0.70 A。U1 连续电流额定 1.0 A，可以承受这段时间。F1 的保持电流在 20°C 为 0.125 A，动作电流 0.29 A，随后发热断开。F1 的额定电压 48 V，最大故障电流 10 A。0.70 A 低于 10 A。</p>
+  <p>70°C 时 F1 保持电流降到 0.07 A。板温不超过 70°C 时，脉冲电流不要超过 50 mA。85°C 时保持电流只有 0.05 A，脉冲电流不要超过 30 mA。U1 的工作温度是 −40°C 到 85°C。</p>
+
+  <h2>速度</h2>
+  <p>U1 接通时间最大 5.0 ms，断开时间最大 0.5 ms。脉冲宽度不要小于 20 ms，脉冲频率不要高于 20 Hz。电能表、流量计一类的累计脉冲通常低于这个频率。需要更快的脉冲时，要改用开关速度更高的器件，保护参数也要重算。</p>
+
+  <h2>物料</h2>
+  <table>
+    <tr><th>位号</th><th>规格</th><th>数量</th><th>说明</th></tr>
+    <tr><td>U1</td><td>AQY212GS，SOP-4</td><td>1</td><td>1 脚阳极，2 脚阴极，3 脚和 4 脚为输出。60 V，1.0 A，导通电阻最大 0.7 Ω</td></tr>
+    <tr><td>R1</td><td>10 kΩ，0603，1%</td><td>1</td><td>脉冲脚下拉，默认断开</td></tr>
+    <tr><td>R2</td><td>180 Ω，0603，1%</td><td>1</td><td>发光二极管限流</td></tr>
+    <tr><td>R3</td><td>33 Ω，1206，抗浪涌厚膜</td><td>1</td><td>限制误接起始电流。正常 50 mA 时约 0.08 W</td></tr>
+    <tr><td>F1</td><td>1206L012/48，0.125 A，48 V，1206</td><td>1</td><td>持续过流断开。不要换成 24 V 额定的保险丝</td></tr>
+    <tr><td>D1</td><td>SMAJ33CA，双向，SMA</td><td>1</td><td>截止电压 33 V，钳位电压最大 53.3 V，低于 U1 的 60 V</td></tr>
+    <tr><td>J1</td><td>2 位接线端子</td><td>1</td><td>1=PULSE+，2=PULSE−。与板地隔离</td></tr>
+  </table>
+
+  <h2>版图</h2>
+  <ul>
+    <li>U1 的输入脚和输出脚分开放。输出走线不要从控制器下方穿过。</li>
+    <li>D1 靠近 J1。R3、F1 放在 D1 之后、U1 之前。</li>
+    <li>PULSE− 只回到 U1 的输出脚，不接控制器地。</li>
+    <li>R2 靠近 U1 的 1 脚。R1 靠近控制器脉冲脚。</li>
+  </ul>
+  <p>投板后要测：无脉冲时端子漏电流；20 mA 时导通压降；端子正接和反接 24 V 并保持输出接通，确认 F1 动作，撤除故障后脉冲恢复。浪涌等级以样机实测为准。</p>
+  <div class="footer"><span>无源脉冲输出</span><span>第 2 页 / 共 2 页</span></div>
+</section>
+
+</body>
+</html>
