@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>36 V 降压电感 L1 参数要求</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm 12mm 14mm 12mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #111; }
+  body { font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  h2 { font-size: 15px; margin: 14px 0 6px; break-after: avoid; page-break-after: avoid; }
+  p, li { font-size: 12px; line-height: 1.45; margin: 3px 0; }
+  ul { margin: 4px 0 6px 18px; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; }
+  th, td { border: 1px solid #222; padding: 4px 6px; font-size: 11px; text-align: left; vertical-align: top; }
+  th { background: #e8eef3; }
+  .note { font-size: 11px; color: #222; }
+  .eq { font-family: "WenQuanYi Micro Hei Mono", "DejaVu Sans Mono", monospace; font-size: 11.5px; background: #f4f7f9; padding: 5px 8px; margin: 4px 0; }
+  .keep { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+  <h1>36 V 降压电感 L1 参数要求</h1>
+  <p>适用电路：LMR51610YDBVR 把太阳能输入降到 5.0 V，再供给 BQ25172。这路 5 V 只给充电芯片供电。充电电流典型 226 mA，最大约 248 mA，计算按负载 0.25 A。</p>
+
+  <h2>1. 计算条件</h2>
+  <table>
+    <tr><th>项目</th><th>取值</th><th>说明</th></tr>
+    <tr><td>最高连续输入</td><td>36 V</td><td>开路约 38 V。SMAJ36A 钳位约 58 V</td></tr>
+    <tr><td>输出电压</td><td>5.0 V</td><td>0.8 × (1 + 52.3 / 10) = 4.98 V</td></tr>
+    <tr><td>开关频率</td><td>1.1 MHz</td><td>手册范围 0.935～1.265 MHz</td></tr>
+    <tr><td>负载电流</td><td>0.25 A</td><td>按充电电流上限</td></tr>
+    <tr><td>最小导通时间</td><td>典型 80 ns</td><td>LMR51610 手册典型值</td></tr>
+    <tr><td>高边峰值限流</td><td>1.25 / 1.6 / 1.95 A</td><td>最小 / 典型 / 最大</td></tr>
+    <tr><td>电感精度</td><td>±20%</td><td>按功率电感常用精度核算最坏工况</td></tr>
+  </table>
+
+  <h2>2. 三档电感共同要求</h2>
+  <ul>
+    <li>饱和电流 ≥ 2 A。饱和电流须高于芯片高边限流上限 1.95 A。</li>
+    <li>温升电流 ≥ 0.8 A。三档电感在核算工况下的最大有效值约为 0.30～0.36 A。</li>
+    <li>直流电阻 ≤ 100 mΩ。</li>
+    <li>闭合磁路屏蔽功率电感，自谐振频率高于 10 MHz。</li>
+    <li>工作温度覆盖 −40～85°C，并计入自身温升。</li>
+    <li>封装尽量用 4 mm × 4 mm。</li>
+  </ul>
+
+  <h2>3. 三档对照</h2>
+  <table>
+    <tr><th>项目</th><th>4.7 µH</th><th>6.8 µH</th><th>10 µH</th></tr>
+    <tr><td>电感及 ±20% 范围</td><td>4.7 µH，3.76～5.64 µH</td><td>6.8 µH，5.44～8.16 µH</td><td>10 µH，8.0～12.0 µH</td></tr>
+    <tr><td>饱和电流</td><td>≥ 2 A</td><td>≥ 2 A</td><td>≥ 2 A</td></tr>
+    <tr><td>温升电流</td><td>≥ 0.8 A</td><td>≥ 0.8 A</td><td>≥ 0.8 A</td></tr>
+    <tr><td>直流电阻</td><td>≤ 100 mΩ</td><td>≤ 100 mΩ</td><td>≤ 100 mΩ</td></tr>
+    <tr><td>36 V、1.1 MHz、0.25 A</td><td>断续</td><td>断续</td><td>连续</td></tr>
+    <tr><td>此时峰值电流</td><td>0.65 A</td><td>0.54 A</td><td>0.45 A</td></tr>
+    <tr><td>此时谷值电流</td><td>0 A</td><td>0 A</td><td>0.05 A</td></tr>
+    <tr><td>此时有效值电流</td><td>0.33 A</td><td>0.30 A</td><td>0.27 A</td></tr>
+    <tr><td>此时导通时间</td><td>98 ns</td><td>118 ns</td><td>126 ns</td></tr>
+    <tr><td>100 mΩ 时铜损</td><td>约 11 mW</td><td>约 9 mW</td><td>约 8 mW</td></tr>
+    <tr><td>最坏工况最大峰值</td><td>0.79 A</td><td>0.65 A</td><td>0.54 A</td></tr>
+    <tr><td>最坏工况最大有效值</td><td>0.36 A</td><td>0.33 A</td><td>0.30 A</td></tr>
+    <tr><td>最坏工况最短导通</td><td>77 ns</td><td>93 ns</td><td>104 ns</td></tr>
+  </table>
+  <p class="note">最坏工况指：电感取 −20%，输入 38 V，频率取 0.935 MHz 或 1.265 MHz，负载 0.25 A。最短导通时间出现在频率 1.265 MHz、输入 38 V。最大峰值出现在频率 0.935 MHz。</p>
+
+  <div class="keep">
+  <h2>4. 4.7 µH</h2>
+    <p>采购要求：4.7 µH ±20%，饱和电流 ≥ 2 A，温升电流 ≥ 0.8 A，直流电阻 ≤ 100 mΩ，屏蔽功率电感。</p>
+    <p>36 V、1.1 MHz 时，若按连续模式计算，纹波为 0.83 A，一半为 0.42 A，大于负载 0.25 A，因此实际工作在断续模式。峰值 0.65 A，有效值 0.33 A，导通时间 98 ns，高于典型最小导通时间 80 ns。</p>
+    <p>电感偏到 3.76 µH，同时输入 38 V、频率 1.265 MHz 时，导通时间降到 77 ns，低于典型最小导通时间 80 ns。这一档的饱和电流、温升电流和直流电阻仍按共同要求选取，最坏导通时间余量偏紧。</p>
+  </div>
+
+  <div class="keep">
+  <h2>5. 6.8 µH</h2>
+    <p>采购要求：6.8 µH ±20%，饱和电流 ≥ 2 A，温升电流 ≥ 0.8 A，直流电阻 ≤ 100 mΩ，屏蔽功率电感。</p>
+    <p>36 V、1.1 MHz 时，连续模式纹波为 0.58 A，一半为 0.29 A，仍大于 0.25 A，因此标称值工作在断续模式。峰值 0.54 A，有效值 0.30 A，导通时间 118 ns。</p>
+    <p>电感偏到 5.44 µH，同时输入 38 V、频率 1.265 MHz 时，导通时间 93 ns，高于 80 ns。电感偏到 8.16 µH 时，36 V、0.25 A 回到连续模式。</p>
+  </div>
+
+  <div class="keep">
+  <h2>6. 10 µH</h2>
+    <p>采购要求：10 µH ±20%，饱和电流 ≥ 2 A，温升电流 ≥ 0.8 A，直流电阻 ≤ 100 mΩ，屏蔽功率电感。</p>
+    <p>36 V、1.1 MHz 时，连续模式纹波为 0.39 A，一半为 0.20 A，小于负载 0.25 A，因此工作在连续模式。峰值 0.45 A，谷值 0.05 A，有效值 0.27 A，导通时间 126 ns。</p>
+    <p>连续模式的导通时间由输入电压、输出电压和开关频率决定。输入 38 V、频率 1.265 MHz 时，导通时间 104 ns，高于 80 ns。电感偏到 8.0 µH 且频率降到 0.935 MHz 时，进入断续模式，峰值约 0.54 A。</p>
+    <p>LMR51610 手册表 8-1 对 1.1 MHz、5 V、1 A 的典型推荐电感是 10 µH。</p>
+  </div>
+
+  <h2>7. 计算公式</h2>
+  <p>连续模式纹波：</p>
+  <div class="eq">ΔIL = VOUT × (VIN − VOUT) / (VIN × L × fSW)</div>
+  <p>连续与断续的分界电流是 ΔIL / 2。负载电流大于这个分界值时为连续模式，小于这个分界值时为断续模式。</p>
+  <p>连续模式峰值、谷值和有效值：</p>
+  <div class="eq">IPEAK = IOUT + ΔIL / 2　　　IVALLY = IOUT − ΔIL / 2</div>
+  <div class="eq">IRMS = √(IOUT² + ΔIL² / 12)</div>
+  <p>断续模式导通时间、峰值和有效值：</p>
+  <div class="eq">tON = √[2 × L × IOUT × VOUT / (fSW × VIN × (VIN − VOUT))]</div>
+  <div class="eq">IPEAK = (VIN − VOUT) × tON / L</div>
+  <div class="eq">tFALL = IPEAK × L / VOUT</div>
+  <div class="eq">IRMS = IPEAK × √[(tON + tFALL) / (3 × T)]　　　T = 1 / fSW</div>
+  <p>铜损：</p>
+  <div class="eq">PCu = IRMS² × DCR</div>
+  <p>饱和电流：</p>
+  <div class="eq">ISAT ≥ IHS_PK(OC),MAX = 1.95 A，选型取 ≥ 2 A</div>
+
+  <h2>8. 36 V、1.1 MHz、0.25 A 的代入结果</h2>
+  <table>
+    <tr><th>电感</th><th>连续模式纹波</th><th>分界电流</th><th>实际模式</th><th>峰值</th><th>有效值</th><th>导通时间</th></tr>
+    <tr><td>4.7 µH</td><td>0.833 A</td><td>0.416 A</td><td>断续</td><td>0.645 A</td><td>0.328 A</td><td>97.8 ns</td></tr>
+    <tr><td>6.8 µH</td><td>0.576 A</td><td>0.288 A</td><td>断续</td><td>0.536 A</td><td>0.299 A</td><td>117.7 ns</td></tr>
+    <tr><td>10 µH</td><td>0.391 A</td><td>0.196 A</td><td>连续</td><td>0.446 A</td><td>0.274 A</td><td>126.3 ns</td></tr>
+  </table>
+  <p class="note">表中连续模式纹波用于判断工作方式。4.7 µH 和 6.8 µH 的实际峰值按断续模式公式计算，所以小于表中的连续模式纹波。</p>
+</body>
+</html>
