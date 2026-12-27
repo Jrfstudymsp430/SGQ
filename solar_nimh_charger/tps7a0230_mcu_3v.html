@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>TPS7A0230 给 MCU 供 3.0 V</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #17202a; }
+  .page {
+    width: 1580px; height: 1080px; page-break-after: always; position: relative;
+    box-sizing: border-box; overflow: hidden; padding: 22px 30px 16px;
+    font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 10px 0 3px; }
+  p { font-size: 14.5px; line-height: 1.38; margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { border: 1px solid #243040; padding: 4px 7px; font-size: 13px; text-align: left; vertical-align: top; }
+  th { background: #e7eef5; }
+  svg { width: 1520px; height: 1000px; display: block; }
+  text { font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; fill: #17202a; }
+  .title { font-size: 28px; font-weight: 700; }
+  .sub { font-size: 15px; }
+  .lab { font-size: 14px; }
+  .val { font-size: 15px; font-weight: 700; }
+  .net { font-size: 15px; font-weight: 700; fill: #0a3d6b; }
+  .small { font-size: 13px; }
+  .w { stroke: #17202a; stroke-width: 2.2; fill: none; }
+  .box { stroke: #17202a; stroke-width: 2.2; fill: #f4f7fa; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <svg viewBox="0 0 1520 1000" xmlns="http://www.w3.org/2000/svg">
+    <text x="0" y="28" class="title">电池经 TPS7A0230 给 MCU 供 3.0 V</text>
+    <text x="0" y="52" class="sub">接在 30 V 三节镍氢充电板的 BAT+ 上。充电结束后仍由电池供电。U3 输出 3.0 V，供给 STM32L431VCT6。</text>
+
+    <text x="8" y="118" class="net">BAT+</text>
+    <text x="8" y="138" class="small">来自充电板</text>
+    <line x1="78" y1="112" x2="150" y2="112" class="w"/>
+    <circle cx="78" cy="112" r="5" fill="#fff" stroke="#17202a" stroke-width="2"/>
+
+    <rect x="150" y="94" width="78" height="36" fill="#fff" stroke="#17202a" stroke-width="2.2"/>
+    <text x="168" y="86" class="val">F3</text>
+    <text x="156" y="150" class="lab">500 mA</text>
+    <line x1="228" y1="112" x2="620" y2="112" class="w"/>
+    <text x="300" y="100" class="net">LDO_IN</text>
+
+    <circle cx="300" cy="112" r="3.5" fill="#17202a"/>
+    <line x1="300" y1="112" x2="300" y2="150" class="w"/>
+    <line x1="282" y1="150" x2="318" y2="150" class="w"/>
+    <line x1="282" y1="162" x2="318" y2="162" class="w"/>
+    <line x1="300" y1="162" x2="300" y2="196" class="w"/>
+    <line x1="284" y1="196" x2="316" y2="196" class="w"/>
+    <line x1="288" y1="204" x2="312" y2="204" class="w"/>
+    <line x1="292" y1="212" x2="308" y2="212" class="w"/>
+    <text x="326" y="158" class="val">C13</text>
+    <text x="326" y="176" class="lab">1 µF / 16 V</text>
+
+    <circle cx="400" cy="112" r="3.5" fill="#17202a"/>
+    <line x1="400" y1="112" x2="400" y2="150" class="w"/>
+    <line x1="382" y1="150" x2="418" y2="150" class="w"/>
+    <line x1="382" y1="162" x2="418" y2="162" class="w"/>
+    <line x1="400" y1="162" x2="400" y2="196" class="w"/>
+    <line x1="384" y1="196" x2="416" y2="196" class="w"/>
+    <line x1="388" y1="204" x2="412" y2="204" class="w"/>
+    <line x1="392" y1="212" x2="408" y2="212" class="w"/>
+    <text x="426" y="158" class="val">C14</text>
+    <text x="426" y="176" class="lab">100 nF / 16 V</text>
+
+    <rect x="620" y="70" width="250" height="250" class="box"/>
+    <text x="640" y="98" class="val">U3 TPS7A0230PDBVR</text>
+    <text x="640" y="118" class="small">立创 C3747031　SOT-23-5</text>
+    <text x="640" y="138" class="small">固定 3.0 V，最大 200 mA</text>
+
+    <line x1="620" y1="112" x2="636" y2="112" class="w"/>
+    <text x="642" y="117" class="lab">1 IN</text>
+
+    <line x1="620" y1="168" x2="590" y2="168" class="w"/>
+    <text x="642" y="173" class="lab">3 EN</text>
+    <line x1="590" y1="168" x2="590" y2="112" class="w"/>
+    <circle cx="590" cy="112" r="3.5" fill="#17202a"/>
+    <text x="500" y="196" class="small">EN 接到 LDO_IN</text>
+
+    <line x1="620" y1="230" x2="560" y2="230" class="w"/>
+    <text x="642" y="235" class="lab">2 GND</text>
+    <line x1="560" y1="230" x2="560" y2="268" class="w"/>
+    <line x1="542" y1="268" x2="578" y2="268" class="w"/>
+    <line x1="548" y1="276" x2="572" y2="276" class="w"/>
+    <line x1="554" y1="284" x2="566" y2="284" class="w"/>
+
+    <text x="642" y="280" class="lab">4 NC　悬空</text>
+
+    <line x1="870" y1="168" x2="900" y2="168" class="w"/>
+    <text x="828" y="173" class="lab">5 OUT</text>
+    <line x1="900" y1="168" x2="1280" y2="168" class="w"/>
+    <text x="980" y="156" class="net">3V0</text>
+
+    <circle cx="980" cy="168" r="3.5" fill="#17202a"/>
+    <line x1="980" y1="168" x2="980" y2="206" class="w"/>
+    <line x1="962" y1="206" x2="998" y2="206" class="w"/>
+    <line x1="962" y1="218" x2="998" y2="218" class="w"/>
+    <line x1="980" y1="218" x2="980" y2="252" class="w"/>
+    <line x1="964" y1="252" x2="996" y2="252" class="w"/>
+    <line x1="968" y1="260" x2="992" y2="260" class="w"/>
+    <line x1="972" y1="268" x2="988" y2="268" class="w"/>
+    <text x="1006" y="214" class="val">C15</text>
+    <text x="1006" y="232" class="lab">10 µF / 10 V</text>
+
+    <circle cx="1100" cy="168" r="3.5" fill="#17202a"/>
+    <line x1="1100" y1="168" x2="1100" y2="206" class="w"/>
+    <line x1="1082" y1="206" x2="1118" y2="206" class="w"/>
+    <line x1="1082" y1="218" x2="1118" y2="218" class="w"/>
+    <line x1="1100" y1="218" x2="1100" y2="252" class="w"/>
+    <line x1="1084" y1="252" x2="1116" y2="252" class="w"/>
+    <line x1="1088" y1="260" x2="1112" y2="260" class="w"/>
+    <line x1="1092" y1="268" x2="1108" y2="268" class="w"/>
+    <text x="1126" y="214" class="val">C16</text>
+    <text x="1126" y="232" class="lab">100 nF / 16 V</text>
+
+    <rect x="1280" y="70" width="220" height="430" class="box"/>
+    <text x="1296" y="98" class="val">U4 STM32L431VCT6</text>
+    <text x="1296" y="118" class="small">LQFP100</text>
+    <line x1="1280" y1="168" x2="1294" y2="168" class="w"/>
+    <text x="1298" y="160" class="lab">11、28、73、75、100</text>
+    <text x="1298" y="178" class="lab">VDD = 3V0</text>
+    <text x="1298" y="214" class="lab">22　VDDA = 3V0</text>
+    <text x="1298" y="236" class="lab">21　VREF+ = 3V0</text>
+    <text x="1298" y="258" class="small">20 VREF- 接 VSSA</text>
+    <text x="1298" y="290" class="lab">6　VBAT</text>
+    <text x="1298" y="310" class="small">无备份电池时接到 3V0</text>
+    <text x="1298" y="342" class="lab">VSS、19 脚 VSSA 接地</text>
+    <text x="1298" y="374" class="small">每个 VDD 脚 100 nF</text>
+    <text x="1298" y="394" class="small">VDD 再加 4.7 µF</text>
+    <text x="1298" y="414" class="small">VDDA：1 µF + 10 nF</text>
+    <text x="1298" y="434" class="small">VREF+：1 µF + 100 nF</text>
+    <text x="1298" y="466" class="small">时钟不超过 24 MHz</text>
+    <text x="1298" y="486" class="small">3V0 总电流 ≤ 100 mA</text>
+
+    <circle cx="1360" cy="500" r="3.5" fill="#17202a"/>
+    <line x1="1360" y1="500" x2="1360" y2="530" class="w"/>
+    <line x1="1342" y1="530" x2="1378" y2="530" class="w"/>
+    <line x1="1348" y1="538" x2="1372" y2="538" class="w"/>
+    <line x1="1354" y1="546" x2="1366" y2="546" class="w"/>
+    <text x="1386" y="536" class="net">GND</text>
+
+    <line x1="78" y1="620" x2="78" y2="700" class="w"/>
+    <circle cx="78" cy="620" r="5" fill="#fff" stroke="#17202a" stroke-width="2"/>
+    <text x="8" y="612" class="net">GND</text>
+    <line x1="78" y1="700" x2="1360" y2="700" class="w"/>
+    <line x1="300" y1="212" x2="300" y2="700" class="w"/>
+    <circle cx="300" cy="700" r="3.5" fill="#17202a"/>
+    <line x1="400" y1="212" x2="400" y2="700" class="w"/>
+    <circle cx="400" cy="700" r="3.5" fill="#17202a"/>
+    <line x1="560" y1="284" x2="560" y2="700" class="w"/>
+    <circle cx="560" cy="700" r="3.5" fill="#17202a"/>
+    <line x1="980" y1="268" x2="980" y2="700" class="w"/>
+    <circle cx="980" cy="700" r="3.5" fill="#17202a"/>
+    <line x1="1100" y1="268" x2="1100" y2="700" class="w"/>
+    <circle cx="1100" cy="700" r="3.5" fill="#17202a"/>
+    <line x1="1360" y1="546" x2="1360" y2="700" class="w"/>
+    <circle cx="1360" cy="700" r="3.5" fill="#17202a"/>
+
+    <text x="8" y="760" class="val">连接</text>
+    <text x="8" y="782" class="lab">BAT+ → F3 → LDO_IN → U3 → 3V0 → MCU 的 VDD、VDDA。EN 接到 LDO_IN，电池有电时 LDO 开启。4 脚悬空。</text>
+    <text x="8" y="808" class="val">和充电板的关系</text>
+    <text x="8" y="830" class="lab">LDO 从 BAT+ 取电，不从 MP2269 的 5.21 V 取电。负载端子 J3 仍经 F2 接 BAT+。F3 只保护 MCU 这一路，J3 短路时 MCU 仍可由电池供电。</text>
+    <text x="8" y="856" class="val">电容</text>
+    <text x="8" y="878" class="lab">C13、C14 靠近 U3 的 1 脚。C15、C16 靠近 U3 的 5 脚。MCU 的 4.7 µF、VDDA 和 VREF+ 电容算进 3V0 总电容。有效容量保持在 1 µF 到 22 µF 之间。</text>
+    <text x="8" y="904" class="lab">电池电压最高约 4.42 V，低于 TPS7A0230 推荐输入上限 6.0 V。输入电容和输出电容都按这个电压选 10 V 或 16 V。</text>
+    <text x="8" y="940" class="small">第 1 页 / 共 2 页</text>
+  </svg>
+</section>
+
+<section class="page">
+  <h1>设计说明与物料</h1>
+  <p>计算按 3 节镍氢、充电板给出的电池最高约 4.42 V、LDO 输出 3.0 V。MCU 按 STM32L431VCT6、LQFP100、供电 3.0 V、时钟不超过 24 MHz。</p>
+
+  <h2>为什么从电池取电</h2>
+  <p>充电结束后，CN3085 停止向电池送电，MCU 仍要工作，所以 LDO 输入接 BAT+。MP2269 的 5.21 V 只在有太阳能时存在，夜间会消失，不能作为 MCU 的唯一电源。TPS7A0230 推荐输入 1.5～6.0 V，4.42 V 在这个范围内。</p>
+  <p>U3 静态电流典型 25 nA，85°C 以内最大 60 nA。这个电流远小于电池分压电阻和充电芯片的夜间漏电，对电池存放影响很小。</p>
+
+  <h2>3.0 V 能保持到多低的电池电压</h2>
+  <p>输出精度在全温度范围内是 ±1.5%，3.0 V 对应 2.955～3.045 V。STM32L431 的 VDD 范围是 1.71～3.6 V，这个输出在 MCU 允许范围内。</p>
+  <p>压差按 200 mA 测量。输出 3.0 V 落在 2.5 V 到 3.3 V 这一档，−40～85°C 时压差最大 310 mV。要保持 3.0 V，电池电压至少 3.31 V，相当于每节约 1.10 V。电池再往下降，LDO 进入压差区，3V0 跟着电池电压下降，不再是稳定的 3.0 V。</p>
+  <p>结温到 125°C 时，这一档压差最大 360 mV，电池电压至少 3.36 V 才能保持 3.0 V。</p>
+
+  <h2>电流和温升</h2>
+  <p>U3 额定输出 200 mA。SOT-23-5 的结到环境热阻按手册 181.9 °C/W。电池 4.42 V、输出 3.0 V 时，压差 1.42 V。</p>
+  <p>环境 85°C、结温不超过 125°C 时，允许功耗 (125 − 85) / 181.9 ≈ 0.22 W，对应电流约 155 mA。本图按 3V0 总电流不超过 100 mA 设计。100 mA 时功耗 0.142 W，85°C 环境下结温约 111°C。</p>
+  <p>STM32L431 在 24 MHz 时自身电流只有几毫安。100 mA 留给 MCU 和 3V0 上的其他电路。若 3V0 还要带更大负载，先按上面的温升重新核算。</p>
+
+  <h2>输入端滤波</h2>
+  <p>电池本身纹波小，充电板上已有 C11 10 µF。U3 输入再放 1 µF 和 100 nF，满足手册推荐。MCU 供电用这组电容即可。只有在 MCU 电源脚上测到的噪声超过 MCU 允许值时，再考虑加第二级滤波。</p>
+  <p>手册给出 1 kHz、30 mA 时电源抑制比典型 55 dB。这是 1.8 V 输出的典型值，用来说明这颗 LDO 能抑制输入端的低频纹波。</p>
+
+  <h2>使能和关断</h2>
+  <p>EN 高于 1.1 V 开启，低于 0.3 V 关闭。EN 悬空时，内部下拉会把芯片关掉，所以 EN 接到 LDO_IN。电池电压高于 1.1 V 后 LDO 开启。输入跌到欠压锁定以下时，芯片关闭，并在内部把输出对地放电。</p>
+  <p>电池突然断开、而 3V0 上电容还保持电压时，可能有电流从输出倒灌回输入。手册要求短时间反向电流不超过额定电流的 5%，即 10 mA。所以 3V0 上的总电容按不超过 22 µF 控制，也不要在 3V0 上再接别的电源。</p>
+
+  <h2>物料</h2>
+  <table>
+    <tr><th>位号</th><th>型号或参数</th><th>说明</th></tr>
+    <tr><td>F3</td><td>500 mA 保险丝</td><td>只保护 MCU 供电这一路。接在 BAT+ 和 LDO_IN 之间</td></tr>
+    <tr><td>C13</td><td>1 µF，16 V，X7R</td><td>U3 输入电容，靠近 1 脚</td></tr>
+    <tr><td>C14</td><td>100 nF，16 V，X7R</td><td>U3 输入高频旁路，靠近 1 脚</td></tr>
+    <tr><td>U3</td><td>TPS7A0230PDBVR</td><td>立创 C3747031。SOT-23-5：1 脚 IN，2 脚 GND，3 脚 EN，4 脚 NC，5 脚 OUT。固定 3.0 V</td></tr>
+    <tr><td>C15</td><td>10 µF，10 V，X7R</td><td>U3 输出电容，靠近 5 脚</td></tr>
+    <tr><td>C16</td><td>100 nF，16 V，X7R</td><td>U3 输出高频旁路，靠近 5 脚</td></tr>
+    <tr><td>U4</td><td>STM32L431VCT6</td><td>LQFP100：VDD 为第 11、28、73、75、100 脚。VDDA 第 22 脚。VREF+ 第 21 脚。VREF- 第 20 脚。VSSA 第 19 脚。VBAT 第 6 脚</td></tr>
+    <tr><td>MCU 去耦</td><td>100 nF、10 nF、1 µF、4.7 µF，X7R</td><td>每个 VDD 脚 100 nF，VDD 再加 4.7 µF。VDDA 用 1 µF 和 10 nF。VREF+ 用 1 µF 和 100 nF。都靠近对应引脚</td></tr>
+  </table>
+
+  <h2>版图</h2>
+  <p>F3 靠近电池正极取电点。C13、C14 靠近 U3 输入脚。C15、C16 靠近 U3 输出脚。U3 的地脚就近接到地。3V0 先到 MCU 去耦电容，再进 MCU 电源脚。LQFP100 的 VREF+ 是单独引脚，接到 3V0，不能悬空。VREF- 接 VSSA。若 ADC 对噪声要求严，再在 VDDA 前单独加磁珠，并重新核对输出总电容。</p>
+  <p>第 2 页 / 共 2 页</p>
+</section>
+
+</body>
+</html>

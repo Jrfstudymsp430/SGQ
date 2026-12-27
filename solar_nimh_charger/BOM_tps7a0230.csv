@@ -1,0 +1,9 @@
+位号,型号或参数,说明
+F3,500 mA 保险丝,BAT+ 到 LDO_IN，只保护 MCU 供电这一路
+C13,1 µF 16 V X7R,TPS7A0230 输入电容，靠近 1 脚
+C14,100 nF 16 V X7R,TPS7A0230 输入高频旁路，靠近 1 脚
+U3,TPS7A0230PDBVR,立创 C3747031。SOT-23-5，固定 3.0 V，最大 200 mA。EN 接 LDO_IN，4 脚悬空
+C15,10 µF 10 V X7R,TPS7A0230 输出电容，靠近 5 脚
+C16,100 nF 16 V X7R,TPS7A0230 输出高频旁路，靠近 5 脚
+U4,STM32L431VCT6,LQFP100。VDD 第 11/28/73/75/100 脚，VDDA 第 22 脚，VREF+ 第 21 脚，VREF- 第 20 脚，VSSA 第 19 脚，VBAT 第 6 脚。供电 3.0 V
+MCU去耦,100 nF / 10 nF / 1 µF / 4.7 µF X7R,每个 VDD 脚 100 nF，VDD 再加 4.7 µF。VDDA 用 1 µF 和 10 nF。VREF+ 用 1 µF 和 100 nF
