@@ -28,6 +28,8 @@
   .small { font-size: 12px; }
   .w { stroke: #17202a; stroke-width: 2.1; fill: none; }
   .box { stroke: #17202a; stroke-width: 2.2; fill: #f4f7fa; }
+  .notes p { font-size: 13.5px; line-height: 1.32; margin: 1px 0; }
+  .notes h2 { margin: 8px 0 2px; }
 </style>
 </head>
 <body>
@@ -35,7 +37,7 @@
 <section class="page">
 <svg viewBox="0 0 1536 1040" xmlns="http://www.w3.org/2000/svg">
   <text x="0" y="26" class="title">电池升压到 5.5 V，供给 5.5 V 负载</text>
-  <text x="0" y="48" class="sub">接在 30 V 三节镍氢充电板的 BAT+ 上。电池最高约 4.42 V，低于 5.5 V，用 TPS61089 升压。本图按负载连续 1 A 设计。同名网络相连。</text>
+  <text x="0" y="48" class="sub">接在 30 V 三节镍氢充电板的 BAT+ 上。电池最高约 4.42 V，用 TPS61089 升压。负载每 3 s 测量一次，采样 300 ms，峰值按 1 A。测量结束后断电。同名网络相连。</text>
 
   <text x="500" y="64" class="net">SW</text>
   <line x1="500" y1="70" x2="1120" y2="70" class="w"/>
@@ -246,7 +248,7 @@
   <text x="1464" y="596" class="lab">D</text>
   <circle cx="1455" cy="618" r="6" fill="#fff" stroke="#17202a" stroke-width="2"/>
   <text x="1390" y="648" class="net">J4-1 负载+</text>
-  <text x="1390" y="666" class="lab">5.5 V，1 A</text>
+  <text x="1390" y="666" class="lab">5.5 V，峰值 1 A</text>
 
   <line x1="1380" y1="520" x2="1360" y2="520" class="w"/>
   <text x="1364" y="512" class="lab">G</text>
@@ -304,20 +306,120 @@
   <text x="104" y="960" class="lab">1 GND</text>
   <line x1="316" y1="860" x2="360" y2="860" class="w"/>
   <text x="322" y="852" class="lab">2 RESET</text>
-  <text x="366" y="866" class="net">BOOST_EN</text>
+  <text x="366" y="866" class="net">BOOST_OK</text>
 
   <text x="430" y="900" class="val">连接</text>
-  <text x="430" y="922" class="lab">BAT+ → F4 → BOOST_IN → L2 → U5 → 5V5 → F5 → Q1 → J4。U6 在电池电压足够时输出高电平 BOOST_EN。</text>
-  <text x="430" y="942" class="lab">BOOST_EN 为高时，U5 升压，Q2 导通并把 Q1 栅极拉低，Q1 接通负载。BOOST_EN 为低时，Q1 断开负载。</text>
-  <text x="430" y="962" class="lab">U5 关断时，体二极管仍会把电池电压送到 5V5，所以负载必须经过 Q1。C21 和 R14 的另一端都接到 SW。</text>
-  <text x="430" y="982" class="lab">升压从 BAT+ 取电。充电板原来的 J3 仍是电池电压负载，5.5 V 负载接到 J4。有圆点表示连接，无圆点表示跨过。</text>
-  <text x="0" y="1024" class="small">第 1 页 / 共 3 页</text>
+  <text x="430" y="922" class="lab">BAT+ → F4 → BOOST_IN → L2 → U5 → 5V5 → F5 → Q1 → J4-1。U6 在电池电压足够时输出 BOOST_OK。</text>
+  <text x="430" y="942" class="lab">第 2 页在 BOOST_OK 和 MCU_RUN 都为高时给出 BOOST_EN。此时 U5 升压，Q1 接通负载。MCU_RUN 变低后负载断电。</text>
+  <text x="430" y="962" class="lab">U5 关断时体二极管仍会把电池电压送到 5V5，所以负载必须经过 Q1。负载没有待机脚，J4 只接电源正、负。</text>
+  <text x="430" y="982" class="lab">充电板原来的 J3 仍是电池电压负载。有圆点表示连接，无圆点表示跨过。C21 和 R14 的另一端都接到 SW。</text>
+  <text x="0" y="1024" class="small">第 1 页 / 共 4 页</text>
 </svg>
 </section>
 
 <section class="page">
+<svg viewBox="0 0 1536 1040" xmlns="http://www.w3.org/2000/svg">
+  <text x="0" y="26" class="title">MCU 控制负载上电和断电</text>
+  <text x="0" y="48" class="sub">3V0 来自 MCU 的 3.0 V 电源。MCU 复位时 R25 把 MCU_RUN 拉低，升压关闭，负载断电。负载没有待机脚，J4 只接电源。同名网络相连。</text>
+
+  <text x="0" y="86" class="val">升压使能</text>
+  <text x="0" y="118" class="net">3V0</text>
+  <line x1="48" y1="112" x2="250" y2="112" class="w"/>
+  <circle cx="120" cy="112" r="3.5" fill="#17202a"/>
+  <line x1="120" y1="112" x2="120" y2="136" class="w"/>
+  <line x1="104" y1="136" x2="136" y2="136" class="w"/>
+  <line x1="104" y1="148" x2="136" y2="148" class="w"/>
+  <line x1="120" y1="148" x2="120" y2="172" class="w"/>
+  <line x1="102" y1="172" x2="138" y2="172" class="w"/>
+  <line x1="108" y1="180" x2="132" y2="180" class="w"/>
+  <line x1="114" y1="188" x2="126" y2="188" class="w"/>
+  <text x="146" y="150" class="val">C28 100 nF</text>
+
+  <line x1="250" y1="112" x2="250" y2="150" class="w"/>
+  <rect x="180" y="150" width="250" height="210" class="box"/>
+  <text x="196" y="176" class="val">U7 74LVC1G08GV</text>
+  <text x="196" y="196" class="small">立创 C282347　SC-74A</text>
+  <text x="196" y="216" class="lab">1 B　2 A　3 GND</text>
+  <text x="196" y="234" class="lab">4 Y　5 VCC</text>
+  <text x="292" y="146" class="lab">5 VCC</text>
+  <line x1="250" y1="360" x2="250" y2="384" class="w"/>
+  <line x1="232" y1="384" x2="268" y2="384" class="w"/>
+  <line x1="238" y1="392" x2="262" y2="392" class="w"/>
+  <line x1="244" y1="400" x2="256" y2="400" class="w"/>
+  <text x="276" y="392" class="lab">3 GND</text>
+
+  <text x="0" y="268" class="net">BOOST_OK</text>
+  <line x1="100" y1="262" x2="180" y2="262" class="w"/>
+  <text x="188" y="258" class="lab">2 A</text>
+
+  <text x="0" y="328" class="net">MCU_RUN</text>
+  <line x1="108" y1="322" x2="180" y2="322" class="w"/>
+  <text x="188" y="318" class="lab">1 B</text>
+  <circle cx="96" cy="322" r="3.5" fill="#17202a"/>
+  <line x1="96" y1="322" x2="96" y2="346" class="w"/>
+  <rect x="78" y="346" width="36" height="48" fill="#fff" stroke="#17202a" stroke-width="2.1"/>
+  <text x="48" y="456" class="val">R25 100 kΩ</text>
+  <line x1="96" y1="394" x2="96" y2="418" class="w"/>
+  <line x1="78" y1="418" x2="114" y2="418" class="w"/>
+  <line x1="84" y1="426" x2="108" y2="426" class="w"/>
+  <line x1="90" y1="434" x2="102" y2="434" class="w"/>
+
+  <line x1="430" y1="250" x2="520" y2="250" class="w"/>
+  <text x="438" y="242" class="lab">4 Y</text>
+  <text x="528" y="256" class="net">BOOST_EN</text>
+  <circle cx="500" cy="250" r="3.5" fill="#17202a"/>
+  <line x1="500" y1="250" x2="500" y2="286" class="w"/>
+  <rect x="482" y="286" width="36" height="48" fill="#fff" stroke="#17202a" stroke-width="2.1"/>
+  <text x="526" y="314" class="val">R28 100 kΩ</text>
+  <line x1="500" y1="334" x2="500" y2="358" class="w"/>
+  <line x1="482" y1="358" x2="518" y2="358" class="w"/>
+  <line x1="488" y1="366" x2="512" y2="366" class="w"/>
+  <line x1="494" y1="374" x2="506" y2="374" class="w"/>
+  <text x="528" y="286" class="lab">到第 1 页 U5 和 Q2</text>
+
+  <text x="0" y="470" class="lab">BOOST_OK 最高约 4.42 V。U7 由 3.0 V 供电，输入可到 5.5 V，输出 BOOST_EN 为 3.0 V 电平。</text>
+  <text x="0" y="492" class="lab">U7 在 VCC = 2.7～3.6 V 时，高电平门槛 2.0 V。电池刚回到约 3.11 V 时，BOOST_OK 最低约 2.71 V，高于这个门槛。</text>
+  <text x="0" y="514" class="lab">MCU_RUN 为高且 BOOST_OK 为高时，BOOST_EN 为高。任一为低，BOOST_EN 为低，升压关闭，Q1 断开负载。</text>
+
+  <text x="780" y="86" class="val">为什么仍然断电</text>
+  <text x="780" y="118" class="lab">负载没有待机脚。断电后，负载要重新稳定，这段时间省不掉。</text>
+  <text x="780" y="142" class="lab">升压软启动典型 4 ms，几百毫秒的等待在负载本身。</text>
+  <text x="780" y="166" class="lab">若测量间隔内保持供电，负载在整个 3 s 内都取电。</text>
+  <text x="780" y="190" class="lab">按稳定 300 ms、采样 300 ms 计算，断电后每个周期只上电 600 ms。</text>
+  <text x="780" y="214" class="lab">负载一上电就按工作电流取电时，断电方式的平均电流是持续供电的五分之一。</text>
+  <text x="780" y="238" class="lab">所以低功耗仍采用断电。稳定时间要算进上电时间，采样本身仍是 300 ms。</text>
+  <text x="780" y="270" class="lab">MCU 在等待稳定和断电期间都可以休眠，用定时器提前唤醒。</text>
+  <text x="780" y="294" class="lab">负载电流这次没有给出。若实测上电后的电流明显小于采样电流，再改为保持供电。</text>
+
+  <text x="0" y="560" class="val">每 3 s 的时序</text>
+  <text x="0" y="586" class="lab">按稳定时间 300 ms 画出。实际稳定时间以负载实测为准，上电提前量等于这个时间。</text>
+
+  <rect x="40" y="620" width="132" height="46" fill="#f4e1c1" stroke="#17202a" stroke-width="2"/>
+  <rect x="172" y="620" width="132" height="46" fill="#d9ead3" stroke="#17202a" stroke-width="2"/>
+  <rect x="304" y="620" width="1056" height="46" fill="#e7eef5" stroke="#17202a" stroke-width="2"/>
+  <text x="58" y="648" class="lab">稳定 300 ms</text>
+  <text x="190" y="648" class="lab">采样 300 ms</text>
+  <text x="700" y="648" class="lab">断电约 2.4 s</text>
+  <text x="40" y="690" class="lab">0</text>
+  <text x="150" y="690" class="lab">300 ms</text>
+  <text x="286" y="690" class="lab">600 ms</text>
+  <text x="1280" y="690" class="lab">3 s</text>
+
+  <text x="0" y="730" class="lab">1. 在采样时刻之前，提前不少于负载稳定时间，把 MCU_RUN 拉高。升压启动，Q1 接通负载。</text>
+  <text x="0" y="754" class="lab">2. 等待负载稳定。这段时间 MCU 可以休眠。升压软启动约 4 ms，包含在这段等待里。</text>
+  <text x="0" y="778" class="lab">3. 负载稳定后采样 300 ms。采样期间负载保持供电。</text>
+  <text x="0" y="802" class="lab">4. 采样结束立即把 MCU_RUN 拉低。升压关闭，Q1 断开，负载断电，直到下一次提前上电。</text>
+  <text x="0" y="826" class="lab">5. 电池低于约 3.08 V 时，BOOST_OK 变低。即使 MCU_RUN 为高，负载也断电。</text>
+  <text x="0" y="858" class="lab">这样每个 3 s 周期里，采样仍落在固定时刻。负载上电时间是稳定时间加 300 ms，断电时间是 3 s 减去这段上电时间。</text>
+  <text x="0" y="882" class="lab">稳定时间若长于 300 ms，上电时间就长于 600 ms，断电时间相应缩短。周期仍是 3 s。</text>
+  <text x="0" y="1024" class="small">第 2 页 / 共 4 页</text>
+</svg>
+</section>
+
+<section class="page notes">
   <h1>设计说明</h1>
-  <p>电池按 3 节镍氢，充电板给出的最高电压约 4.42 V。负载电压 5.5 V，高于电池电压，所以必须升压。负载电流用户没有给出，本图按连续 1 A 设计。电流更小时，这套电路仍可使用。这一路从 BAT+ 另取电，和充电板上的 J3 负载分开。电池要同时负担 J3、本升压电路，以及以后的 MCU 供电。</p>
+  <p>电池按 3 节镍氢，充电板给出的最高电压约 4.42 V。负载电压 5.5 V，高于电池电压，所以必须升压。负载每 3 s 测量一次，采样 300 ms，峰值电流仍按 1 A 设计。电流更小时，这套电路仍可使用。这一路从 BAT+ 另取电，和充电板上的 J3 负载分开。电池要同时负担 J3、本升压电路，以及 MCU 供电。</p>
+  <p>负载没有待机脚。每次上电后要等待几百毫秒，负载稳定后才能采样。升压软启动典型只有 4 ms，这段等待在负载本身。按稳定 300 ms 计算，每个周期负载上电至少 600 ms，断电约 2.4 s。负载一上电就按工作电流取电时，这样仍比整个周期保持供电更省电。第 2 页由 MCU 控制上电和断电。</p>
 
   <h2>为什么不用只能升到 5.5 V 的芯片</h2>
   <p>TPS61023 的输出设定上限是 5.5 V，过压保护上升阈值最低也是 5.5 V，典型 5.7 V。把输出设在 5.5 V 时，基准和电阻误差会让实际电压碰到过压保护。TPS61089 的输出范围是 4.5～12.6 V，过压保护典型 13.2 V，5.5 V 落在稳定调节范围内。</p>
@@ -328,8 +430,8 @@
   <p>典型输出 = 1.212 × (1 + 383 / 107) = 5.55 V。只计基准误差时，输出约 5.44～5.66 V。轻载进入 PFM 后，输出约比设定值高 1%，典型约 5.61 V。负载要能接受这个范围。需要更接近 5.50 V 时，再改反馈电阻。</p>
 
   <h2>电池低压关断</h2>
-  <p>TPS61089 自己的欠压锁定下降到约 2.5 V 才关闭，低于三节镍氢适合的放电终点。U6 选用 TPS3839G33，下降阈值典型 3.08 V，范围 3.003～3.126 V。电池降到这个电压时，RESET 变低，升压关闭，Q1 断开负载。</p>
-  <p>电池回升并超过阈值约 31 mV 后，U6 再延时约 200 ms 才重新使能。U6 静态电流典型 150 nA。RESET 是推挽输出，高电平最低为电池电压减 0.4 V。电池在 3.1 V 附近时，这个高电平仍高于 U5 使能脚的 1.2 V 开启门槛，也高于 2N7002 的开启电压。</p>
+  <p>TPS61089 自己的欠压锁定下降到约 2.5 V 才关闭，低于三节镍氢适合的放电终点。U6 选用 TPS3839G33，下降阈值典型 3.08 V，范围 3.003～3.126 V。电池降到这个电压时，RESET 变低，BOOST_OK 变低。第 2 页的 U7 随即把 BOOST_EN 拉低，升压关闭，Q1 断开负载。</p>
+  <p>电池回升并超过阈值约 31 mV 后，U6 再延时约 200 ms 才重新使能。U6 静态电流典型 150 nA。RESET 是推挽输出，高电平最低为电池电压减 0.4 V。U7 由 3.0 V 供电，输入可到 5.5 V。VCC 在 2.7～3.6 V 时，高电平门槛 2.0 V。电池刚回到约 3.11 V 时，BOOST_OK 最低约 2.71 V，高于这个门槛。U7 输出再去驱动 U5 使能脚和 Q2。</p>
 
   <h2>电流、电感和限流</h2>
   <p>按输出 5.55 V、1 A、电池 3.0 V、效率 88% 计算，电感平均电流 = 5.55 × 1 / (3.0 × 0.88) = 2.10 A。</p>
@@ -346,14 +448,20 @@
   <p>1 A、3.0 V 时，输出电容充放电造成的纹波约 20 mV，另加电容 ESR 纹波。</p>
 
   <h2>温升</h2>
-  <p>1 A、5.55 V 时输出功率 5.55 W。效率 88% 时输入功率约 6.31 W，总损耗约 0.76 W。电感铜损约 2.10² × 12.7 mΩ ≈ 56 mW，其余主要在 U5。</p>
+  <p>1 A、5.55 V 时输出功率 5.55 W。效率 88% 时输入功率约 6.31 W，总损耗约 0.76 W。电感铜损约 2.10² × 12.7 mΩ ≈ 56 mW，其余主要在 U5。这些数字按峰值 1 A 计算。每次上电约 600 ms，平均损耗更低，器件仍按峰值电流和峰值温升选取。</p>
   <p>U5 结到环境热阻按手册 53.4 °C/W。若芯片损耗按 0.60 W，温升约 32°C。环境 85°C 时结温约 117°C，低于 125°C。若芯片损耗接近 0.70 W，结温还会再升高约 5°C。散热焊盘要用多个过孔接到地铜。</p>
 
   <h2>负载开关</h2>
   <p>Q1 是 AO3401A，立创 C15127。1 脚栅极，2 脚源极，3 脚漏极。源极接 F5 之后的 5V5，漏极接 J4-1。栅极由 R19 拉到源极。BOOST_EN 为高时，Q2 导通，把栅极拉低，Q1 接通。</p>
-  <p>AO3401A 在 −4.5 V 栅源电压下导通电阻最大 60 mΩ。1 A 时压降约 60 mV，功耗约 60 mW。Q2 只驱动 100 kΩ 栅极电阻，2N7002 可以胜任。Q2 为 1 脚栅极、2 脚源极、3 脚漏极。</p>
-  <p>U5 软启动典型 4 ms。Q1 在 BOOST_EN 变高时就接通，负载看到的是软启动上升过程。负载端不要外加高于源极的电压，否则 Q1 体二极管会把电流送回 5V5。</p>
-  <p>第 2 页 / 共 3 页</p>
+  <p>AO3401A 在 −4.5 V 栅源电压下导通电阻最大 60 mΩ。1 A 时压降约 60 mV，功耗约 60 mW。Q2 只驱动 100 kΩ 栅极电阻，2N7002 可以胜任。Q2 为 1 脚栅极、2 脚源极、3 脚漏极。BOOST_EN 由 3.0 V 的 U7 输出，高于 2N7002 的开启电压。R28 在 U7 未供电时把 BOOST_EN 拉低。</p>
+  <p>U5 软启动典型 4 ms。MCU_RUN 变高后 Q1 接通，负载开始稳定。稳定时间到了再采样。采样结束后 MCU_RUN 变低，Q1 断开。负载端不要外加高于源极的电压，否则 Q1 体二极管会把电流送回 5V5。</p>
+
+  <h2>测量周期里的上电和断电</h2>
+  <p>负载没有待机脚，断电后要重新等待稳定。这段时间计入上电时间。按稳定 300 ms、采样 300 ms 计算，每个 3 s 周期上电 600 ms，断电 2.4 s。采样时刻保持每 3 s 一次，上电要比采样时刻提前一个稳定时间。</p>
+  <p>MCU 在等待稳定的几百毫秒和断电的约 2.4 s 内都可以休眠，用定时器在需要采样前唤醒。休眠时间因此可以长于 2.4 s。</p>
+  <p>若测量间隔内保持供电，负载就不用每次重新稳定，但负载会在整个 3 s 内取电。负载一上电就按工作电流取电时，持续供电的平均电流是断电方式的 5 倍。低功耗设备仍采用断电。负载电流这次没有给出。上板后若测到上电后的空闲电流明显小于采样电流，再改为保持供电。</p>
+  <p>断电期间升压也关闭。TPS61089 关断电流典型 1 µA，最大 3 µA。U7 静态电流最大 4 µA。R25 和 R28 只在对应节点为高时取电。</p>
+  <p>第 3 页 / 共 4 页</p>
 </section>
 
 <section class="page">
@@ -378,11 +486,15 @@
     <tr><td>Q1</td><td>AO3401A</td><td>立创 C15127。P 沟道负载开关。1 栅极，2 源极，3 漏极</td></tr>
     <tr><td>Q2</td><td>2N7002</td><td>立创 C8545。BOOST_EN 为高时接通 Q1</td></tr>
     <tr><td>R19</td><td>100 kΩ</td><td>Q1 栅极拉到源极</td></tr>
-    <tr><td>J4</td><td>2P 接线端子</td><td>5.5 V 负载正、负。本图按连续 1 A 设计</td></tr>
+    <tr><td>U7</td><td>74LVC1G08GV</td><td>立创 C282347。1 B，2 A，3 GND，4 Y，5 VCC。BOOST_OK 与 MCU_RUN 相与后得到 BOOST_EN</td></tr>
+    <tr><td>C28</td><td>100 nF，16 V，X7R</td><td>U7 电源旁路</td></tr>
+    <tr><td>R25</td><td>100 kΩ</td><td>MCU_RUN 下拉。复位时升压关闭</td></tr>
+    <tr><td>R28</td><td>100 kΩ</td><td>BOOST_EN 下拉。U7 未供电时升压关闭</td></tr>
+    <tr><td>J4</td><td>2P 接线端子</td><td>5.5 V 负载正、负。峰值按 1 A。每 3 s 上电一次，采样 300 ms 后断电</td></tr>
   </table>
   <h2>版图</h2>
-  <p>F4 靠近电池正极取电点。C17、C18、C19 靠近电感和 U5 的 VIN。SW 节点只连接 L2、U5 的 SW、C21 和 R14，走线短。C22、C23、C24 靠近 VOUT 和地。反馈电阻靠近 FB，取样点接在 5V5 输出电容附近。COMP 的电阻电容靠近 4 脚。U5 散热焊盘用多个过孔接到地平面。Q1 靠近 J4，源极接 F5 之后的 5V5。</p>
-  <p>第 3 页 / 共 3 页</p>
+  <p>F4 靠近电池正极取电点。C17、C18、C19 靠近电感和 U5 的 VIN。SW 节点只连接 L2、U5 的 SW、C21 和 R14，走线短。C22、C23、C24 靠近 VOUT 和地。反馈电阻靠近 FB，取样点接在 5V5 输出电容附近。COMP 的电阻电容靠近 4 脚。U5 散热焊盘用多个过孔接到地平面。Q1 靠近 J4，源极接 F5 之后的 5V5。U7 靠近 MCU 的 MCU_RUN 和 3V0，C28 靠近 U7 的电源脚。BOOST_EN 从 U7 走到 U5 的 EN 和 Q2 的栅极。</p>
+  <p>第 4 页 / 共 4 页</p>
 </section>
 
 </body>
