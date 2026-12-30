@@ -17,14 +17,12 @@ C26,15 pF,COMP 高频电容
 C22,22 µF / 25 V X7R 1206,输出电容
 C23,22 µF / 25 V X7R 1206,输出电容
 C24,22 µF / 25 V X7R 1206,输出电容。三只并联后有效容量不低于 47 µF
-U6,TPS3839G33DBZR,立创 C485802，电池低于约 3.08 V 时 BOOST_OK 变低
+U6,TLV803EA30DBZR,立创 C5218924，开漏，电池低于约 3.08 V 时把 BOOST_EN 拉低
 C27,100 nF / 16 V X7R,U6 电源旁路
 F5,2 A 保险丝,5V5 到负载开关
 Q1,AO3401A,立创 C15127，P 沟道负载开关。1 栅极，2 源极，3 漏极
 Q2,2N7002,立创 C8545，BOOST_EN 为高时接通 Q1
 R19,100 kΩ,Q1 栅极拉到源极
-U7,74LVC1G08GV,立创 C282347，BOOST_OK 与 MCU_RUN 相与后得到 BOOST_EN。1 B，2 A，3 GND，4 Y，5 VCC
-C28,100 nF / 16 V X7R,U7 电源旁路
 R25,100 kΩ,MCU_RUN 下拉，复位时升压关闭
-R28,100 kΩ,BOOST_EN 下拉，U7 未供电时升压关闭
+R28,10 kΩ,MCU_RUN 到 BOOST_EN。电池低压时 U6 把 BOOST_EN 拉低
 J4,2P 接线端子,5.5 V 负载正、负。峰值按 1 A。每 3 s 上电一次，采样 300 ms 后断电
