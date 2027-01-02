@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>MCU 供电与 24 V 误接隔离</title>
+<style>
+  @page { size: A3 landscape; margin: 8mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #17202a; }
+  .page {
+    width: 1580px; height: 1080px; page-break-after: always; position: relative;
+    box-sizing: border-box; overflow: hidden; padding: 22px 30px 16px;
+    font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif;
+  }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 8px 0 3px; }
+  p { font-size: 14.5px; line-height: 1.36; margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { border: 1px solid #243040; padding: 3px 7px; font-size: 13px; text-align: left; vertical-align: top; }
+  th { background: #e7eef5; }
+  svg { width: 1520px; height: 1000px; display: block; }
+  text { font-family: "WenQuanYi Micro Hei", "Noto Sans CJK SC", sans-serif; fill: #17202a; }
+  .title { font-size: 26px; font-weight: 700; }
+  .sub { font-size: 15px; }
+  .lab { font-size: 14px; }
+  .val { font-size: 14px; font-weight: 700; }
+  .net { font-size: 15px; font-weight: 700; fill: #0a3d6b; }
+  .small { font-size: 12.5px; }
+  .w { stroke: #17202a; stroke-width: 2.2; fill: none; }
+  .box { stroke: #17202a; stroke-width: 2.2; fill: #f4f7fa; }
+  .chip { stroke: #17202a; stroke-width: 2.2; fill: #eef4ea; }
+  .warn { stroke: #17202a; stroke-width: 2; fill: #fff8ee; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <svg viewBox="0 0 1520 1000" xmlns="http://www.w3.org/2000/svg">
+    <text x="0" y="26" class="title">MCU 供电：电池经 TPS7A0230 输出 3.0 V</text>
+    <text x="0" y="48" class="sub">ADC 电源和 MCU 电源分开，都从电池取电。A、B、C 误接 +24 V 时，ADC 侧电压不能倒灌进 U3。</text>
+
+    <text x="0" y="96" class="net">BAT+</text>
+    <text x="0" y="114" class="small">电池正极</text>
+    <circle cx="68" cy="90" r="5" fill="#fff" stroke="#17202a" stroke-width="2"/>
+    <line x1="73" y1="90" x2="136" y2="90" class="w"/>
+
+    <rect x="136" y="72" width="72" height="36" fill="#fff" stroke="#17202a" stroke-width="2.2"/>
+    <text x="156" y="64" class="val">F3</text>
+    <text x="142" y="126" class="lab">500 mA</text>
+    <line x1="208" y1="90" x2="530" y2="90" class="w"/>
+    <text x="250" y="78" class="net">LDO_IN</text>
+
+    <circle cx="268" cy="90" r="3.5" fill="#17202a"/>
+    <line x1="268" y1="90" x2="268" y2="124" class="w"/>
+    <line x1="250" y1="124" x2="286" y2="124" class="w"/>
+    <line x1="250" y1="136" x2="286" y2="136" class="w"/>
+    <line x1="268" y1="136" x2="268" y2="166" class="w"/>
+    <line x1="252" y1="166" x2="284" y2="166" class="w"/>
+    <line x1="256" y1="174" x2="280" y2="174" class="w"/>
+    <line x1="260" y1="182" x2="276" y2="182" class="w"/>
+    <text x="286" y="150" class="val">C13</text>
+    <text x="286" y="168" class="lab">1 µF / 16 V</text>
+
+    <circle cx="372" cy="90" r="3.5" fill="#17202a"/>
+    <line x1="372" y1="90" x2="372" y2="124" class="w"/>
+    <line x1="354" y1="124" x2="390" y2="124" class="w"/>
+    <line x1="354" y1="136" x2="390" y2="136" class="w"/>
+    <line x1="372" y1="136" x2="372" y2="166" class="w"/>
+    <line x1="356" y1="166" x2="388" y2="166" class="w"/>
+    <line x1="360" y1="174" x2="384" y2="174" class="w"/>
+    <line x1="364" y1="182" x2="380" y2="182" class="w"/>
+    <text x="392" y="150" class="val">C14</text>
+    <text x="392" y="168" class="lab">100 nF / 16 V</text>
+
+    <rect x="530" y="58" width="236" height="214" class="chip"/>
+    <text x="544" y="80" class="val">U3 TPS7A0230PDBVR</text>
+    <text x="544" y="98" class="small">立创 C3747031　SOT-23-5</text>
+    <text x="544" y="116" class="small">固定 3.0 V，最大 200 mA</text>
+    <line x1="530" y1="90" x2="544" y2="90" class="w"/>
+    <text x="548" y="95" class="lab">1 IN</text>
+    <line x1="530" y1="146" x2="498" y2="146" class="w"/>
+    <text x="548" y="151" class="lab">3 EN</text>
+    <line x1="498" y1="146" x2="498" y2="90" class="w"/>
+    <circle cx="498" cy="90" r="3.5" fill="#17202a"/>
+    <text x="400" y="268" class="small">EN 接到 LDO_IN</text>
+    <line x1="530" y1="198" x2="486" y2="198" class="w"/>
+    <text x="548" y="203" class="lab">2 GND</text>
+    <line x1="486" y1="198" x2="486" y2="228" class="w"/>
+    <line x1="470" y1="228" x2="502" y2="228" class="w"/>
+    <line x1="474" y1="236" x2="498" y2="236" class="w"/>
+    <line x1="478" y1="244" x2="494" y2="244" class="w"/>
+    <text x="548" y="248" class="lab">4 NC　悬空</text>
+    <line x1="766" y1="146" x2="798" y2="146" class="w"/>
+    <text x="716" y="151" class="lab">5 OUT</text>
+
+    <line x1="798" y1="146" x2="1188" y2="146" class="w"/>
+    <text x="830" y="134" class="net">3V0</text>
+
+    <circle cx="860" cy="146" r="3.5" fill="#17202a"/>
+    <line x1="860" y1="146" x2="860" y2="178" class="w"/>
+    <line x1="842" y1="178" x2="878" y2="178" class="w"/>
+    <line x1="842" y1="190" x2="878" y2="190" class="w"/>
+    <line x1="860" y1="190" x2="860" y2="220" class="w"/>
+    <line x1="844" y1="220" x2="876" y2="220" class="w"/>
+    <line x1="848" y1="228" x2="872" y2="228" class="w"/>
+    <line x1="852" y1="236" x2="868" y2="236" class="w"/>
+    <text x="878" y="204" class="val">C15</text>
+    <text x="878" y="222" class="lab">10 µF / 10 V</text>
+
+    <circle cx="980" cy="146" r="3.5" fill="#17202a"/>
+    <line x1="980" y1="146" x2="980" y2="178" class="w"/>
+    <line x1="962" y1="178" x2="998" y2="178" class="w"/>
+    <line x1="962" y1="190" x2="998" y2="190" class="w"/>
+    <line x1="980" y1="190" x2="980" y2="220" class="w"/>
+    <line x1="964" y1="220" x2="996" y2="220" class="w"/>
+    <line x1="968" y1="228" x2="992" y2="228" class="w"/>
+    <line x1="972" y1="236" x2="988" y2="236" class="w"/>
+    <text x="998" y="204" class="val">C16</text>
+    <text x="998" y="222" class="lab">100 nF / 16 V</text>
+
+    <circle cx="1108" cy="146" r="3.5" fill="#17202a"/>
+    <line x1="1108" y1="146" x2="1108" y2="176" class="w"/>
+    <line x1="1090" y1="176" x2="1126" y2="176" class="w"/>
+    <polygon points="1108,176 1090,208 1126,208" fill="#f4f7fa" stroke="#17202a" stroke-width="2"/>
+    <line x1="1108" y1="208" x2="1108" y2="232" class="w"/>
+    <line x1="1092" y1="232" x2="1124" y2="232" class="w"/>
+    <line x1="1096" y1="240" x2="1120" y2="240" class="w"/>
+    <line x1="1100" y1="248" x2="1116" y2="248" class="w"/>
+    <text x="1036" y="78" class="val">D9</text>
+    <text x="1036" y="96" class="small">1SMA5914BT3G</text>
+    <text x="1036" y="112" class="small">3.6 V，阴极接 3V0</text>
+
+    <rect x="1188" y="58" width="320" height="236" class="box"/>
+    <text x="1204" y="80" class="val">U4 STM32L431VCT6</text>
+    <text x="1204" y="98" class="small">LQFP100</text>
+    <line x1="1188" y1="146" x2="1202" y2="146" class="w"/>
+    <text x="1208" y="132" class="lab">11、28、73、75、100</text>
+    <text x="1208" y="150" class="lab">VDD = 3V0</text>
+    <text x="1208" y="172" class="lab">22　VDDA = 3V0</text>
+    <text x="1208" y="192" class="lab">21　VREF+ = 3V0</text>
+    <text x="1208" y="212" class="small">20　VREF- 接 VSSA</text>
+    <text x="1208" y="234" class="lab">6　VBAT，无备份电池时接 3V0</text>
+    <text x="1208" y="254" class="lab">VSS、19 脚 VSSA 接地</text>
+    <text x="1208" y="274" class="small">每个 VDD 脚 100 nF，另加 4.7 µF</text>
+
+    <line x1="268" y1="182" x2="268" y2="318" class="w"/>
+    <line x1="372" y1="182" x2="372" y2="318" class="w"/>
+    <line x1="486" y1="244" x2="486" y2="318" class="w"/>
+    <line x1="860" y1="236" x2="860" y2="318" class="w"/>
+    <line x1="980" y1="236" x2="980" y2="318" class="w"/>
+    <line x1="1108" y1="248" x2="1108" y2="318" class="w"/>
+    <line x1="1348" y1="294" x2="1348" y2="318" class="w"/>
+    <line x1="220" y1="318" x2="1488" y2="318" class="w"/>
+    <circle cx="268" cy="318" r="3.5" fill="#17202a"/>
+    <circle cx="372" cy="318" r="3.5" fill="#17202a"/>
+    <circle cx="486" cy="318" r="3.5" fill="#17202a"/>
+    <circle cx="860" cy="318" r="3.5" fill="#17202a"/>
+    <circle cx="980" cy="318" r="3.5" fill="#17202a"/>
+    <circle cx="1108" cy="318" r="3.5" fill="#17202a"/>
+    <circle cx="1348" cy="318" r="3.5" fill="#17202a"/>
+    <text x="1364" y="314" class="net">GND</text>
+
+    <line x1="68" y1="90" x2="68" y2="430" class="w"/>
+    <circle cx="68" cy="90" r="3.5" fill="#17202a"/>
+    <line x1="68" y1="430" x2="150" y2="430" class="w"/>
+    <text x="80" y="456" class="net">BAT+</text>
+    <text x="0" y="508" class="small">另供 ADC，不经过 F3 和 U3</text>
+
+    <line x1="150" y1="430" x2="196" y2="430" class="w"/>
+    <polygon points="196,414 196,446 228,430" fill="#f4f7fa" stroke="#17202a" stroke-width="2"/>
+    <line x1="228" y1="414" x2="228" y2="446" class="w"/>
+    <line x1="228" y1="430" x2="292" y2="430" class="w"/>
+    <text x="176" y="400" class="val">D10 BAT54</text>
+    <text x="150" y="468" class="small">正极接 BAT+</text>
+    <text x="150" y="484" class="small">负极接 ADC 供电输入</text>
+
+    <rect x="292" y="372" width="250" height="156" class="warn"/>
+    <text x="306" y="396" class="val">ADC 供电</text>
+    <text x="306" y="418" class="small">输入经 D10 从 BAT+ 取电</text>
+    <text x="306" y="438" class="small">输出 ADC_3V0，保持 3.0 V</text>
+    <text x="306" y="458" class="small">D8 钳在 ADC_3V0</text>
+    <text x="306" y="478" class="small">BAV199 的 2 脚接 ADC_3V0</text>
+    <text x="306" y="498" class="small">详见 AD7793 采集原理图</text>
+
+    <line x1="542" y1="430" x2="800" y2="430" class="w"/>
+    <text x="560" y="418" class="net">ADC_3V0</text>
+
+    <circle cx="640" cy="430" r="3.5" fill="#17202a"/>
+    <line x1="640" y1="430" x2="640" y2="458" class="w"/>
+    <line x1="622" y1="458" x2="658" y2="458" class="w"/>
+    <polygon points="640,458 622,490 658,490" fill="#f4f7fa" stroke="#17202a" stroke-width="2"/>
+    <line x1="640" y1="490" x2="640" y2="514" class="w"/>
+    <line x1="624" y1="514" x2="656" y2="514" class="w"/>
+    <line x1="628" y1="522" x2="652" y2="522" class="w"/>
+    <line x1="632" y1="530" x2="648" y2="530" class="w"/>
+    <text x="668" y="456" class="val">D8  3.6 V</text>
+    <text x="668" y="474" class="small">1SMA5914BT3G</text>
+    <text x="668" y="490" class="small">阴极接 ADC_3V0</text>
+
+    <rect x="800" y="372" width="280" height="156" class="chip"/>
+    <text x="816" y="396" class="val">U1 AD7793</text>
+    <text x="816" y="418" class="small">AVDD、DVDD 接 ADC_3V0</text>
+    <text x="816" y="438" class="small">不要接到 MCU 的 3V0</text>
+    <text x="816" y="458" class="small">SPI 接到 U4</text>
+    <text x="816" y="478" class="small">两路都是 3.0 V，电平一致</text>
+    <text x="816" y="498" class="small">故障时由 D8 钳住 ADC_3V0</text>
+
+    <rect x="1104" y="372" width="404" height="156" class="warn"/>
+    <text x="1118" y="396" class="val">两路电源不要直接相连</text>
+    <text x="1118" y="420" class="small">3V0 只给 U4。ADC_3V0 只给 AD7793。</text>
+    <text x="1118" y="440" class="small">中间不要加 0 Ω 或磁珠短接。</text>
+    <text x="1118" y="460" class="small">D10 放在 ADC 供电输入。</text>
+    <text x="1118" y="480" class="small">ADC_3V0 仍由 ADC 供电给出 3.0 V。</text>
+    <text x="1118" y="500" class="small">D9 是 3V0 的后备钳位，正常不导通。</text>
+
+    <line x1="640" y1="530" x2="640" y2="568" class="w"/>
+    <line x1="940" y1="528" x2="940" y2="568" class="w"/>
+    <line x1="924" y1="528" x2="956" y2="528" class="w"/>
+    <line x1="200" y1="568" x2="1488" y2="568" class="w"/>
+    <circle cx="640" cy="568" r="3.5" fill="#17202a"/>
+    <circle cx="940" cy="568" r="3.5" fill="#17202a"/>
+    <text x="148" y="576" class="net">GND</text>
+
+    <text x="0" y="606" class="val">MCU 这一路</text>
+    <text x="0" y="628" class="lab">BAT+ → F3 → LDO_IN → U3 → 3V0 → U4 的 VDD、VDDA、VREF+。EN 接到 LDO_IN。4 脚悬空。D9 阴极接 3V0，阳极接 GND。</text>
+    <text x="0" y="656" class="val">和 ADC 电源的关系</text>
+    <text x="0" y="678" class="lab">ADC 供电从 BAT+ 经 D10 另取电。A 端误接 +24 V 时，电流经 BAV199 灌进 ADC_3V0。D8 把 ADC_3V0 钳在约 3.6 V。D10 截止，电流回不到 BAT+，也进不了 U3。</text>
+    <text x="0" y="706" class="val">为什么不能只加 47 Ω</text>
+    <text x="0" y="728" class="lab">ADC 电流小，47 Ω 在故障时只掉零点几伏。没接电池时，LDO 不能吸收倒灌电流。12 V 接 A 时曾测到约 4.5 V；24 V 时未钳位可到约 16 V。U3 输入绝对最大 6.5 V，输出绝对最大为输入加 0.3 V 且不超过 5.5 V。</text>
+    <text x="0" y="756" class="val">电容和 D10</text>
+    <text x="0" y="778" class="lab">C13、C14 靠近 U3 的 1 脚。C15、C16 靠近 U3 的 5 脚。MCU 去耦电容算进 3V0 总电容，有效容量保持在 1 µF 到 22 µF。D9 靠近 3V0 和 GND。D10 用 BAT54，反向 40 V，电流不超过 300 mA。</text>
+    <text x="0" y="806" class="small">电池最高约 4.42 V，低于 U3 推荐输入上限 6.0 V。隔离有效时，LDO_IN 保持在电池电压。D10 有正向压降，ADC 供电要按这个压降核对还能不能稳住 3.0 V。</text>
+    <text x="1280" y="970" class="small">第 1 页 / 共 2 页</text>
+  </svg>
+</section>
+
+<section class="page">
+  <h1>MCU 供电说明与物料</h1>
+  <p>MCU 按 STM32L431VCT6、供电 3.0 V。电池按 3 节镍氢，最高约 4.42 V。U3 输出 3.0 V，只供给 MCU。ADC 电源与这一路分开，输出也是 3.0 V。</p>
+
+  <h2>故障时电压怎么走</h2>
+  <p>A 端接到 +24 V、负极接 GND 时，电流经 R1、R2 和 BAV199 进入 ADC 电源。ADC 负载电流小，没接电池时这一路会被抬高。12 V 时实测约 4.5 V，24 V 时按同样负载约 16 V。这个电压若回到 BAT+，就会进入 U3 的输入。U3 输入绝对最大 6.5 V，输出绝对最大是输入电压加 0.3 V，且不超过 5.5 V。STM32L431 的绝对最大电压是 4.0 V。</p>
+  <p>D8 先把 ADC_3V0 钳在约 3.6 V。D10 再阻止 ADC 供电输入向 BAT+ 倒灌。这样 16 V 到不了 U3。D9 钳住 MCU 的 3V0，作为后备。正常 3.0 V 时，D8、D9 都不导通。BAV199 的 2 脚接 ADC_3V0，不接 MCU 的 3V0。</p>
+
+  <h2>D10 放在 ADC 供电输入</h2>
+  <p>AD7793 按 3.0 V 供电计算。AVDD 最低 2.955 V 时，激励脚合规上限约 2.305 V，最坏激励约 2.18 V，余量约 0.13 V。若把肖特基串在 3.0 V 输出和 ADC_3V0 之间，ADC_3V0 会掉到约 2.7 V，激励脚超出合规电压。所以 D10 放在 BAT+ 和 ADC 供电输入之间，正极接 BAT+，负极接 ADC 供电输入。ADC_3V0 仍由 ADC 供电直接给出 3.0 V。</p>
+  <p>D10 用 BAT54，反向电压 40 V，连续电流 300 mA。25°C、反向 30 V 时漏电最大 1 µA。1 mA 时正向压降最大 0.32 V。ADC 供电这一路电流不要超过 300 mA。ADC 供电若要稳住 3.0 V，输入至少要比它的压差再高出 D10 的正向压降。电池放到这个电压以下时，ADC_3V0 会跟着下降。</p>
+
+  <h2>3.0 V 和电池电压</h2>
+  <p>U3 输出精度在全温度范围内是 ±1.5%，3.0 V 对应 2.955～3.045 V。STM32L431 的工作电压是 1.71～3.6 V。要保持 3.0 V，电池电压至少约 3.31 V。电池再往下降，U3 进入压差区，3V0 跟着电池电压下降。U3 这一路不经过 D10。</p>
+  <p>U3 额定输出 200 mA。本图按 3V0 总电流不超过 100 mA。STM32L431 在 24 MHz 时自身电流只有几毫安。</p>
+
+  <h2>使能、倒灌和钳位</h2>
+  <p>EN 高于 1.1 V 开启，低于 0.3 V 关闭。EN 接到 LDO_IN。U3 只能向外供电，不能吸收倒灌电流。3V0 上不要再接 ADC 电源，也不要再接别的电源。3V0 总电容保持在 1 µF 到 22 µF。</p>
+  <p>D9 用 1SMA5914BT3G，标称 3.6 V。手册在 104.2 mA 时电压范围是 3.42～3.78 V。不要用 3.9 V 管，故障时可能超过 MCU 的绝对最大电压 4.0 V。D9 阴极色环朝向 3V0。D8 同样用 1SMA5914BT3G，阴极接 ADC_3V0。</p>
+
+  <h2>改完后怎么测</h2>
+  <p>先不接电池，24 V 接 A，负极接 GND。同时量 ADC_3V0、BAT+、LDO_IN、3V0。ADC_3V0 应停在约 3.4～3.8 V。BAT+、LDO_IN 和 3V0 应接近 0 V，不应出现 16 V。再分别用 24 V 接 B、C 复测。接上电池并正常上电后，确认 3V0 和 ADC_3V0 都是 3.0 V，整机电流没有明显增加。</p>
+
+  <h2>物料</h2>
+  <table>
+    <tr><th>位号</th><th>型号或参数</th><th>说明</th></tr>
+    <tr><td>F3</td><td>500 mA 保险丝</td><td>只保护 MCU 供电。接在 BAT+ 和 LDO_IN 之间。ADC 供电不经过 F3</td></tr>
+    <tr><td>C13</td><td>1 µF，16 V，X7R</td><td>U3 输入电容，靠近 1 脚</td></tr>
+    <tr><td>C14</td><td>100 nF，16 V，X7R</td><td>U3 输入高频旁路，靠近 1 脚</td></tr>
+    <tr><td>U3</td><td>TPS7A0230PDBVR</td><td>立创 C3747031。SOT-23-5：1 脚 IN，2 脚 GND，3 脚 EN，4 脚 NC，5 脚 OUT。固定 3.0 V</td></tr>
+    <tr><td>C15</td><td>10 µF，10 V，X7R</td><td>U3 输出电容，靠近 5 脚</td></tr>
+    <tr><td>C16</td><td>100 nF，16 V，X7R</td><td>U3 输出高频旁路，靠近 5 脚</td></tr>
+    <tr><td>D9</td><td>1SMA5914BT3G，3.6 V，1.5 W</td><td>阴极接 3V0，阳极接 GND。正常不导通，故障时钳住 MCU 电源</td></tr>
+    <tr><td>D10</td><td>BAT54，40 V，300 mA</td><td>正极接 BAT+，负极接 ADC 供电输入。阻止故障电流倒灌回 BAT+</td></tr>
+    <tr><td>D8</td><td>1SMA5914BT3G，3.6 V，1.5 W</td><td>阴极接 ADC_3V0，阳极接 GND。画在 AD7793 供电图上，本页只标出位置</td></tr>
+    <tr><td>U4</td><td>STM32L431VCT6</td><td>VDD 为第 11、28、73、75、100 脚。VDDA 第 22 脚。VREF+ 第 21 脚。VBAT 第 6 脚</td></tr>
+    <tr><td>MCU 去耦</td><td>100 nF、10 nF、1 µF、4.7 µF，X7R</td><td>每个 VDD 脚 100 nF，VDD 再加 4.7 µF。VDDA 用 1 µF 和 10 nF。VREF+ 用 1 µF 和 100 nF</td></tr>
+  </table>
+
+  <h2>版图</h2>
+  <p>F3 靠近电池正极取电点。C13、C14 靠近 U3 输入脚。C15、C16 靠近 U3 输出脚。D9 靠近 3V0 与 GND。U3 的地脚就近接地。3V0 只走到 MCU，不走到 AD7793。ADC_3V0 与 3V0 在板上分开走线。D10 放在 BAT+ 分出 ADC 供电的位置，靠近 ADC 供电输入。</p>
+  <p>第 2 页 / 共 2 页</p>
+</section>
+
+</body>
+</html>
