@@ -170,7 +170,7 @@
     <polygon points="196,414 196,446 228,430" fill="#f4f7fa" stroke="#17202a" stroke-width="2"/>
     <line x1="228" y1="414" x2="228" y2="446" class="w"/>
     <line x1="228" y1="430" x2="292" y2="430" class="w"/>
-    <text x="176" y="400" class="val">D10 BAT54</text>
+    <text x="168" y="400" class="val">D10 BAT54GWJ</text>
     <text x="150" y="468" class="small">正极接 BAT+</text>
     <text x="150" y="484" class="small">负极接 ADC 供电输入</text>
 
@@ -228,7 +228,7 @@
     <text x="0" y="706" class="val">为什么不能只加 47 Ω</text>
     <text x="0" y="728" class="lab">ADC 电流小，47 Ω 在故障时只掉零点几伏。没接电池时，LDO 不能吸收倒灌电流。12 V 接 A 时曾测到约 4.5 V；24 V 时未钳位可到约 16 V。U3 输入绝对最大 6.5 V，输出绝对最大为输入加 0.3 V 且不超过 5.5 V。</text>
     <text x="0" y="756" class="val">电容和 D10</text>
-    <text x="0" y="778" class="lab">C13、C14 靠近 U3 的 1 脚。C15、C16 靠近 U3 的 5 脚。MCU 去耦电容算进 3V0 总电容，有效容量保持在 1 µF 到 22 µF。D9 靠近 3V0 和 GND。D10 用 BAT54，反向 40 V，电流不超过 300 mA。</text>
+    <text x="0" y="778" class="lab">C13、C14 靠近 U3 的 1 脚。C15、C16 靠近 U3 的 5 脚。MCU 去耦电容算进 3V0 总电容，有效容量保持在 1 µF 到 22 µF。D9 靠近 3V0 和 GND。D10 用 BAT54GWJ，反向 30 V，电流不超过 200 mA。</text>
     <text x="0" y="806" class="small">电池最高约 4.42 V，低于 U3 推荐输入上限 6.0 V。隔离有效时，LDO_IN 保持在电池电压。D10 有正向压降，ADC 供电要按这个压降核对还能不能稳住 3.0 V。</text>
     <text x="1280" y="970" class="small">第 1 页 / 共 2 页</text>
   </svg>
@@ -244,7 +244,7 @@
 
   <h2>D10 放在 ADC 供电输入</h2>
   <p>AD7793 按 3.0 V 供电计算。AVDD 最低 2.955 V 时，激励脚合规上限约 2.305 V，最坏激励约 2.18 V，余量约 0.13 V。若把肖特基串在 3.0 V 输出和 ADC_3V0 之间，ADC_3V0 会掉到约 2.7 V，激励脚超出合规电压。所以 D10 放在 BAT+ 和 ADC 供电输入之间，正极接 BAT+，负极接 ADC 供电输入。ADC_3V0 仍由 ADC 供电直接给出 3.0 V。</p>
-  <p>D10 用 BAT54，反向电压 40 V，连续电流 300 mA。25°C、反向 30 V 时漏电最大 1 µA。1 mA 时正向压降最大 0.32 V。ADC 供电这一路电流不要超过 300 mA。ADC 供电若要稳住 3.0 V，输入至少要比它的压差再高出 D10 的正向压降。电池放到这个电压以下时，ADC_3V0 会跟着下降。</p>
+  <p>D10 用 Nexperia BAT54GWJ，立创 C549277，SOD-123。反向电压 30 V，连续电流 200 mA。25°C、反向 25 V 时漏电最大 2 µA。1 mA 时正向压降最大 0.32 V，10 mA 时最大 0.40 V。1 脚是负极，色环朝向 ADC 供电输入；2 脚是正极，接 BAT+。ADC 供电这一路电流不要超过 200 mA。ADC 供电若要稳住 3.0 V，输入至少要比它的压差再高出 D10 的正向压降。电池放到这个电压以下时，ADC_3V0 会跟着下降。</p>
 
   <h2>3.0 V 和电池电压</h2>
   <p>U3 输出精度在全温度范围内是 ±1.5%，3.0 V 对应 2.955～3.045 V。STM32L431 的工作电压是 1.71～3.6 V。要保持 3.0 V，电池电压至少约 3.31 V。电池再往下降，U3 进入压差区，3V0 跟着电池电压下降。U3 这一路不经过 D10。</p>
@@ -267,7 +267,7 @@
     <tr><td>C15</td><td>10 µF，10 V，X7R</td><td>U3 输出电容，靠近 5 脚</td></tr>
     <tr><td>C16</td><td>100 nF，16 V，X7R</td><td>U3 输出高频旁路，靠近 5 脚</td></tr>
     <tr><td>D9</td><td>1SMA5914BT3G，3.6 V，1.5 W</td><td>阴极接 3V0，阳极接 GND。正常不导通，故障时钳住 MCU 电源</td></tr>
-    <tr><td>D10</td><td>BAT54，40 V，300 mA</td><td>正极接 BAT+，负极接 ADC 供电输入。阻止故障电流倒灌回 BAT+</td></tr>
+    <tr><td>D10</td><td>BAT54GWJ，立创 C549277，SOD-123，30 V，200 mA</td><td>2 脚正极接 BAT+，1 脚负极接 ADC 供电输入。色环朝向 ADC 供电输入。阻止故障电流倒灌回 BAT+</td></tr>
     <tr><td>D8</td><td>1SMA5914BT3G，3.6 V，1.5 W</td><td>阴极接 ADC_3V0，阳极接 GND。画在 AD7793 供电图上，本页只标出位置</td></tr>
     <tr><td>U4</td><td>STM32L431VCT6</td><td>VDD 为第 11、28、73、75、100 脚。VDDA 第 22 脚。VREF+ 第 21 脚。VBAT 第 6 脚</td></tr>
     <tr><td>MCU 去耦</td><td>100 nF、10 nF、1 µF、4.7 µF，X7R</td><td>每个 VDD 脚 100 nF，VDD 再加 4.7 µF。VDDA 用 1 µF 和 10 nF。VREF+ 用 1 µF 和 100 nF</td></tr>
